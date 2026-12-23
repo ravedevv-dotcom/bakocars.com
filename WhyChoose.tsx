@@ -34,7 +34,7 @@ export default function WhyChoose() {
       <div className="border border-white/10 rounded-2xl p-6 sm:p-8 bg-zinc-950" id="why-bako-grid">
         <div className="mb-6 pb-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-blue-500 font-bold block">
+            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-gold-500 font-bold block">
               THE BAKO ADVANTAGE
             </span>
             <h3 className="font-sans text-lg sm:text-xl font-black uppercase text-white tracking-wider">
@@ -52,13 +52,13 @@ export default function WhyChoose() {
             return (
               <div
                 key={index}
-                className="space-y-3 bg-[#0a0a0a] border border-white/10 hover:border-blue-600/50 rounded-xl p-5 transition-all duration-300 hover:-translate-y-1"
+                className="space-y-3 bg-[#0a0a0a] border border-white/10 hover:border-gold-600/50 rounded-xl p-5 transition-all duration-300 hover:-translate-y-1"
               >
-                <div className="w-9 h-9 rounded-lg border border-blue-500/35 flex items-center justify-center text-blue-500 bg-blue-950/30">
+                <div className="w-9 h-9 rounded-lg border border-gold-500/35 flex items-center justify-center text-gold-500 bg-gold-950/30">
                   <Icon className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="font-mono text-[8px] text-blue-500 uppercase tracking-widest font-semibold block">
+                  <span className="font-mono text-[8px] text-gold-500 uppercase tracking-widest font-semibold block">
                     {reason.subtitle}
                   </span>
                   <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-white mt-0.5">

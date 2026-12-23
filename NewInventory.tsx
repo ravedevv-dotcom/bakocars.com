@@ -83,14 +83,14 @@ const PopularListingCard: React.FC<PopularListingCardProps> = ({
         }
         className={`${
           !tilt ? 'bako-card-idle-3d' : ''
-        } relative h-full bg-[#090909] rounded-xl overflow-hidden border border-white/10 hover:border-blue-500/75 transition-colors duration-300 flex flex-col justify-between group cursor-pointer select-text shadow-[0_14px_34px_rgba(0,0,0,0.85)] hover:shadow-[0_22px_50px_rgba(30,64,175,0.28)]`}
+        } relative h-full bg-[#090909] rounded-xl overflow-hidden border border-white/10 hover:border-gold-500/75 transition-colors duration-300 flex flex-col justify-between group cursor-pointer select-text shadow-[0_14px_34px_rgba(0,0,0,0.85)] hover:shadow-[0_22px_50px_rgba(166, 134, 60,0.28)]`}
       >
         {/* Dynamic 3D Specular Glare Overlay */}
         {tilt && (
           <div
             className="pointer-events-none absolute inset-0 z-30 transition-opacity duration-300"
             style={{
-              background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(59, 130, 246, 0.16), transparent 60%)`,
+              background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(212, 180, 106, 0.16), transparent 60%)`,
             }}
           />
         )}
@@ -112,10 +112,10 @@ const PopularListingCard: React.FC<PopularListingCardProps> = ({
               />
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-black to-neutral-950 p-6 text-center space-y-2 select-none">
-                <div className="w-11 h-11 rounded-full border border-white/15 bg-neutral-900 flex items-center justify-center text-blue-500">
+                <div className="w-11 h-11 rounded-full border border-white/15 bg-neutral-900 flex items-center justify-center text-gold-500">
                   <Camera className="w-5 h-5" />
                 </div>
-                <span className="font-mono text-[10px] text-blue-500 tracking-[0.2em] uppercase font-bold block">
+                <span className="font-mono text-[10px] text-gold-500 tracking-[0.2em] uppercase font-bold block">
                   Photos Coming Soon
                 </span>
               </div>
@@ -138,7 +138,7 @@ const PopularListingCard: React.FC<PopularListingCardProps> = ({
                 <span>{car.year ? `${car.year} • ` : ''}{car.make}</span>
                 <span>{car.bodyType}</span>
               </div>
-              <h3 className="font-display text-lg font-bold text-white tracking-tight truncate group-hover:text-blue-400 transition-colors">
+              <h3 className="font-display text-lg font-bold text-white tracking-tight truncate group-hover:text-gold-400 transition-colors">
                 {car.model}
               </h3>
             </div>
@@ -150,7 +150,7 @@ const PopularListingCard: React.FC<PopularListingCardProps> = ({
                 </span>
                 <span
                   className={`font-mono text-lg font-extrabold tracking-tight tabular-nums ${
-                    isInquireOnly ? 'text-blue-500 text-sm' : 'text-white'
+                    isInquireOnly ? 'text-gold-500 text-sm' : 'text-white'
                   }`}
                 >
                   {formatCurrency(car.price)}
@@ -183,7 +183,7 @@ const PopularListingCard: React.FC<PopularListingCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="py-2.5 px-3 bg-blue-800 hover:bg-blue-700 text-white border border-blue-500/40 font-display font-bold text-[11px] uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
+              className="py-2.5 px-3 bg-gold-800 hover:bg-gold-700 text-white border border-gold-500/40 font-display font-bold text-[11px] uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
             >
               <MessageCircle className="w-3.5 h-3.5 text-white" />
               <span>Inquire</span>
@@ -196,7 +196,7 @@ const PopularListingCard: React.FC<PopularListingCardProps> = ({
                 e.stopPropagation();
                 onOpenPriceAlert(car);
               }}
-              className="w-full py-1.5 text-[10px] font-mono text-blue-400 hover:text-blue-300 uppercase tracking-wider transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
+              className="w-full py-1.5 text-[10px] font-mono text-gold-400 hover:text-gold-300 uppercase tracking-wider transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
             >
               <Bell className="w-3 h-3" />
               <span>Notify If Price Changes</span>
@@ -241,27 +241,27 @@ export default function NewInventory({
         {/* Section Heading + Horizontal Carousel Navigation Arrows */}
         <div className="flex items-end justify-between mb-10 pb-4 border-b border-white/10 gap-4">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-blue-500 font-semibold block mb-2">
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-gold-500 font-semibold block mb-2">
               Curated Showroom Arrivals
             </span>
             <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight uppercase text-white">
               Popular Listings
             </h2>
-            <div className="w-20 h-1 bg-blue-700 mt-3 rounded-full" />
+            <div className="w-20 h-1 bg-gold-700 mt-3 rounded-full" />
           </div>
 
           {/* Left / Right Horizontal Scroll Controls */}
           <div className="flex items-center space-x-2 shrink-0">
             <button
               onClick={() => handleScroll('left')}
-              className="p-2.5 border border-white/10 hover:border-blue-500 text-white/70 hover:text-white bg-neutral-900 hover:bg-blue-950/50 transition-all rounded-xl cursor-pointer"
+              className="p-2.5 border border-white/10 hover:border-gold-500 text-white/70 hover:text-white bg-neutral-900 hover:bg-gold-950/50 transition-all rounded-xl cursor-pointer"
               aria-label="Scroll left"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => handleScroll('right')}
-              className="p-2.5 border border-white/10 hover:border-blue-500 text-white/70 hover:text-white bg-neutral-900 hover:bg-blue-950/50 transition-all rounded-xl cursor-pointer"
+              className="p-2.5 border border-white/10 hover:border-gold-500 text-white/70 hover:text-white bg-neutral-900 hover:bg-gold-950/50 transition-all rounded-xl cursor-pointer"
               aria-label="Scroll right"
             >
               <ChevronRight className="w-4 h-4" />

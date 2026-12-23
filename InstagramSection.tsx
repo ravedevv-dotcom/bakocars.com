@@ -32,11 +32,11 @@ export default function InstagramSection() {
 
             <div className="flex flex-col pt-0.5">
               <h3 className="font-sans font-black tracking-widest text-2xl sm:text-3xl leading-none uppercase">
-                <span className="text-blue-500 mr-2">OUR</span>
+                <span className="text-gold-500 mr-2">OUR</span>
                 <span className="text-white">INSTAGRAM</span>
               </h3>
               {/* Dark Blue Signature bar line */}
-              <div className="h-[3px] bg-blue-700 w-28 mt-3 rounded-full" />
+              <div className="h-[3px] bg-gold-700 w-28 mt-3 rounded-full" />
             </div>
           </motion.div>
 
@@ -52,7 +52,7 @@ export default function InstagramSection() {
               href="https://www.instagram.com/bakocars_/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col sm:flex-row items-center justify-between gap-6 bg-[#090909] border border-white/10 hover:border-blue-600/60 p-6 sm:p-7 rounded-2xl hover:bg-neutral-950 transition-all duration-300 w-full group relative shadow-[0_18px_45px_rgba(0,0,0,0.85)] cursor-pointer"
+              className="flex flex-col sm:flex-row items-center justify-between gap-6 bg-[#090909] border border-white/10 hover:border-gold-600/60 p-6 sm:p-7 rounded-2xl hover:bg-neutral-950 transition-all duration-300 w-full group relative shadow-[0_18px_45px_rgba(0,0,0,0.85)] cursor-pointer"
               id="instagram-profile-widget"
             >
               <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-5 w-full text-center sm:text-left">
@@ -80,7 +80,7 @@ export default function InstagramSection() {
                 <div className="flex-grow space-y-2">
                   <div>
                     <div className="flex items-center justify-center sm:justify-start space-x-1.5">
-                      <span className="font-sans font-extrabold tracking-wide text-white text-base sm:text-lg group-hover:text-blue-400 transition-colors">
+                      <span className="font-sans font-extrabold tracking-wide text-white text-base sm:text-lg group-hover:text-gold-400 transition-colors">
                         bakocars_
                       </span>
                       {/* Verified check mark */}
@@ -113,7 +113,7 @@ export default function InstagramSection() {
 
               {/* Action Button */}
               <div className="self-center shrink-0 w-full sm:w-auto pt-2 sm:pt-0">
-                <div className="px-5 py-3 rounded-xl bg-blue-800 group-hover:bg-blue-700 border border-blue-500/40 text-white transition-all duration-300 text-[10px] font-mono font-bold uppercase tracking-[0.2em] w-full sm:w-auto text-center flex items-center justify-center space-x-2 shadow-lg shadow-blue-900/30">
+                <div className="px-5 py-3 rounded-xl bg-gold-800 group-hover:bg-gold-700 border border-gold-500/40 text-white transition-all duration-300 text-[10px] font-mono font-bold uppercase tracking-[0.2em] w-full sm:w-auto text-center flex items-center justify-center space-x-2 shadow-lg shadow-gold-900/30">
                   <Instagram className="w-3.5 h-3.5" />
                   <span>FOLLOW PAGE</span>
                   <ExternalLink className="w-3 h-3 opacity-80" />

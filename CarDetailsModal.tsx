@@ -261,7 +261,7 @@ export default function CarDetailsModal({
               href={waInquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 border border-neutral-700 hover:border-blue-500 bg-neutral-900 text-blue-400 rounded-lg transition-colors"
+              className="p-2 border border-neutral-700 hover:border-gold-500 bg-neutral-900 text-gold-400 rounded-lg transition-colors"
               title="Chat on WhatsApp"
             >
               <MessageCircle className="w-4 h-4" />
@@ -321,8 +321,8 @@ export default function CarDetailsModal({
                     onClick={() => setIsVideoMode(true)}
                     className={`px-3.5 py-1.5 rounded-lg font-mono text-[10px] font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-all cursor-pointer ${
                       isVideoMode
-                        ? 'bg-blue-700 text-white font-extrabold shadow'
-                        : 'bg-neutral-900 text-blue-400 border border-blue-500/35 hover:bg-blue-950/30'
+                        ? 'bg-gold-700 text-white font-extrabold shadow'
+                        : 'bg-neutral-900 text-gold-400 border border-gold-500/35 hover:bg-gold-950/30'
                     }`}
                   >
                     <Film className="w-3.5 h-3.5" />
@@ -379,9 +379,9 @@ export default function CarDetailsModal({
                           title="Download this high-resolution photo"
                         >
                           {isDownloadingSingle ? (
-                            <Loader2 className="w-4 h-4 animate-spin text-blue-400" />
+                            <Loader2 className="w-4 h-4 animate-spin text-gold-400" />
                           ) : (
-                            <Download className="w-4 h-4 text-white hover:text-blue-400 transition-colors" />
+                            <Download className="w-4 h-4 text-white hover:text-gold-400 transition-colors" />
                           )}
                         </button>
 
@@ -438,14 +438,14 @@ export default function CarDetailsModal({
                     </>
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-neutral-950 to-black p-8 text-center space-y-3 select-none">
-                      <div className="w-16 h-16 rounded-full border border-neutral-800 bg-neutral-900/90 flex items-center justify-center text-blue-500 shadow-lg">
+                      <div className="w-16 h-16 rounded-full border border-neutral-800 bg-neutral-900/90 flex items-center justify-center text-gold-500 shadow-lg">
                         <Camera className="w-7 h-7" />
                       </div>
                       <div>
                         <span className="font-sans font-black text-white text-base sm:text-lg tracking-wider uppercase block">
                           Studio Photoshoot In Progress
                         </span>
-                        <span className="font-mono text-xs text-blue-400 tracking-[0.2em] uppercase font-bold block mt-1">
+                        <span className="font-mono text-xs text-gold-400 tracking-[0.2em] uppercase font-bold block mt-1">
                           Official Showroom Imagery Coming Soon
                         </span>
                         <p className="font-mono text-[11px] text-neutral-400 uppercase tracking-widest max-w-sm mx-auto mt-2">
@@ -477,7 +477,7 @@ export default function CarDetailsModal({
                             key={index}
                             className={`aspect-[16/10] rounded-lg overflow-hidden border transition-all relative group cursor-pointer ${
                               isActive
-                                ? 'border-blue-500 ring-1 ring-blue-500 bg-neutral-900 shadow-md'
+                                ? 'border-gold-500 ring-1 ring-gold-500 bg-neutral-900 shadow-md'
                                 : 'border-neutral-800 hover:border-neutral-600 bg-neutral-950 opacity-75 hover:opacity-100'
                             }`}
                             onClick={() => setActiveImageIdx(index)}
@@ -521,9 +521,9 @@ export default function CarDetailsModal({
                         className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white rounded-lg flex items-center space-x-1.5 transition-colors cursor-pointer"
                       >
                         {isDownloadingSingle ? (
-                          <Loader2 className="w-3 h-3 animate-spin text-blue-400" />
+                          <Loader2 className="w-3 h-3 animate-spin text-gold-400" />
                         ) : (
-                          <Download className="w-3 h-3 text-blue-400" />
+                          <Download className="w-3 h-3 text-gold-400" />
                         )}
                         <span>DOWNLOAD PHOTO</span>
                       </button>
@@ -626,7 +626,7 @@ export default function CarDetailsModal({
                   )}
                   <div className="flex justify-between py-1.5 border-b border-neutral-800/70">
                     <span className="text-neutral-400 uppercase tracking-wider">PHOTO GALLERY</span>
-                    <span className="font-bold text-blue-500 uppercase">
+                    <span className="font-bold text-gold-500 uppercase">
                       {currentImages.length > 0 ? `${currentImages.length} PHOTOS` : 'COMING SOON'}
                     </span>
                   </div>
@@ -645,7 +645,7 @@ export default function CarDetailsModal({
                   <span className="font-mono text-[9px] uppercase tracking-widest text-neutral-400 block mb-1">
                     TOTAL INVESTMENT VALUE
                   </span>
-                  <div className={`font-sans text-2xl sm:text-3xl font-black tracking-tight ${!car.price || car.price <= 0 ? 'text-blue-500' : 'text-white'}`}>
+                  <div className={`font-sans text-2xl sm:text-3xl font-black tracking-tight ${!car.price || car.price <= 0 ? 'text-gold-500' : 'text-white'}`}>
                     {formatCurrency(car.price)}
                   </div>
                   <span className="font-mono text-[9px] text-emerald-400 font-bold block mt-1 uppercase">
@@ -659,7 +659,7 @@ export default function CarDetailsModal({
                     href={waInquiryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-blue-800 hover:bg-blue-700 border border-blue-500/40 text-white font-extrabold uppercase py-3.5 px-4 rounded-xl text-xs tracking-wider transition-all duration-200 shadow-lg shadow-blue-900/30 flex items-center justify-center space-x-2 cursor-pointer"
+                    className="w-full bg-gold-800 hover:bg-gold-700 border border-gold-500/40 text-white font-extrabold uppercase py-3.5 px-4 rounded-xl text-xs tracking-wider transition-all duration-200 shadow-lg shadow-gold-900/30 flex items-center justify-center space-x-2 cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4 text-white" />
                     <span>INQUIRE ON WHATSAPP DIRECTLY</span>
@@ -696,7 +696,7 @@ export default function CarDetailsModal({
                           onClick={() => setInquiryType(type)}
                           className={`py-2 px-2 text-[10px] font-bold uppercase tracking-wider rounded-lg border transition-all cursor-pointer text-center ${
                             inquiryType === type
-                              ? 'bg-blue-800 text-white border-blue-500'
+                              ? 'bg-gold-800 text-white border-gold-500'
                               : 'bg-neutral-900 text-neutral-400 border-neutral-800 hover:text-white'
                           }`}
                         >
@@ -715,7 +715,7 @@ export default function CarDetailsModal({
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Alhaji Ibrahim"
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-blue-500 focus:outline-none text-xs font-mono"
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono"
                       />
                     </div>
 
@@ -729,7 +729,7 @@ export default function CarDetailsModal({
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         placeholder="0816 733 2017"
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-blue-500 focus:outline-none text-xs font-mono"
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono"
                       />
                     </div>
 
@@ -742,7 +742,7 @@ export default function CarDetailsModal({
                         value={emailAddress}
                         onChange={(e) => setEmailAddress(e.target.value)}
                         placeholder="vip@client.ng"
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-blue-500 focus:outline-none text-xs font-mono"
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono"
                       />
                     </div>
 
@@ -755,7 +755,7 @@ export default function CarDetailsModal({
                         value={inquiryMessage}
                         onChange={(e) => setInquiryMessage(e.target.value)}
                         placeholder="Request showroom inspection or specific vehicle questions..."
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-blue-500 focus:outline-none text-xs font-mono resize-none"
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono resize-none"
                       />
                     </div>
 
@@ -806,7 +806,7 @@ export default function CarDetailsModal({
                   className="p-2 bg-black/80 hover:bg-neutral-800 text-white rounded-full border border-neutral-700 transition-colors cursor-pointer"
                   title="Download Photo"
                 >
-                  <Download className="w-5 h-5 text-blue-400" />
+                  <Download className="w-5 h-5 text-gold-400" />
                 </button>
                 <button
                   onClick={() => setIsLightboxOpen(false)}

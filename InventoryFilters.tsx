@@ -111,7 +111,7 @@ export default function InventoryFilters({
             <input
               id="inventory-search-input"
               type="text"
-              className="block w-full pl-11 pr-4 py-3.5 bg-black border border-white/15 rounded-xl text-sm text-white placeholder-neutral-500 transition-colors focus:border-blue-500 focus:outline-none font-sans"
+              className="block w-full pl-11 pr-4 py-3.5 bg-black border border-white/15 rounded-xl text-sm text-white placeholder-neutral-500 transition-colors focus:border-gold-500 focus:outline-none font-sans"
               placeholder="Search model, make, trim or spec (e.g., G63, Range Rover, ML350, C300, Corolla)..."
               value={filters.search}
               onChange={(e) => setFilters({ ...filters, search: e.target.value })}
@@ -126,7 +126,7 @@ export default function InventoryFilters({
 
           <button
             type="submit"
-            className="bg-blue-800 hover:bg-blue-700 border border-blue-500/40 text-white px-7 py-3.5 font-display text-xs font-extrabold tracking-[0.2em] uppercase rounded-xl cursor-pointer flex items-center justify-center space-x-2 shrink-0 transition-colors"
+            className="bg-gold-800 hover:bg-gold-700 border border-gold-500/40 text-white px-7 py-3.5 font-display text-xs font-extrabold tracking-[0.2em] uppercase rounded-xl cursor-pointer flex items-center justify-center space-x-2 shrink-0 transition-colors"
             id="search-action-btn"
           >
             <span>SEARCH FLEET</span>
@@ -153,7 +153,7 @@ export default function InventoryFilters({
                   }}
                   className={`px-3.5 py-1.5 text-[10px] font-mono font-bold transition-all cursor-pointer rounded-lg uppercase tracking-wider border whitespace-nowrap shrink-0 ${
                     isSelected
-                      ? 'bg-blue-800 text-white border-blue-500'
+                      ? 'bg-gold-800 text-white border-gold-500'
                       : 'bg-black hover:border-white/30 border-white/10 text-neutral-400 hover:text-white'
                   }`}
                   id={`quick-tag-${tag}`}
@@ -171,7 +171,7 @@ export default function InventoryFilters({
             </span>
             <select
               id="inventory-sort-select"
-              className="bg-black border border-white/15 rounded-xl px-3.5 py-2 text-[10px] font-mono text-white uppercase tracking-wider cursor-pointer focus:border-blue-500 focus:outline-none"
+              className="bg-black border border-white/15 rounded-xl px-3.5 py-2 text-[10px] font-mono text-white uppercase tracking-wider cursor-pointer focus:border-gold-500 focus:outline-none"
               value={filters.sortBy}
               onChange={(e) => {
                 setFilters({ ...filters, sortBy: e.target.value as FilterState['sortBy'] });
@@ -195,7 +195,7 @@ export default function InventoryFilters({
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center space-x-1.5 text-xs font-mono text-blue-400 hover:text-white transition-colors cursor-pointer tracking-wider uppercase"
+            className="flex items-center space-x-1.5 text-xs font-mono text-gold-400 hover:text-white transition-colors cursor-pointer tracking-wider uppercase"
             id="filters-reset-btn"
           >
             <RotateCcw className="w-3.5 h-3.5" />

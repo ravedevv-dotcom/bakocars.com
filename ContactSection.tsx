@@ -43,8 +43,8 @@ export default function ContactSection() {
     >
       <div className="text-center md:text-left mb-8 border-b border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="w-11 h-11 rounded-xl bg-blue-950/40 border border-blue-500/35 flex items-center justify-center mb-3 mx-auto md:mx-0">
-            <MapPin className="w-5 h-5 text-blue-500" />
+          <div className="w-11 h-11 rounded-xl bg-gold-950/40 border border-gold-500/35 flex items-center justify-center mb-3 mx-auto md:mx-0">
+            <MapPin className="w-5 h-5 text-gold-500" />
           </div>
           <h2 className="font-sans text-xl sm:text-3xl font-black text-white tracking-[0.2em] uppercase">VISIT OUR SHOWROOM</h2>
           <p className="text-xs font-mono text-white/45 mt-1 tracking-widest uppercase">LOCATED BEHIND TSUKUNDA HOUSE, ABUJA, NIGERIA • EST. 2020</p>
@@ -56,7 +56,7 @@ export default function ContactSection() {
             href="https://wa.me/message/JCOUM7I4Z2XVB1"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-2 bg-blue-800 hover:bg-blue-700 border border-blue-500/40 rounded-xl text-white font-mono text-[10px] font-bold uppercase tracking-wider px-4 py-2.5 transition-all shadow-lg shadow-blue-900/30"
+            className="flex items-center space-x-2 bg-gold-800 hover:bg-gold-700 border border-gold-500/40 rounded-xl text-white font-mono text-[10px] font-bold uppercase tracking-wider px-4 py-2.5 transition-all shadow-lg shadow-gold-900/30"
             id="chat-whatsapp-contact-btn"
           >
             <MessageCircle className="w-3.5 h-3.5 text-white" />
@@ -69,7 +69,7 @@ export default function ContactSection() {
             className="flex items-center space-x-2 bg-neutral-900 hover:bg-neutral-800 border border-white/15 rounded-xl text-white font-mono text-[10px] font-bold uppercase tracking-wider px-4 py-2.5 transition-all"
             id="dm-instagram-contact-btn"
           >
-            <Instagram className="w-3.5 h-3.5 text-blue-400" />
+            <Instagram className="w-3.5 h-3.5 text-gold-400" />
             <span>CHAT ON INSTAGRAM</span>
           </a>
         </div>
@@ -82,23 +82,23 @@ export default function ContactSection() {
           <div className="space-y-4">
             {locations.map((loc, idx) => (
               <div key={idx} className="space-y-3 bg-black border border-white/10 p-6 rounded-xl">
-                <h3 className="font-sans text-xs font-bold tracking-[0.2em] text-blue-500 uppercase">{loc.title}</h3>
+                <h3 className="font-sans text-xs font-bold tracking-[0.2em] text-gold-500 uppercase">{loc.title}</h3>
                 
                 <div className="space-y-2 text-xs text-white/75">
                   <p className="flex items-start space-x-2.5">
-                    <MapPin className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-gold-500 flex-shrink-0 mt-0.5" />
                     <span>{loc.address}</span>
                   </p>
                   <p className="flex items-center space-x-2.5 pl-6 font-mono text-[9px] text-white/40 tracking-widest uppercase">
                     <span>COORDINATES: {loc.coords}</span>
                   </p>
                   <p className="flex items-center space-x-2.5">
-                    <Phone className="w-4 h-4 text-blue-500 flex-shrink-0" />
+                    <Phone className="w-4 h-4 text-gold-500 flex-shrink-0" />
                     <span className="font-mono text-white">{loc.tel}</span>
                   </p>
                   <p className="flex items-center space-x-2.5">
-                    <Mail className="w-4 h-4 text-blue-500 flex-shrink-0" />
-                    <a href={`mailto:${loc.email}`} className="hover:text-white transition-colors text-blue-400 font-mono">{loc.email}</a>
+                    <Mail className="w-4 h-4 text-gold-500 flex-shrink-0" />
+                    <a href={`mailto:${loc.email}`} className="hover:text-white transition-colors text-gold-400 font-mono">{loc.email}</a>
                   </p>
                 </div>
               </div>
@@ -108,7 +108,7 @@ export default function ContactSection() {
           {/* Dealership Hours */}
           <div className="bg-black border border-white/10 p-6 rounded-xl space-y-3">
             <h3 className="font-sans text-xs font-bold tracking-[0.2em] text-white uppercase flex items-center space-x-2">
-              <Clock className="w-4 h-4 text-blue-500" />
+              <Clock className="w-4 h-4 text-gold-500" />
               <span>SHOWROOM SCHEDULE</span>
             </h3>
 
@@ -119,7 +119,7 @@ export default function ContactSection() {
               </div>
               <div className="flex justify-between text-white uppercase">
                 <span>SUNDAY Showroom</span>
-                <span className="font-bold text-blue-500">APPOINTMENT ONLY</span>
+                <span className="font-bold text-gold-500">APPOINTMENT ONLY</span>
               </div>
             </div>
           </div>
@@ -128,8 +128,8 @@ export default function ContactSection() {
           <div className="relative h-44 rounded-xl bg-black border border-white/10 overflow-hidden flex flex-col justify-end p-4 group">
             <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-              <div className="h-6 w-6 rounded-full bg-blue-600/20 border border-blue-500 flex items-center justify-center animate-ping" />
-              <div className="h-3 w-3 bg-blue-500 rounded-full border border-black absolute top-1.5" />
+              <div className="h-6 w-6 rounded-full bg-gold-600/20 border border-gold-500 flex items-center justify-center animate-ping" />
+              <div className="h-3 w-3 bg-gold-500 rounded-full border border-black absolute top-1.5" />
             </div>
             
             <div className="relative z-10 bg-neutral-950/90 backdrop-blur-md border border-white/10 p-3 rounded-lg flex items-center justify-between">
@@ -141,7 +141,7 @@ export default function ContactSection() {
                 href="https://www.google.com/maps/search/?api=1&query=Tsukunda%20House,%20Abuja,%20Nigeria"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center space-x-1.5 text-[9px] font-mono text-white bg-blue-800 hover:bg-blue-700 px-3 py-1.5 rounded-lg transition-all"
+                className="flex items-center space-x-1.5 text-[9px] font-mono text-white bg-gold-800 hover:bg-gold-700 px-3 py-1.5 rounded-lg transition-all"
               >
                 <Compass className="w-3 h-3" />
                 <span>OPEN DIRECTIONS</span>
@@ -166,7 +166,7 @@ export default function ContactSection() {
                   type="text"
                   required
                   placeholder="Your Full Name"
-                  className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
@@ -180,7 +180,7 @@ export default function ContactSection() {
                     type="email"
                     required
                     placeholder="yourname@example.com"
-                    className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-blue-500 transition-colors"
+                    className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
@@ -193,7 +193,7 @@ export default function ContactSection() {
                     type="tel"
                     required
                     placeholder="e.g. 0816 733 2017"
-                    className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-blue-500 transition-colors"
+                    className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />
@@ -207,7 +207,7 @@ export default function ContactSection() {
                   required
                   rows={4}
                   placeholder="Type your vehicle inquiry, trade-in info, or scheduling request here..."
-                  className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
                   value={userMsg}
                   onChange={(e) => setUserMsg(e.target.value)}
                 />
@@ -215,7 +215,7 @@ export default function ContactSection() {
 
               <button
                 type="submit"
-                className="w-full bg-blue-800 hover:bg-blue-700 border border-blue-500/40 text-white font-sans text-xs font-extrabold tracking-[0.2em] py-4 rounded-xl transition-all cursor-pointer uppercase flex items-center justify-center space-x-2 shadow-lg shadow-blue-900/30"
+                className="w-full bg-gold-800 hover:bg-gold-700 border border-gold-500/40 text-white font-sans text-xs font-extrabold tracking-[0.2em] py-4 rounded-xl transition-all cursor-pointer uppercase flex items-center justify-center space-x-2 shadow-lg shadow-gold-900/30"
                 id="contact-form-submit-btn"
               >
                 <Mail className="w-4 h-4 text-white" />
@@ -229,12 +229,12 @@ export default function ContactSection() {
               className="text-center py-12 px-4 space-y-4"
               id="showroom-contact-success"
             >
-              <div className="relative inline-flex items-center justify-center w-12 h-12 bg-blue-950/40 border border-blue-500/40 rounded-xl">
-                <CheckCircle2 className="w-6 h-6 text-blue-500" />
+              <div className="relative inline-flex items-center justify-center w-12 h-12 bg-gold-950/40 border border-gold-500/40 rounded-xl">
+                <CheckCircle2 className="w-6 h-6 text-gold-500" />
               </div>
               <div>
                 <h3 className="font-sans text-sm font-bold tracking-[0.2em] uppercase text-white">MESSAGE DISPATCHED TO BAKO CARS</h3>
-                <p className="text-[9px] font-mono text-blue-400 tracking-widest mt-1 uppercase">DESTINATION: BAKOCARSLTD@YAHOO.COM</p>
+                <p className="text-[9px] font-mono text-gold-400 tracking-widest mt-1 uppercase">DESTINATION: BAKOCARSLTD@YAHOO.COM</p>
               </div>
               <p className="text-white/65 text-xs leading-relaxed max-w-md mx-auto">
                 Thank you, <span className="font-bold text-white">{name}</span>. Your inquiry message has been compiled and dispatched to <span className="text-white font-bold">bakocarsltd@yahoo.com</span>. Our Abuja concierge team will contact you shortly via email or phone at <span className="text-white font-bold">{phone}</span>.
@@ -257,7 +257,7 @@ export default function ContactSection() {
                   href="https://wa.me/message/JCOUM7I4Z2XVB1"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3 bg-blue-800 hover:bg-blue-700 text-white text-[9px] font-mono font-bold rounded-xl tracking-widest transition-colors cursor-pointer uppercase flex items-center space-x-1.5"
+                  className="px-6 py-3 bg-gold-800 hover:bg-gold-700 text-white text-[9px] font-mono font-bold rounded-xl tracking-widest transition-colors cursor-pointer uppercase flex items-center space-x-1.5"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-white" />
                   <span>CONTINUE ON WHATSAPP</span>

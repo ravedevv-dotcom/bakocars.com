@@ -53,11 +53,11 @@ export default function FaqSection() {
         {/* Core FAQ Stacked Heading */}
         <div className="text-center mb-10">
           <h2 className="font-sans font-black tracking-widest text-2xl sm:text-3xl uppercase leading-tight">
-            <span className="text-blue-500 mr-2">FREQUENTLY</span>
+            <span className="text-gold-500 mr-2">FREQUENTLY</span>
             <span className="text-white">ASKED</span>
             <span className="block text-white mt-1">QUESTIONS</span>
           </h2>
-          <div className="h-[3px] bg-blue-700 w-24 mx-auto mt-3.5 rounded-full" />
+          <div className="h-[3px] bg-gold-700 w-24 mx-auto mt-3.5 rounded-full" />
         </div>
 
         {/* ACCORDION CONTAINER */}
@@ -74,14 +74,14 @@ export default function FaqSection() {
                   className="w-full py-5 px-4 flex items-center justify-between text-left focus:outline-none group select-none cursor-pointer"
                 >
                   <span className={`font-sans font-extrabold tracking-widest text-[11px] sm:text-[13px] transition-colors uppercase ${
-                    isOpen ? 'text-blue-400' : 'text-white/90 group-hover:text-blue-400'
+                    isOpen ? 'text-gold-400' : 'text-white/90 group-hover:text-gold-400'
                   }`}>
                     {faq.question}
                   </span>
                   
-                  <div className="text-white/40 group-hover:text-blue-400 transition-colors shrink-0 ml-4">
+                  <div className="text-white/40 group-hover:text-gold-400 transition-colors shrink-0 ml-4">
                     {isOpen ? (
-                      <Minus className="w-4 h-4 text-blue-500" />
+                      <Minus className="w-4 h-4 text-gold-500" />
                     ) : (
                       <Plus className="w-4 h-4" />
                     )}

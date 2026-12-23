@@ -13,7 +13,7 @@ export default function BrandMarquee() {
     { name: 'HONDA', style: 'font-serif tracking-[0.3em] font-extrabold' },
     { name: 'LEXUS', style: 'font-sans tracking-[0.45em] font-black italic text-[13px]' },
     { name: 'JEEP', style: 'font-mono tracking-[0.4em] font-black text-[13px]' },
-    { name: 'BRABUS', style: 'font-sans tracking-[0.3em] font-black border border-blue-500/40 rounded-full px-3.5 py-0.5 text-[10px] bg-blue-950/40 text-blue-300' },
+    { name: 'BRABUS', style: 'font-sans tracking-[0.3em] font-black border border-gold-500/40 rounded-full px-3.5 py-0.5 text-[10px] bg-gold-950/40 text-gold-300' },
     { name: 'TESLA', style: 'font-mono tracking-[0.5em] font-bold text-[12px]' },
     { name: 'BYD', style: 'font-sans tracking-[0.35em] font-extrabold italic' },
     { name: 'FORD', style: 'font-serif italic font-black tracking-[0.25em]' },
@@ -45,7 +45,7 @@ export default function BrandMarquee() {
           {DUPLICATED_BRANDS.map((brand, i) => (
             <div
               key={`marquee-brand-${i}`}
-              className={`text-white/80 hover:text-blue-500 transition-colors duration-300 text-sm sm:text-base cursor-default select-none flex-shrink-0 ${brand.style}`}
+              className={`text-white/80 hover:text-gold-500 transition-colors duration-300 text-sm sm:text-base cursor-default select-none flex-shrink-0 ${brand.style}`}
             >
               {brand.name}
             </div>

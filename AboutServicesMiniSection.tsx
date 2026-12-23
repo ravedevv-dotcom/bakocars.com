@@ -28,7 +28,7 @@ export default function AboutServicesMiniSection({
       subtitle: 'VERIFIED SHOWROOM FLEET',
       description: 'Handpicked exotic Mercedes-Benz, performance Toyotas, Range Rovers, and luxury sports cars with full paid customs duties and verified titles.',
       icon: Car,
-      accent: 'border-white/10 hover:border-blue-600/60',
+      accent: 'border-white/10 hover:border-gold-600/60',
       badge: 'DUTY PAID',
       actionText: 'BROWSE INVENTORY',
       onClick: onExploreInventory,
@@ -40,7 +40,7 @@ export default function AboutServicesMiniSection({
       subtitle: 'INSTANT FAIR APPRAISALS',
       description: 'Upgrade your current machine with zero hassle. We offer market-leading valuations, transparent vehicle exchanges, and rapid ownership transfer.',
       icon: RefreshCw,
-      accent: 'border-white/10 hover:border-blue-600/60',
+      accent: 'border-white/10 hover:border-gold-600/60',
       badge: 'SAME-DAY DEAL',
       actionText: 'TRADE-IN INQUIRY',
       onClick: onTradeInClick,
@@ -52,9 +52,9 @@ export default function AboutServicesMiniSection({
       subtitle: 'USA • EUROPE • DUBAI • CANADA',
       description: 'Custom vehicle procurement from global auctions and verified premier dealers straight to Abuja with express customs clearance and door-to-door delivery.',
       icon: Globe,
-      accent: 'border-blue-600/60 hover:border-blue-500 ring-1 ring-blue-600/20',
+      accent: 'border-gold-600/60 hover:border-gold-500 ring-1 ring-gold-600/20',
       badge: '🔥 40% OFF IMPORT PROMO',
-      badgeClass: 'bg-blue-700 text-white font-black shadow-md shadow-blue-900/40',
+      badgeClass: 'bg-gold-700 text-white font-black shadow-md shadow-gold-900/40',
       actionText: 'CLAIM 40% IMPORT DEAL',
       isPromo: true,
       onClick: onContactClick,
@@ -82,17 +82,17 @@ export default function AboutServicesMiniSection({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
           <div>
             <div className="flex items-center space-x-2">
-              <span className="font-mono text-[9px] sm:text-[10px] uppercase font-bold text-blue-500 tracking-[0.3em]">
+              <span className="font-mono text-[9px] sm:text-[10px] uppercase font-bold text-gold-500 tracking-[0.3em]">
                 THE COMPLETE AUTOMOTIVE ECOSYSTEM
               </span>
-              <span className="w-8 h-[1px] bg-blue-600/60" />
+              <span className="w-8 h-[1px] bg-gold-600/60" />
             </div>
 
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1.5">
               <h2 className="font-sans font-black text-2xl sm:text-3xl lg:text-4xl text-white tracking-wider uppercase">
                 WHAT WE DO AT BAKO CARS
               </h2>
-              <span className="font-signature text-2xl sm:text-3xl text-blue-500 transform -rotate-2 select-none">
+              <span className="font-signature text-2xl sm:text-3xl text-gold-500 transform -rotate-2 select-none">
                 Abuja Premier Hub
               </span>
             </div>
@@ -103,7 +103,7 @@ export default function AboutServicesMiniSection({
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center space-x-2 bg-blue-800 hover:bg-blue-700 border border-blue-500/40 rounded-xl text-white font-sans text-[11px] font-bold tracking-widest uppercase px-5 py-3 transition-all shadow-lg shadow-blue-900/30"
+              className="inline-flex items-center space-x-2 bg-gold-800 hover:bg-gold-700 border border-gold-500/40 rounded-xl text-white font-sans text-[11px] font-bold tracking-widest uppercase px-5 py-3 transition-all shadow-lg shadow-gold-900/30"
             >
               <MessageCircle className="w-4 h-4 text-white" />
               <span>DIRECT DESK CHAT</span>
@@ -128,7 +128,7 @@ export default function AboutServicesMiniSection({
                 <div className="space-y-4">
                   {/* Top Bar: Icon + Number / Promo Badge */}
                   <div className="flex items-start justify-between">
-                    <div className={`p-2.5 rounded-xl bg-black border ${service.isPromo ? 'border-blue-500 text-blue-500' : 'border-white/10 text-blue-500'} group-hover:scale-105 transition-transform`}>
+                    <div className={`p-2.5 rounded-xl bg-black border ${service.isPromo ? 'border-gold-500 text-gold-500' : 'border-white/10 text-gold-500'} group-hover:scale-105 transition-transform`}>
                       <Icon className="w-5 h-5" />
                     </div>
 
@@ -146,7 +146,7 @@ export default function AboutServicesMiniSection({
                     <span className="font-mono text-[8.5px] text-white/45 tracking-[0.25em] block uppercase">
                       {service.subtitle}
                     </span>
-                    <h3 className="font-sans font-black text-base text-white uppercase tracking-wide mt-1 group-hover:text-blue-400 transition-colors">
+                    <h3 className="font-sans font-black text-base text-white uppercase tracking-wide mt-1 group-hover:text-gold-400 transition-colors">
                       {service.title}
                     </h3>
                   </div>
@@ -167,7 +167,7 @@ export default function AboutServicesMiniSection({
                         window.open(waUrl, '_blank');
                       }
                     }}
-                    className="w-full flex items-center justify-between font-sans text-[10px] font-extrabold tracking-widest text-white/75 group-hover:text-blue-400 uppercase transition-colors text-left cursor-pointer"
+                    className="w-full flex items-center justify-between font-sans text-[10px] font-extrabold tracking-widest text-white/75 group-hover:text-gold-400 uppercase transition-colors text-left cursor-pointer"
                   >
                     <span>{service.actionText}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

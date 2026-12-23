@@ -53,11 +53,11 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
         {!submitted ? (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="flex items-center space-x-3 pb-4 border-b border-white/10">
-              <div className="p-2.5 bg-blue-950/40 border border-blue-500/35 rounded-xl text-blue-500">
+              <div className="p-2.5 bg-gold-950/40 border border-gold-500/35 rounded-xl text-gold-500">
                 <Bell className="w-5 h-5" />
               </div>
               <div>
-                <span className="font-mono text-[9px] text-blue-500 uppercase tracking-[0.2em] block font-bold">
+                <span className="font-mono text-[9px] text-gold-500 uppercase tracking-[0.2em] block font-bold">
                   PRICE NOTIFICATION ALERT
                 </span>
                 <h3 className="font-sans text-lg font-black text-white uppercase tracking-wider">
@@ -72,7 +72,7 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
                 <span className="font-sans text-xs font-bold text-white uppercase">{car.year} {car.make} {car.model}</span>
                 <span className="font-mono text-[9px] text-white/45 block mt-0.5">STOCK NO: {car.stockNumber || 'N/A'}</span>
               </div>
-              <span className="bg-blue-800 text-white rounded-md font-mono text-[9px] font-bold px-2.5 py-1 uppercase tracking-widest">
+              <span className="bg-gold-800 text-white rounded-md font-mono text-[9px] font-bold px-2.5 py-1 uppercase tracking-widest">
                 INQUIRE LISTING
               </span>
             </div>
@@ -93,7 +93,7 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
                     type="text"
                     required
                     placeholder="Your Full Name"
-                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-blue-500"
+                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-gold-500"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                   />
@@ -111,7 +111,7 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
                     type="email"
                     required
                     placeholder="yourname@example.com"
-                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-blue-500"
+                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-gold-500"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
@@ -129,7 +129,7 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
                     type="tel"
                     required
                     placeholder="e.g. 0816 733 2017"
-                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-blue-500"
+                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-gold-500"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />
@@ -139,7 +139,7 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
 
             <button
               type="submit"
-              className="w-full bg-blue-800 hover:bg-blue-700 text-white font-sans text-xs font-bold tracking-[0.2em] py-4 rounded-xl transition-all cursor-pointer uppercase flex items-center justify-center space-x-2"
+              className="w-full bg-gold-800 hover:bg-gold-700 text-white font-sans text-xs font-bold tracking-[0.2em] py-4 rounded-xl transition-all cursor-pointer uppercase flex items-center justify-center space-x-2"
               id="subscribe-price-alert-submit-btn"
             >
               <Bell className="w-4 h-4 text-white" />
@@ -148,12 +148,12 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
           </form>
         ) : (
           <div className="text-center py-6 space-y-4">
-            <div className="w-12 h-12 bg-blue-950/40 border border-blue-500/40 rounded-xl flex items-center justify-center mx-auto text-blue-500">
+            <div className="w-12 h-12 bg-gold-950/40 border border-gold-500/40 rounded-xl flex items-center justify-center mx-auto text-gold-500">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
               <h3 className="font-sans text-sm font-bold tracking-[0.2em] uppercase text-white">PRICE ALERT ACTIVATED!</h3>
-              <p className="text-[9px] font-mono text-blue-400 tracking-widest mt-1 uppercase">
+              <p className="text-[9px] font-mono text-gold-400 tracking-widest mt-1 uppercase">
                 SUBSCRIPTION STORED FOR {car.make} {car.model}
               </p>
             </div>
@@ -162,7 +162,7 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
             </p>
             <button
               onClick={onClose}
-              className="px-6 py-3 bg-blue-800 hover:bg-blue-700 text-white text-[10px] font-mono rounded-xl tracking-widest transition-colors cursor-pointer uppercase"
+              className="px-6 py-3 bg-gold-800 hover:bg-gold-700 text-white text-[10px] font-mono rounded-xl tracking-widest transition-colors cursor-pointer uppercase"
             >
               DONE / CLOSE
             </button>

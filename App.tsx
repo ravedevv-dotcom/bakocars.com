@@ -32,7 +32,6 @@ import CloudPhotoManagerModal from './CloudPhotoManagerModal';
 // Icons
 import {
   Car as CarIcon,
-  Camera,
   AlertCircle,
   Award,
   Disc,
@@ -290,7 +289,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-blue-700/40 selection:text-white antialiased overflow-x-hidden flex flex-col justify-between">
+    <div className="min-h-screen bg-black text-white font-sans selection:bg-gold-700/40 selection:text-white antialiased overflow-x-hidden flex flex-col justify-between">
       
       {/* Sticky Premium Header navbar */}
       <Header
@@ -348,8 +347,8 @@ export default function App() {
               className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12"
             >
               <div className="text-center">
-                <div className="inline-flex items-center space-x-2 text-[9.5px] font-mono text-blue-400 tracking-[0.25em] uppercase bg-blue-950/40 px-4 py-1.5 border border-blue-500/35 rounded-full mb-4">
-                  <CarIcon className="w-3.5 h-3.5 text-blue-500" />
+                <div className="inline-flex items-center space-x-2 text-[9.5px] font-mono text-gold-400 tracking-[0.25em] uppercase bg-gold-950/40 px-4 py-1.5 border border-gold-500/35 rounded-full mb-4">
+                  <CarIcon className="w-3.5 h-3.5 text-gold-500" />
                   <span>curated showroom fleet</span>
                 </div>
                 <h2 className="font-sans text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-[0.2em] uppercase">
@@ -388,7 +387,7 @@ export default function App() {
                     </div>
                     <button
                       onClick={() => setComparedCarIds([])}
-                      className="mt-3 sm:mt-0 font-mono text-[9px] font-bold text-white/60 hover:text-white uppercase tracking-[0.2em] border border-white/15 hover:border-blue-500 rounded-xl px-4 py-2 transition-all cursor-pointer"
+                      className="mt-3 sm:mt-0 font-mono text-[9px] font-bold text-white/60 hover:text-white uppercase tracking-[0.2em] border border-white/15 hover:border-gold-500 rounded-xl px-4 py-2 transition-all cursor-pointer"
                     >
                       Clear Comparison
                     </button>
@@ -422,7 +421,7 @@ export default function App() {
                                       }}
                                     />
                                     <div>
-                                      <span className="font-mono text-[8px] text-blue-500 block tracking-widest">{car.year} • {car.make}</span>
+                                      <span className="font-mono text-[8px] text-gold-500 block tracking-widest">{car.year} • {car.make}</span>
                                       <span className="font-display font-black text-xs sm:text-sm tracking-tight text-white block truncate">{car.model}</span>
                                     </div>
                                   </div>
@@ -437,7 +436,7 @@ export default function App() {
                             {comparedCarIds.map(carId => {
                               const car = vehicles.find(c => c.id === carId);
                               return (
-                                <td key={carId} className={`py-3 px-4 font-bold ${car && (!car.price || car.price <= 0) ? 'text-blue-500' : 'text-white'}`}>
+                                <td key={carId} className={`py-3 px-4 font-bold ${car && (!car.price || car.price <= 0) ? 'text-gold-500' : 'text-white'}`}>
                                   {car ? formatCurrency(car.price) : '-'}
                                 </td>
                               );
@@ -529,7 +528,7 @@ export default function App() {
                                   <div className="flex flex-col sm:flex-row gap-2">
                                     <button
                                       onClick={() => handleViewCarDetails(car, 'Inquiry')}
-                                      className="flex-1 bg-blue-800 hover:bg-blue-700 text-white font-sans font-black text-[9px] uppercase tracking-[0.15em] py-2.5 rounded-xl text-center cursor-pointer transition-colors"
+                                      className="flex-1 bg-gold-800 hover:bg-gold-700 text-white font-sans font-black text-[9px] uppercase tracking-[0.15em] py-2.5 rounded-xl text-center cursor-pointer transition-colors"
                                     >
                                       SPEC VIEW
                                     </button>
@@ -581,7 +580,7 @@ export default function App() {
                   className="text-center py-20 bg-[#090909] border border-white/10 rounded-2xl space-y-5 max-w-xl mx-auto p-6"
                   id="inventory-empty-state"
                 >
-                  <div className="h-14 w-14 bg-blue-950/40 border border-blue-500/35 rounded-xl flex items-center justify-center mx-auto text-blue-500">
+                  <div className="h-14 w-14 bg-gold-950/40 border border-gold-500/35 rounded-xl flex items-center justify-center mx-auto text-gold-500">
                     <AlertCircle className="w-6 h-6" />
                   </div>
                   <div>
@@ -604,7 +603,7 @@ export default function App() {
                           sortBy: 'price-desc',
                         });
                       }}
-                      className="px-6 py-3 bg-blue-800 hover:bg-blue-700 text-white font-sans text-xs font-bold tracking-[0.2em] uppercase rounded-xl cursor-pointer transition-colors"
+                      className="px-6 py-3 bg-gold-800 hover:bg-gold-700 text-white font-sans text-xs font-bold tracking-[0.2em] uppercase rounded-xl cursor-pointer transition-colors"
                     >
                       RESET ALL SHOWROOM SEARCHES
                     </button>
@@ -644,8 +643,8 @@ export default function App() {
               className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12"
             >
               <div className="text-center">
-                <div className="inline-flex items-center space-x-2 text-[9.5px] font-mono text-blue-400 tracking-[0.25em] uppercase bg-blue-950/40 px-4 py-1.5 border border-blue-500/35 rounded-full mb-4">
-                  <Award className="w-3.5 h-3.5 text-blue-500" />
+                <div className="inline-flex items-center space-x-2 text-[9.5px] font-mono text-gold-400 tracking-[0.25em] uppercase bg-gold-950/40 px-4 py-1.5 border border-gold-500/35 rounded-full mb-4">
+                  <Award className="w-3.5 h-3.5 text-gold-500" />
                   <span>the bako luxury standard</span>
                 </div>
                 <h2 className="font-sans text-2xl sm:text-4xl font-black text-white tracking-[0.2em] uppercase">
@@ -682,19 +681,19 @@ export default function App() {
             
             <div className="flex items-center space-x-2.5">
               <div className="w-9 h-9 border border-white/15 bg-neutral-900 rounded-xl flex items-center justify-center">
-                <Disc className="w-4 h-4 text-blue-500 animate-spin duration-[15000ms]" />
+                <Disc className="w-4 h-4 text-gold-500 animate-spin duration-[15000ms]" />
               </div>
               <div>
                 <span className="font-sans text-base font-black tracking-[0.2em] text-white">BAKO.CARS</span>
-                <span className="block font-mono text-[8px] text-blue-500 tracking-wider -mt-1 uppercase">NIGERIA SELECT EXOTICS</span>
+                <span className="block font-mono text-[8px] text-gold-500 tracking-wider -mt-1 uppercase">NIGERIA SELECT EXOTICS</span>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-[10px] font-mono text-white/45 tracking-widest uppercase">
-              <button onClick={() => handleNavClick('hero')} className="hover:text-blue-400 transition-colors cursor-pointer">HOME</button>
-              <button onClick={() => handleNavClick('inventory')} className="hover:text-blue-400 transition-colors cursor-pointer">INVENTORY</button>
-              <button onClick={() => handleNavClick('concierge')} className="hover:text-blue-400 transition-colors cursor-pointer">WHY BAKO</button>
-              <button onClick={() => handleNavClick('contact')} className="hover:text-blue-400 transition-colors cursor-pointer">SHOWROOM DIRECTIONS</button>
+              <button onClick={() => handleNavClick('hero')} className="hover:text-gold-400 transition-colors cursor-pointer">HOME</button>
+              <button onClick={() => handleNavClick('inventory')} className="hover:text-gold-400 transition-colors cursor-pointer">INVENTORY</button>
+              <button onClick={() => handleNavClick('concierge')} className="hover:text-gold-400 transition-colors cursor-pointer">WHY BAKO</button>
+              <button onClick={() => handleNavClick('contact')} className="hover:text-gold-400 transition-colors cursor-pointer">SHOWROOM DIRECTIONS</button>
             </div>
           </div>
 
@@ -710,14 +709,6 @@ export default function App() {
                 INSPIRATION CREDITS &middot; styled with passion after Motor Cars of Nigeria.<br />
                 Proudly serving Nigeria & worldwide exotic collectors.
               </p>
-              <button
-                onClick={() => setShowPhotoManager(true)}
-                className="hover:text-blue-400 transition-colors flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-widest text-white/40 cursor-pointer pt-1"
-                title="Showroom Staff Media Manager"
-              >
-                <Camera className="w-3 h-3 text-blue-500" />
-                <span>Showroom Photo Manager</span>
-              </button>
             </div>
           </div>
         </div>

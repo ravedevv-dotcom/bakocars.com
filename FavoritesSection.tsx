@@ -37,7 +37,7 @@ export default function FavoritesSection({
       {/* Page Title & Controls */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-6">
         <div>
-          <span className="font-mono text-[10px] text-blue-500 tracking-[0.28em] uppercase font-bold block mb-2">
+          <span className="font-mono text-[10px] text-gold-500 tracking-[0.28em] uppercase font-bold block mb-2">
             PERSONAL GARAGE · {favoriteCars.length} SAVED
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-[0.06em] uppercase">
@@ -81,7 +81,7 @@ export default function FavoritesSection({
           className="text-center py-20 bg-[#090909] border border-white/10 rounded-2xl space-y-5 max-w-xl mx-auto p-6"
           id="favorites-empty-state"
         >
-          <div className="h-14 w-14 bg-neutral-900 border border-white/10 rounded-xl flex items-center justify-center mx-auto text-blue-500">
+          <div className="h-14 w-14 bg-neutral-900 border border-white/10 rounded-xl flex items-center justify-center mx-auto text-gold-500">
             <Heart className="w-6 h-6" />
           </div>
           <div>
@@ -94,7 +94,7 @@ export default function FavoritesSection({
           </div>
           <button
             onClick={onExploreInventory}
-            className="bg-blue-800 hover:bg-blue-700 text-white px-6 py-3.5 font-display text-xs font-extrabold tracking-[0.18em] uppercase rounded-xl cursor-pointer inline-flex items-center space-x-2 transition-colors"
+            className="bg-gold-800 hover:bg-gold-700 text-white px-6 py-3.5 font-display text-xs font-extrabold tracking-[0.18em] uppercase rounded-xl cursor-pointer inline-flex items-center space-x-2 transition-colors"
             id="fav-explore-inventory-btn"
           >
             <CarIcon className="w-4 h-4" />

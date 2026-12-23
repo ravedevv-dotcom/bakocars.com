@@ -60,7 +60,7 @@ export default function Header({
               className="group flex items-baseline gap-1.5 text-left cursor-pointer"
               id="header-logo-btn"
             >
-              <span className="text-2xl sm:text-3xl font-black tracking-tighter text-white group-hover:text-blue-500 transition-colors">
+              <span className="text-2xl sm:text-3xl font-black tracking-tighter text-white group-hover:text-gold-500 transition-colors">
                 BAKO
               </span>
               <span className="text-xl sm:text-2xl font-light text-white/75 tracking-[0.25em] uppercase">
@@ -88,7 +88,7 @@ export default function Header({
                     {isActive && (
                       <motion.div
                         layoutId="header-active-tab"
-                        className="absolute -bottom-1 left-0 right-0 h-[2px] bg-blue-600 rounded-full"
+                        className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gold-600 rounded-full"
                       />
                     )}
                   </button>
@@ -114,7 +114,7 @@ export default function Header({
 
               <button
                 onClick={() => onNavClick('contact')}
-                className="px-6 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-700 border border-blue-500/40 text-[10px] tracking-[0.2em] uppercase font-extrabold cursor-pointer transition-all duration-300 text-white shadow-lg shadow-blue-900/30"
+                className="px-6 py-2.5 rounded-xl bg-gold-800 hover:bg-gold-700 border border-gold-500/40 text-[10px] tracking-[0.2em] uppercase font-extrabold cursor-pointer transition-all duration-300 text-white shadow-lg shadow-gold-900/30"
                 id="header-inquiry-btn"
               >
                 Inquiry
@@ -125,7 +125,7 @@ export default function Header({
             <div className="flex md:hidden items-center" id="mobile-nav-toggle-container">
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="p-2.5 border border-white/15 rounded-xl bg-neutral-950 text-white hover:border-blue-500 focus:outline-none transition-colors"
+                className="p-2.5 border border-white/15 rounded-xl bg-neutral-950 text-white hover:border-gold-500 focus:outline-none transition-colors"
                 id="mobile-menu-btn"
                 aria-label="Open Menu"
               >
@@ -164,7 +164,7 @@ export default function Header({
                 <div className="flex items-center justify-between pb-5 border-b border-white/10">
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-xl font-black tracking-tighter text-white">BAKO</span>
-                    <span className="text-base font-light text-blue-500 tracking-wider">CARS</span>
+                    <span className="text-base font-light text-gold-500 tracking-wider">CARS</span>
                   </div>
                   <button
                     onClick={() => setMobileMenuOpen(false)}
@@ -186,7 +186,7 @@ export default function Header({
                       }}
                       className={`text-left font-sans text-xs sm:text-sm tracking-[0.22em] uppercase py-3 px-4 rounded-xl cursor-pointer transition-colors ${
                         activeSection === item.id
-                          ? 'text-white font-extrabold bg-blue-900/40 border border-blue-500/40'
+                          ? 'text-white font-extrabold bg-gold-900/40 border border-gold-500/40'
                           : 'text-white/60 hover:text-white hover:bg-white/5'
                       }`}
                       id={`mobile-nav-link-${item.id}`}
@@ -207,10 +207,10 @@ export default function Header({
                   className="w-full flex items-center justify-between bg-neutral-900 hover:bg-neutral-800 border border-white/10 rounded-xl px-4 py-3.5 text-[9px] font-mono text-white transition-all uppercase tracking-[0.16em]"
                 >
                   <div className="flex items-center space-x-2">
-                    <CarIcon className="w-4 h-4 text-blue-500" />
+                    <CarIcon className="w-4 h-4 text-gold-500" />
                     <span>SHOWROOM INVENTORY</span>
                   </div>
-                  <span className="bg-blue-700 text-white rounded-full text-[8px] px-2.5 py-0.5 font-bold">
+                  <span className="bg-gold-700 text-white rounded-full text-[8px] px-2.5 py-0.5 font-bold">
                     {totalInventoryCount} LIVE
                   </span>
                 </button>
@@ -220,7 +220,7 @@ export default function Header({
                     onNavClick('contact');
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full bg-blue-800 hover:bg-blue-700 text-white rounded-xl font-sans font-extrabold text-[10px] tracking-[0.2em] uppercase py-3.5 transition-colors text-center"
+                  className="w-full bg-gold-800 hover:bg-gold-700 text-white rounded-xl font-sans font-extrabold text-[10px] tracking-[0.2em] uppercase py-3.5 transition-colors text-center"
                 >
                   INQUIRE / CALL NOW
                 </button>

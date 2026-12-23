@@ -269,7 +269,7 @@ export default function CloudPhotoManagerModal({
                 ? 'bg-emerald-950/60 text-emerald-300 border-b border-emerald-500/30'
                 : statusMessage.type === 'error'
                 ? 'bg-red-950/60 text-red-300 border-b border-red-500/30'
-                : 'bg-blue-950/60 text-blue-300 border-b border-blue-500/30'
+                : 'bg-gold-950/60 text-gold-300 border-b border-gold-500/30'
             }`}
           >
             <span>{statusMessage.text}</span>

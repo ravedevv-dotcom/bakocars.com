@@ -104,7 +104,7 @@ export default function Hero({
               
               {/* Overlayed Signature text "of Nigeria" in Dark Blue */}
               <div className="relative -mt-2 sm:-mt-4 mr-4 sm:mr-8">
-                <span className="font-signature text-[34px] sm:text-[56px] md:text-[64px] text-blue-500 drop-shadow-[0_4px_20px_rgba(29,78,216,0.65)] font-extralight block transform -rotate-3 leading-none select-none">
+                <span className="font-signature text-[34px] sm:text-[56px] md:text-[64px] text-gold-500 drop-shadow-[0_4px_20px_rgba(194, 160, 82,0.65)] font-extralight block transform -rotate-3 leading-none select-none">
                   of Nigeria
                 </span>
               </div>
@@ -120,7 +120,7 @@ export default function Hero({
               {/* Button A: Solid dark action with dark blue hover accent */}
               <button
                 onClick={onExploreClick}
-                className="w-full sm:w-auto bg-black/85 hover:bg-blue-800 border border-white/25 hover:border-blue-500 text-white font-sans font-extrabold text-[11px] sm:text-[12px] tracking-[0.25em] uppercase px-7 py-3.5 transition-all duration-300 rounded-xl flex items-center justify-center space-x-2 group cursor-pointer"
+                className="w-full sm:w-auto bg-black/85 hover:bg-gold-800 border border-white/25 hover:border-gold-500 text-white font-sans font-extrabold text-[11px] sm:text-[12px] tracking-[0.25em] uppercase px-7 py-3.5 transition-all duration-300 rounded-xl flex items-center justify-center space-x-2 group cursor-pointer"
               >
                 <span>BROWSE INVENTORY</span>
                 <ChevronRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform text-white/70 group-hover:text-white" />
@@ -146,7 +146,7 @@ export default function Hero({
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.5, duration: 0.7 }}
-              className="max-w-md text-left border-l-2 border-blue-600 pl-4 space-y-1"
+              className="max-w-md text-left border-l-2 border-gold-600 pl-4 space-y-1"
             >
               <p className="font-mono text-[9px] sm:text-[10px] text-white/80 leading-relaxed tracking-wider uppercase">
                 BAKO CARS OF NIGERIA OFFERS A CURATED SELECTION OF EXOTIC AND LUXURY VEHICLES, ALONG WITH BESPOKE CUSTOM BUILDS. FROM SUPERCARS TO REIMAGINED G-WAGONS, EVERY VEHICLE IS HAND SELECTED TO IMPRESS.
@@ -165,7 +165,7 @@ export default function Hero({
                 href="https://www.threads.com/@bakocars_?xmt=AQG07HJ0ePjlGe-joG58PzkaeklhTkn4ijgP3i3vSmEOy_o"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-black/75 border border-white/15 flex items-center justify-center text-white/75 hover:text-white hover:bg-blue-800 hover:border-blue-500 transition-all duration-300 rounded-xl group"
+                className="w-10 h-10 bg-black/75 border border-white/15 flex items-center justify-center text-white/75 hover:text-white hover:bg-gold-800 hover:border-gold-500 transition-all duration-300 rounded-xl group"
                 title="Threads"
               >
                 <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
@@ -179,7 +179,7 @@ export default function Hero({
                 href="https://www.instagram.com/bakocars_/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-black/75 border border-white/15 flex items-center justify-center text-white/75 hover:text-white hover:bg-blue-800 hover:border-blue-500 transition-all duration-300 rounded-xl group"
+                className="w-10 h-10 bg-black/75 border border-white/15 flex items-center justify-center text-white/75 hover:text-white hover:bg-gold-800 hover:border-gold-500 transition-all duration-300 rounded-xl group"
                 title="Instagram"
               >
                 <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">

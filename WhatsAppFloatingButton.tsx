@@ -27,7 +27,7 @@ export default function WhatsAppFloatingButton({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.9 }}
             transition={{ duration: 0.2 }}
-            className="mb-3 max-w-[260px] bg-neutral-900/95 backdrop-blur-md border border-blue-500/40 text-white p-3.5 rounded-xl shadow-2xl relative"
+            className="mb-3 max-w-[260px] bg-neutral-900/95 backdrop-blur-md border border-gold-500/40 text-white p-3.5 rounded-xl shadow-2xl relative"
           >
             <button
               onClick={() => setShowTooltip(false)}
@@ -37,8 +37,8 @@ export default function WhatsAppFloatingButton({
               <X className="w-3 h-3" />
             </button>
             <div className="flex items-center space-x-2 mb-1">
-              <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping" />
-              <span className="font-mono text-[9px] text-blue-400 font-bold uppercase tracking-widest">
+              <span className="w-2 h-2 rounded-full bg-gold-500 animate-ping" />
+              <span className="font-mono text-[9px] text-gold-400 font-bold uppercase tracking-widest">
                 Direct WhatsApp VIP
               </span>
             </div>
@@ -57,11 +57,11 @@ export default function WhatsAppFloatingButton({
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Chat on WhatsApp with Bako Cars"
-        className="group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#172554] via-[#1e40af] to-[#2563eb] text-white shadow-[0_8px_30px_rgba(29,78,216,0.5)] border border-blue-400/40 hover:shadow-[0_8px_35px_rgba(37,99,235,0.75)] transition-all cursor-pointer"
+        className="group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#4A3916] via-[#8A6D2D] to-[#C2A052] text-white shadow-[0_8px_30px_rgba(194, 160, 82,0.5)] border border-gold-400/40 hover:shadow-[0_8px_35px_rgba(212, 180, 106,0.75)] transition-all cursor-pointer"
       >
-        <span className="absolute -inset-1 rounded-full bg-blue-600/25 animate-pulse pointer-events-none" />
+        <span className="absolute -inset-1 rounded-full bg-gold-600/25 animate-pulse pointer-events-none" />
         <MessageCircle className="w-7 h-7 sm:w-8 sm:h-8 fill-current drop-shadow-md text-white z-10 transition-transform group-hover:scale-110" />
-        <span className="absolute bottom-0 right-0 w-4 h-4 bg-blue-400 border-2 border-black rounded-full shadow" />
+        <span className="absolute bottom-0 right-0 w-4 h-4 bg-gold-400 border-2 border-black rounded-full shadow" />
       </motion.a>
     </div>
   );

@@ -48,7 +48,7 @@ export default function TrustSection() {
   return (
     <div className="py-12 bg-[#090909] border border-white/10 rounded-2xl p-6 sm:p-10">
       <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-        <span className="font-mono text-[10px] text-blue-500 uppercase tracking-[0.28em] font-bold block">
+        <span className="font-mono text-[10px] text-gold-500 uppercase tracking-[0.28em] font-bold block">
           UNCOMPROMISED PEDIGREE
         </span>
         <h3 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[0.06em] text-white uppercase">
@@ -65,9 +65,9 @@ export default function TrustSection() {
           return (
             <div
               key={idx}
-              className="bg-black border border-white/10 hover:border-blue-600/50 rounded-xl p-6 space-y-3 transition-all duration-300 hover:-translate-y-1"
+              className="bg-black border border-white/10 hover:border-gold-600/50 rounded-xl p-6 space-y-3 transition-all duration-300 hover:-translate-y-1"
             >
-              <div className="w-10 h-10 rounded-lg border border-blue-500/35 flex items-center justify-center bg-blue-950/30 text-blue-500">
+              <div className="w-10 h-10 rounded-lg border border-gold-500/35 flex items-center justify-center bg-gold-950/30 text-gold-500">
                 <Icon className="w-5 h-5" />
               </div>
               <h4 className="font-display text-sm font-bold tracking-wide text-white uppercase">

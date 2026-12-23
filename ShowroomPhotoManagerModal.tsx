@@ -120,13 +120,13 @@ export default function ShowroomPhotoManagerModal({
       onClick={onClose}
     >
       <div
-        className="bg-[#060c1d] border border-blue-500/30 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl text-white"
+        className="bg-[#060c1d] border border-gold-500/30 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl text-white"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex justify-between items-center px-6 py-4 border-b border-blue-500/20 bg-[#050a18]">
+        <div className="flex justify-between items-center px-6 py-4 border-b border-gold-500/20 bg-[#050a18]">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-2xl bg-blue-950/60 border border-blue-500/40 text-blue-400">
+            <div className="p-2.5 rounded-2xl bg-gold-950/60 border border-gold-500/40 text-gold-400">
               <Camera className="w-5 h-5" />
             </div>
             <div>
@@ -145,7 +145,7 @@ export default function ShowroomPhotoManagerModal({
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-neutral-400 hover:text-white rounded-xl hover:bg-blue-950/50 transition-colors cursor-pointer"
+            className="p-2 text-neutral-400 hover:text-white rounded-xl hover:bg-gold-950/50 transition-colors cursor-pointer"
             title="Close"
           >
             <X className="w-5 h-5" />
@@ -161,13 +161,13 @@ export default function ShowroomPhotoManagerModal({
             </label>
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-blue-400 absolute left-3 top-3 pointer-events-none" />
+                <Search className="w-4 h-4 text-gold-400 absolute left-3 top-3 pointer-events-none" />
                 <input
                   type="text"
                   placeholder="Filter vehicles by make, model, year (e.g. LX600, TX350, Camry)..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 bg-[#081129] border border-blue-500/30 rounded-xl text-xs font-mono text-white placeholder-neutral-500 focus:border-blue-400 focus:outline-none"
+                  className="w-full pl-9 pr-3 py-2 bg-[#081129] border border-gold-500/30 rounded-xl text-xs font-mono text-white placeholder-neutral-500 focus:border-gold-400 focus:outline-none"
                 />
               </div>
             </div>
@@ -175,7 +175,7 @@ export default function ShowroomPhotoManagerModal({
             <select
               value={selectedCarId}
               onChange={(e) => setSelectedCarId(e.target.value)}
-              className="w-full bg-[#081129] border border-blue-500/30 rounded-xl px-3 py-2.5 text-xs font-mono text-white focus:border-blue-400 focus:outline-none cursor-pointer"
+              className="w-full bg-[#081129] border border-gold-500/30 rounded-xl px-3 py-2.5 text-xs font-mono text-white focus:border-gold-400 focus:outline-none cursor-pointer"
             >
               {filteredVehicles.map((car) => {
                 const photosCount = (car.images || []).length;
@@ -190,9 +190,9 @@ export default function ShowroomPhotoManagerModal({
 
           {/* Active Vehicle Info Card */}
           {selectedCar && (
-            <div className="p-4 bg-[#081129] border border-blue-500/25 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="p-4 bg-[#081129] border border-gold-500/25 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-blue-400 block font-bold">
+                <span className="font-mono text-[9px] uppercase tracking-wider text-gold-400 block font-bold">
                   Target Vehicle:
                 </span>
                 <span className="font-sans font-black text-sm uppercase text-white tracking-wide block">
@@ -212,7 +212,7 @@ export default function ShowroomPhotoManagerModal({
                     <span>Clear</span>
                   </button>
                 )}
-                <span className="font-mono text-xs font-bold text-blue-400 uppercase">
+                <span className="font-mono text-xs font-bold text-gold-400 uppercase">
                   {selectedCar.price > 0 ? `₦${selectedCar.price.toLocaleString()}` : 'INQUIRE FOR PRICE'}
                 </span>
               </div>
@@ -231,8 +231,8 @@ export default function ShowroomPhotoManagerModal({
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-2xl p-8 text-center transition-all cursor-pointer flex flex-col items-center justify-center space-y-3 ${
               isDragging
-                ? 'border-blue-400 bg-blue-950/30 scale-[0.99]'
-                : 'border-blue-500/30 hover:border-blue-400 bg-[#081129]/40 hover:bg-[#081129]/70'
+                ? 'border-gold-400 bg-gold-950/30 scale-[0.99]'
+                : 'border-gold-500/30 hover:border-gold-400 bg-[#081129]/40 hover:bg-[#081129]/70'
             }`}
           >
             <input
@@ -245,7 +245,7 @@ export default function ShowroomPhotoManagerModal({
               }}
               className="hidden"
             />
-            <div className="w-14 h-14 rounded-2xl bg-blue-950/60 border border-blue-500/40 flex items-center justify-center text-blue-400 shadow-lg">
+            <div className="w-14 h-14 rounded-2xl bg-gold-950/60 border border-gold-500/40 flex items-center justify-center text-gold-400 shadow-lg">
               <Upload className="w-7 h-7" />
             </div>
             <div>
@@ -293,7 +293,7 @@ export default function ShowroomPhotoManagerModal({
                 {(selectedCar.images || []).map((img, idx) => (
                   <div
                     key={idx}
-                    className="relative aspect-[16/10] bg-[#081129] rounded-xl overflow-hidden border border-blue-500/25 group"
+                    className="relative aspect-[16/10] bg-[#081129] rounded-xl overflow-hidden border border-gold-500/25 group"
                   >
                     <img
                       src={getImageUrl(img, 300)}
@@ -311,7 +311,7 @@ export default function ShowroomPhotoManagerModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 border-t border-blue-500/20 bg-[#050a18] flex justify-between items-center">
+        <div className="px-6 py-3.5 border-t border-gold-500/20 bg-[#050a18] flex justify-between items-center">
           <div className="flex items-center space-x-1.5 text-neutral-400">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span className="font-mono text-[10px] uppercase tracking-widest">
