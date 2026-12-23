@@ -63,12 +63,9 @@ export interface Inquiry {
   status?: 'New' | 'Contacted' | 'Closed';
 }
 
-const FALLBACK_PLACEHOLDER =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%230B0D10'/%3E%3Cpath d='M120 330h560' stroke='%23C8B28A' stroke-opacity='0.22' stroke-width='1'/%3E%3Ctext x='400' y='255' fill='%23F3EFE8' fill-opacity='0.45' font-family='Georgia,serif' font-size='22' letter-spacing='8' text-anchor='middle'%3EBAKO CARS%3C/text%3E%3Ctext x='400' y='290' fill='%23C8B28A' fill-opacity='0.55' font-family='monospace' font-size='11' letter-spacing='4' text-anchor='middle'%3EABUJA SHOWROOM%3C/text%3E%3C/svg%3E";
-
 export function getImageUrl(path: string | undefined | null, width: number = 720): string {
   if (!path || typeof path !== 'string' || path.trim() === '') {
-    return FALLBACK_PLACEHOLDER;
+    return 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=800&auto=format&fit=crop';
   }
   if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:') || path.startsWith('blob:')) {
     return path;
@@ -137,9 +134,9 @@ export function handleImageFallback(
     }
   }
 
-  // Fallback to obsidian SVG placeholder so cards never look broken
+  // Fallback to high-performance CDN placeholder so cards never look broken
   if (retry < 2) {
     img.dataset.retryCount = '2';
-    img.src = FALLBACK_PLACEHOLDER;
+    img.src = 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=800&auto=format&fit=crop';
   }
 }

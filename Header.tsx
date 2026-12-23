@@ -4,9 +4,8 @@
  */
 
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Car as CarIcon, Heart } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { LUXURY_EASE } from './MotionPrimitives';
 
 interface HeaderProps {
   onNavClick: (section: string) => void;
@@ -26,50 +25,52 @@ export default function Header({
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 36);
+      setScrolled(window.scrollY > 30);
     };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navItems = [
     { id: 'hero', label: 'Home' },
     { id: 'inventory', label: 'Inventory' },
-    { id: 'favourites', label: favoritesCount > 0 ? `Favourites (${favoritesCount})` : 'Favourites' },
+    { id: 'favourites', label: 'Favourites', count: favoritesCount },
     { id: 'concierge', label: 'Why Bako' },
-    { id: 'contact', label: 'Showroom' },
+    { id: 'contact', label: 'Visit Showroom' },
   ];
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 h-20 flex items-center ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 h-20 flex items-center ${
           scrolled
-            ? 'glass-obsidian border-b border-[rgba(218,210,196,0.12)]'
-            : 'bg-gradient-to-b from-[#07080A]/85 via-[#07080A]/40 to-transparent border-b border-transparent'
+            ? 'glass border-b border-white/10 shadow-2xl bg-black/90'
+            : 'bg-gradient-to-b from-black/85 to-transparent border-b border-white/5'
         }`}
         id="app-header"
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 w-full">
-          <div className="grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
-            {/* Zone 1: Clean single-line brand wordmark */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="flex items-center justify-between w-full">
+            {/* Logo */}
             <button
               onClick={() => {
                 onNavClick('hero');
                 setMobileMenuOpen(false);
               }}
-              className="group justify-self-start flex items-center whitespace-nowrap shrink-0 cursor-pointer focus:outline-none"
+              className="group flex items-baseline gap-1.5 text-left cursor-pointer"
               id="header-logo-btn"
             >
-              <span className="font-display text-[22px] sm:text-[26px] font-medium tracking-[0.28em] text-[#F3EFE8] group-hover:text-[#C8B28A] transition-colors duration-300 uppercase">
-                Bako Cars
+              <span className="text-2xl sm:text-3xl font-black tracking-tighter text-white group-hover:text-blue-500 transition-colors">
+                BAKO
+              </span>
+              <span className="text-xl sm:text-2xl font-light text-white/75 tracking-[0.25em] uppercase">
+                CARS
               </span>
             </button>
 
-            {/* Zone 2: Minimal centered navigation (5 single-line items) */}
+            {/* Desktop Navigation */}
             <nav
-              className="hidden md:flex items-center justify-center space-x-7 lg:space-x-10"
+              className="hidden md:flex items-center space-x-7 lg:space-x-9 text-[11px] uppercase tracking-[0.22em] font-semibold ml-auto mr-8 lg:mr-12"
               id="desktop-nav"
             >
               {navItems.map((item) => {
@@ -78,19 +79,16 @@ export default function Header({
                   <button
                     key={item.id}
                     onClick={() => onNavClick(item.id)}
-                    className={`relative py-2 text-[11px] font-medium uppercase tracking-[0.2em] whitespace-nowrap shrink-0 transition-colors duration-300 cursor-pointer font-tabular ${
-                      isActive
-                        ? 'text-[#F3EFE8]'
-                        : 'text-[#F3EFE8]/58 hover:text-[#F3EFE8]'
+                    className={`relative transition-colors duration-200 py-1 cursor-pointer flex items-center space-x-1.5 ${
+                      isActive ? 'text-white font-extrabold' : 'text-white/55 hover:text-white'
                     }`}
                     id={`nav-link-${item.id}`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <motion.span
-                        layoutId="header-active-rule"
-                        transition={{ duration: 0.45, ease: LUXURY_EASE }}
-                        className="absolute bottom-0 left-0 right-0 h-[1px] bg-[#C8B28A]"
+                      <motion.div
+                        layoutId="header-active-tab"
+                        className="absolute -bottom-1 left-0 right-0 h-[2px] bg-blue-600 rounded-full"
                       />
                     )}
                   </button>
@@ -98,115 +96,138 @@ export default function Header({
               })}
             </nav>
 
-            {/* Zone 3: Single primary CTA on desktop / Menu button on mobile */}
-            <div className="justify-self-end flex items-center">
+            {/* Desktop Actions Panel */}
+            <div className="hidden md:flex items-center space-x-3" id="header-desktop-actions">
               <button
-                onClick={() => onNavClick('contact')}
-                className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 border border-[rgba(200,178,138,0.45)] hover:border-[#F3EFE8] bg-transparent hover:bg-[#F3EFE8] text-[#F3EFE8] hover:text-[#07080A] text-[10.5px] font-semibold uppercase tracking-[0.22em] whitespace-nowrap shrink-0 transition-all duration-300 cursor-pointer"
-                id="header-inquiry-btn"
+                onClick={() => onNavClick('favourites')}
+                className={`px-4 py-2.5 rounded-xl border text-[10px] tracking-[0.2em] uppercase font-bold cursor-pointer transition-all duration-300 flex items-center space-x-1.5 ${
+                  activeSection === 'favourites'
+                    ? 'bg-red-600 border-red-500 text-white'
+                    : 'border-white/15 hover:border-white/40 text-white/90 hover:text-white bg-neutral-950'
+                }`}
+                id="header-favourites-btn"
+                title="View Saved Favourites"
               >
-                <span>Inquire</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <Heart className={`w-3.5 h-3.5 ${favoritesCount > 0 ? 'fill-current text-red-500' : ''}`} />
+                <span>FAVOURITES {favoritesCount > 0 ? `(${favoritesCount})` : ''}</span>
               </button>
 
               <button
-                onClick={() => setMobileMenuOpen(true)}
-                className="md:hidden inline-flex items-center justify-center p-2.5 border border-[rgba(218,210,196,0.18)] text-[#F3EFE8] hover:border-[#C8B28A] transition-colors cursor-pointer"
-                id="mobile-menu-btn"
-                aria-label="Open menu"
+                onClick={() => onNavClick('contact')}
+                className="px-6 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-700 border border-blue-500/40 text-[10px] tracking-[0.2em] uppercase font-extrabold cursor-pointer transition-all duration-300 text-white shadow-lg shadow-blue-900/30"
+                id="header-inquiry-btn"
               >
-                <Menu className="w-5 h-5 stroke-[1.5]" />
+                Inquiry
+              </button>
+            </div>
+
+            {/* Hamburger Button for Mobile */}
+            <div className="flex md:hidden items-center" id="mobile-nav-toggle-container">
+              <button
+                onClick={() => setMobileMenuOpen(true)}
+                className="p-2.5 border border-white/15 rounded-xl bg-neutral-950 text-white hover:border-blue-500 focus:outline-none transition-colors"
+                id="mobile-menu-btn"
+                aria-label="Open Menu"
+              >
+                <Menu className="w-5 h-5" />
               </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile Full-Height Quiet-Luxury Drawer */}
+      {/* Slide-out Hamburger Menu Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
+            {/* Backdrop Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              animate={{ opacity: 0.75 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-[#07080A]/85 backdrop-blur-md z-50 md:hidden"
+              className="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 md:hidden"
               id="mobile-menu-backdrop"
             />
 
+            {/* Sidebar Drawer Container */}
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ duration: 0.45, ease: LUXURY_EASE }}
-              className="fixed right-0 top-0 bottom-0 w-[86vw] max-w-[360px] bg-[#0B0D10] border-l border-[rgba(218,210,196,0.14)] z-50 px-7 py-8 flex flex-col justify-between md:hidden"
+              transition={{ type: 'tween', duration: 0.28 }}
+              className="fixed right-0 top-0 bottom-0 w-[290px] sm:w-[330px] bg-[#0a0a0a] border-l border-white/10 z-50 p-6 flex flex-col justify-between shadow-2xl md:hidden"
               id="mobile-menu-drawer"
             >
-              <div>
-                <div className="flex items-center justify-between pb-7 border-b border-[rgba(218,210,196,0.12)]">
-                  <span className="font-display text-xl font-medium tracking-[0.26em] text-[#F3EFE8] uppercase">
-                    Bako Cars
-                  </span>
+              <div className="space-y-8">
+                {/* Drawer Header logo & close */}
+                <div className="flex items-center justify-between pb-5 border-b border-white/10">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-xl font-black tracking-tighter text-white">BAKO</span>
+                    <span className="text-base font-light text-blue-500 tracking-wider">CARS</span>
+                  </div>
                   <button
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 border border-[rgba(218,210,196,0.16)] text-[#F3EFE8]/70 hover:text-[#F3EFE8] hover:border-[#C8B28A] transition-colors cursor-pointer"
+                    className="p-2 rounded-xl border border-white/10 hover:border-white/30 text-white/60 hover:text-white transition-colors"
                     aria-label="Close menu"
                   >
-                    <X className="w-4 h-4 stroke-[1.5]" />
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <nav className="flex flex-col mt-8 divide-y divide-[rgba(218,210,196,0.08)]">
-                  {navItems.map((item, idx) => {
-                    const isActive = activeSection === item.id;
-                    return (
-                      <motion.button
-                        key={item.id}
-                        initial={{ opacity: 0, x: 18 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.08 + idx * 0.05, duration: 0.4, ease: LUXURY_EASE }}
-                        onClick={() => {
-                          onNavClick(item.id);
-                          setMobileMenuOpen(false);
-                        }}
-                        className={`flex items-baseline justify-between py-4.5 text-left transition-colors cursor-pointer ${
-                          isActive ? 'text-[#C8B28A]' : 'text-[#F3EFE8]/85 hover:text-[#F3EFE8]'
-                        }`}
-                        id={`mobile-nav-link-${item.id}`}
-                      >
-                        <span className="font-display text-2xl tracking-[0.06em] font-normal">
-                          {item.label}
-                        </span>
-                        <span className="font-mono text-[10px] text-[#F3EFE8]/40 tracking-[0.2em] font-tabular">
-                          0{idx + 1}
-                        </span>
-                      </motion.button>
-                    );
-                  })}
+                {/* Drawer Links */}
+                <nav className="flex flex-col space-y-2">
+                  {navItems.map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => {
+                        onNavClick(item.id);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`text-left font-sans text-xs sm:text-sm tracking-[0.22em] uppercase py-3 px-4 rounded-xl cursor-pointer transition-colors ${
+                        activeSection === item.id
+                          ? 'text-white font-extrabold bg-blue-900/40 border border-blue-500/40'
+                          : 'text-white/60 hover:text-white hover:bg-white/5'
+                      }`}
+                      id={`mobile-nav-link-${item.id}`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
                 </nav>
               </div>
 
-              <div className="space-y-5 pt-6 border-t border-[rgba(218,210,196,0.12)]">
-                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-[#B8B2A7]">
-                  <span>Showroom Fleet</span>
-                  <span className="text-[#F3EFE8] font-tabular">{totalInventoryCount} Vehicles</span>
-                </div>
+              {/* Drawer Footer Actions */}
+              <div className="space-y-3 pt-6 border-t border-white/10">
+                <button
+                  onClick={() => {
+                    onNavClick('inventory');
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full flex items-center justify-between bg-neutral-900 hover:bg-neutral-800 border border-white/10 rounded-xl px-4 py-3.5 text-[9px] font-mono text-white transition-all uppercase tracking-[0.16em]"
+                >
+                  <div className="flex items-center space-x-2">
+                    <CarIcon className="w-4 h-4 text-blue-500" />
+                    <span>SHOWROOM INVENTORY</span>
+                  </div>
+                  <span className="bg-blue-700 text-white rounded-full text-[8px] px-2.5 py-0.5 font-bold">
+                    {totalInventoryCount} LIVE
+                  </span>
+                </button>
 
                 <button
                   onClick={() => {
                     onNavClick('contact');
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full py-4 bg-[#F3EFE8] text-[#07080A] hover:bg-[#C8B28A] text-[11px] font-semibold tracking-[0.24em] uppercase transition-colors cursor-pointer"
+                  className="w-full bg-blue-800 hover:bg-blue-700 text-white rounded-xl font-sans font-extrabold text-[10px] tracking-[0.2em] uppercase py-3.5 transition-colors text-center"
                 >
-                  Private Inquiry
+                  INQUIRE / CALL NOW
                 </button>
 
-                <p className="text-[10px] font-mono text-[#7A756C] uppercase tracking-[0.16em] text-center">
-                  Behind Tsukunda House · Abuja
-                </p>
+                <div className="text-center font-mono text-[8px] text-white/30 tracking-widest pt-2 uppercase">
+                  ABUJA, NIGERIA • SINCE 2020
+                </div>
               </div>
             </motion.div>
           </>

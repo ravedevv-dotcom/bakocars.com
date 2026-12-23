@@ -16,12 +16,11 @@ import {
   Camera,
   Download,
   FolderDown,
-  Loader2,
+  Loader2
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Car, Inquiry, getImageUrl, getVideoUrl, handleImageFallback } from './types';
 import { downloadSingleImage, downloadAllVehicleImages } from './imageDownloader';
-import { LUXURY_EASE } from './MotionPrimitives';
 
 interface CarDetailsModalProps {
   car: Car | null;
@@ -54,14 +53,14 @@ export default function CarDetailsModal({
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isVideoMode, setIsVideoMode] = useState(false);
+  const [, setIsMobile] = useState(false);
   const [copied, setCopied] = useState(false);
   const [isDownloadingSingle, setIsDownloadingSingle] = useState(false);
   const [isDownloadingAll, setIsDownloadingAll] = useState(false);
   const [downloadProgress, setDownloadProgress] = useState('');
 
-  const [inquiryType, setInquiryType] = useState<'Inquiry' | 'Test Drive' | 'Finance Quote' | 'Trade-In'>(
-    initialInquiryType
-  );
+  // Inquiry Form State
+  const [inquiryType, setInquiryType] = useState<'Inquiry' | 'Test Drive' | 'Finance Quote' | 'Trade-In'>(initialInquiryType);
   const [fullName, setFullName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [emailAddress, setEmailAddress] = useState('');
@@ -69,17 +68,30 @@ export default function CarDetailsModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
+  // Touch gesture state for hand swipes
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [touchStartY, setTouchStartY] = useState<number | null>(null);
 
   useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (isLightboxOpen) setIsLightboxOpen(false);
-        else onClose();
-      } else if (e.key === 'ArrowLeft' && car?.images?.length && car.images.length > 1) {
+        if (isLightboxOpen) {
+          setIsLightboxOpen(false);
+        } else {
+          onClose();
+        }
+      } else if (e.key === 'ArrowLeft' && car && car.images && car.images.length > 1) {
         setActiveImageIdx((prev) => (prev === 0 ? car.images.length - 1 : prev - 1));
-      } else if (e.key === 'ArrowRight' && car?.images?.length && car.images.length > 1) {
+      } else if (e.key === 'ArrowRight' && car && car.images && car.images.length > 1) {
         setActiveImageIdx((prev) => (prev + 1) % car.images.length);
       }
     };
@@ -91,49 +103,43 @@ export default function CarDetailsModal({
     if (car) {
       setActiveImageIdx(0);
       setIsVideoMode((!car.images || car.images.length === 0) && Boolean(car.videoUrl));
-      setSubmitSuccess(false);
-      setInquiryType(initialInquiryType);
     }
-  }, [car, initialInquiryType]);
+  }, [car]);
 
   if (!car) return null;
 
   const currentImages = car.images || [];
-  const isInquireOnly = !car.price || car.price <= 0;
-
-  const formatCurrency = (val: number) => {
-    if (!val || val <= 0) return 'Inquire for Price';
-    return (
-      '₦' +
-      new Intl.NumberFormat('en-US', {
-        maximumFractionDigits: 0,
-      }).format(val)
-    );
-  };
 
   const handleShare = async () => {
     const shareUrl = `${window.location.origin}${window.location.pathname}?carId=${car.id}`;
     const shareData = {
       title: `${car.year ? `${car.year} ` : ''}${car.make} ${car.model} | Bako Cars`,
-      text: `Inspect this ${car.year ? `${car.year} ` : ''}${car.make} ${car.model} at Bako Cars Abuja.`,
+      text: `Check out this ${car.year ? `${car.year} ` : ''}${car.make} ${car.model} at Bako Cars of Abuja!`,
       url: shareUrl,
     };
 
     if (navigator.share) {
       try {
         await navigator.share(shareData);
-      } catch {
-        // cancelled
+      } catch (err) {
+        console.log('Error sharing:', err);
       }
     } else {
       try {
         await navigator.clipboard.writeText(shareUrl);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
-      } catch {
-        // ignore
+      } catch (err) {
+        console.error('Could not copy link:', err);
       }
     }
+  };
+
+  const formatCurrency = (val: number) => {
+    if (!val || val <= 0) return 'INQUIRE FOR PRICE';
+    return '₦' + new Intl.NumberFormat('en-US', {
+      maximumFractionDigits: 0,
+    }).format(val);
   };
 
   const handlePrevImage = () => {
@@ -150,12 +156,10 @@ export default function CarDetailsModal({
     e.stopPropagation();
     const activeUrl = currentImages[activeImageIdx];
     if (!activeUrl) return;
+
     setIsDownloadingSingle(true);
     try {
-      const filename = `${car.year ? `${car.year}-` : ''}${car.make}-${car.model}-slot-${activeImageIdx + 1}.jpg`.replace(
-        /[^a-zA-Z0-9.-]/g,
-        '_'
-      );
+      const filename = `${car.year ? `${car.year}-` : ''}${car.make}-${car.model}-slot-${activeImageIdx + 1}.jpg`.replace(/[^a-zA-Z0-9.-]/g, '_');
       await downloadSingleImage(getImageUrl(activeUrl, 1600), filename);
     } catch (err) {
       console.error('Single image download failed:', err);
@@ -167,17 +171,19 @@ export default function CarDetailsModal({
   const handleDownloadAllImages = async (e: MouseEvent) => {
     e.stopPropagation();
     if (currentImages.length === 0) return;
+
     setIsDownloadingAll(true);
     setDownloadProgress('Preparing...');
     try {
       await downloadAllVehicleImages(car, (current, total) => {
-        setDownloadProgress(`${current} / ${total}`);
+        setDownloadProgress(`Archiving ${current} of ${total}...`);
       });
-      setDownloadProgress('Saved');
-      setTimeout(() => setDownloadProgress(''), 2500);
-    } catch {
+      setDownloadProgress('Complete!');
+      setTimeout(() => setDownloadProgress(''), 3000);
+    } catch (err: any) {
+      console.error('ZIP download failed:', err);
       setDownloadProgress('Failed');
-      setTimeout(() => setDownloadProgress(''), 2500);
+      setTimeout(() => setDownloadProgress(''), 3000);
     } finally {
       setIsDownloadingAll(false);
     }
@@ -192,9 +198,13 @@ export default function CarDetailsModal({
     if (touchStartX === null || touchStartY === null) return;
     const deltaX = e.changedTouches[0].clientX - touchStartX;
     const deltaY = e.changedTouches[0].clientY - touchStartY;
+
     if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
-      if (deltaX < 0) handleNextImage();
-      else handlePrevImage();
+      if (deltaX < 0) {
+        handleNextImage();
+      } else {
+        handlePrevImage();
+      }
     } else if (isLightbox && deltaY > 90 && Math.abs(deltaY) > Math.abs(deltaX) * 1.5) {
       setIsLightboxOpen(false);
     }
@@ -205,6 +215,7 @@ export default function CarDetailsModal({
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName || !phoneNumber) return;
+
     setIsSubmitting(true);
     setTimeout(() => {
       onSubmitInquiry({
@@ -218,158 +229,126 @@ export default function CarDetailsModal({
       });
       setIsSubmitting(false);
       setSubmitSuccess(true);
-    }, 500);
+    }, 600);
   };
 
   const waInquiryUrl = `https://wa.me/message/JCOUM7I4Z2XVB1?text=${encodeURIComponent(
     `Hello Bako Cars, I am interested in the ${car.year ? `${car.year} ` : ''}${car.make} ${car.model} (Stock #: ${car.stockNumber || car.id}). Please provide inspection details.`
   )}`;
 
-  const specRows: Array<{ label: string; value: string; accent?: string }> = [
-    { label: 'Stock No.', value: car.stockNumber || car.id },
-    ...(car.year ? [{ label: 'Model Year', value: String(car.year) }] : []),
-    { label: 'Body Style', value: car.bodyType || 'SUV' },
-    ...(car.mileage ? [{ label: 'Mileage', value: `${car.mileage.toLocaleString()} miles` }] : []),
-    { label: 'Powertrain', value: car.engine || 'High Performance' },
-    { label: 'Transmission', value: car.transmission || 'Automatic' },
-    { label: 'Drivetrain', value: car.drivetrain || 'AWD' },
-    { label: 'Fuel', value: car.fuelType || 'Petrol' },
-    ...(car.interiorColor ? [{ label: 'Interior', value: car.interiorColor }] : []),
-    ...(car.condition ? [{ label: 'Condition', value: car.condition, accent: 'text-[#C8B28A]' }] : []),
-    { label: 'Location', value: car.location || 'Behind Tsukunda House, Abuja' },
-    { label: 'Customs Duty', value: 'Paid & Verified', accent: 'text-[#8AB09E]' },
-  ];
-
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.28 }}
-      className="fixed inset-0 z-50 bg-[#07080A]/85 backdrop-blur-md flex justify-end select-text"
+    <div
+      className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 select-text animate-fade-in"
       onClick={onClose}
     >
       <motion.div
-        initial={{ x: '100%' }}
-        animate={{ x: 0 }}
-        exit={{ x: '100%' }}
-        transition={{ duration: 0.48, ease: LUXURY_EASE }}
-        className="w-full max-w-[1180px] h-full bg-[#0B0D10] border-l border-[rgba(218,210,196,0.14)] flex flex-col overflow-hidden text-[#F3EFE8]"
+        initial={{ opacity: 0, scale: 0.96, y: 15 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 15 }}
+        transition={{ duration: 0.25 }}
+        className="bg-[#0A0A0A] border border-neutral-800 rounded-2xl w-full max-w-6xl max-h-[95vh] flex flex-col overflow-hidden shadow-2xl relative text-white"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Sticky Dossier Header */}
-        <div className="flex items-center justify-between px-5 sm:px-8 py-4 border-b border-[rgba(218,210,196,0.12)] bg-[#07080A] shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="font-display text-lg tracking-[0.22em] text-[#F3EFE8] uppercase shrink-0">
-              Bako Cars
-            </span>
-            <span className="hidden sm:inline font-mono text-[10px] text-[#7A756C] uppercase tracking-[0.2em] truncate">
-              · Vehicle Dossier
-            </span>
+        {/* Modal Sticky Top Header */}
+        <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 border-b border-neutral-800 bg-neutral-950 z-20">
+          <div className="flex items-center space-x-2">
+            <span className="font-serif italic font-extrabold text-sm text-white tracking-wider">BAKO CARS</span>
+            <span className="font-mono text-[9px] text-neutral-500 uppercase tracking-widest">&bull; ABUJA SHOWROOM</span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center space-x-2 shrink-0">
             <a
               href={waInquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-[rgba(218,210,196,0.16)] hover:border-[#C8B28A] text-[10px] font-mono uppercase tracking-[0.18em] text-[#F3EFE8] hover:text-[#C8B28A] transition-colors"
+              className="p-2 border border-neutral-700 hover:border-blue-500 bg-neutral-900 text-blue-400 rounded-lg transition-colors"
               title="Chat on WhatsApp"
             >
-              <MessageCircle className="w-3.5 h-3.5 stroke-[1.5]" />
-              <span className="hidden sm:inline">WhatsApp</span>
+              <MessageCircle className="w-4 h-4" />
             </a>
 
             <button
               onClick={handleShare}
-              className={`p-2 border transition-colors cursor-pointer ${
+              className={`p-2 border rounded-lg transition-all space-x-1 flex items-center font-mono text-[10px] font-bold cursor-pointer ${
                 copied
-                  ? 'border-[#8AB09E] text-[#8AB09E]'
-                  : 'border-[rgba(218,210,196,0.16)] hover:border-[#C8B28A] text-[#F3EFE8]/80 hover:text-[#F3EFE8]'
+                  ? 'bg-emerald-500 border-emerald-500 text-black'
+                  : 'border-neutral-700 hover:border-neutral-500 bg-neutral-900 text-white'
               }`}
-              title={copied ? 'Link copied' : 'Share vehicle'}
+              title="Share Vehicle"
             >
-              <Share2 className="w-4 h-4 stroke-[1.5]" />
+              <Share2 className="w-4 h-4" />
             </button>
 
             <button
               onClick={onClose}
-              className="p-2 border border-[rgba(218,210,196,0.16)] hover:border-[#F3EFE8] text-[#F3EFE8] transition-colors cursor-pointer"
-              aria-label="Close dossier"
+              className="p-2 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white rounded-lg transition-colors cursor-pointer"
+              aria-label="Close details"
             >
-              <X className="w-4 h-4 stroke-[1.5]" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Scrollable Body */}
-        <div className="overflow-y-auto p-5 sm:p-8 lg:p-10 flex-grow space-y-8">
-          {/* Vehicle Title Lockup */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[rgba(218,210,196,0.12)]">
-            <div className="space-y-1.5">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-[#C8B28A] font-tabular">
-                {car.year ? `${car.year} · ` : ''}{car.make}
-              </p>
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-normal text-[#F3EFE8] leading-tight">
-                {car.model}
-              </h1>
+        {/* Modal Main Scroll Workspace */}
+        <div className="overflow-y-auto p-4 sm:p-6 md:p-8 flex-grow space-y-6">
+          <div>
+            <div className="font-mono text-[11px] font-bold uppercase text-neutral-400 tracking-[0.2em] mb-1">
+              {car.year ? `${car.year} ` : ''}{car.make}
             </div>
-
-            <div className="md:text-right shrink-0 space-y-1">
-              <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#7A756C]">
-                Showroom Price
-              </span>
-              <span
-                className={`font-mono font-tabular tracking-tight ${
-                  isInquireOnly
-                    ? 'text-sm uppercase tracking-[0.18em] text-[#C8B28A]'
-                    : 'text-2xl sm:text-3xl font-medium text-[#F3EFE8]'
-                }`}
-              >
-                {formatCurrency(car.price)}
-              </span>
-            </div>
+            <h1 className="font-sans text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-white leading-tight">
+              {car.model}
+            </h1>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-            {/* LEFT: Media Gallery & Narrative */}
-            <div className="lg:col-span-7 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+            {/* LEFT COLUMN: Gallery & Vehicle Description */}
+            <div className="lg:col-span-7 space-y-5">
+              
               {car.videoUrl && (
-                <div className="flex items-center gap-6 border-b border-[rgba(218,210,196,0.12)]">
+                <div className="flex items-center space-x-2 pb-2 border-b border-neutral-800">
                   <button
                     onClick={() => setIsVideoMode(false)}
-                    className={`pb-3 inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.2em] border-b transition-colors cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-lg font-mono text-[10px] font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-all cursor-pointer ${
                       !isVideoMode
-                        ? 'text-[#F3EFE8] border-[#C8B28A]'
-                        : 'text-[#7A756C] border-transparent hover:text-[#F3EFE8]'
+                        ? 'bg-white text-black font-extrabold shadow'
+                        : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
                     }`}
                   >
-                    <Camera className="w-3.5 h-3.5 stroke-[1.5]" />
-                    <span>Gallery ({currentImages.length})</span>
+                    <Camera className="w-3.5 h-3.5" />
+                    <span>PHOTO GALLERY ({currentImages.length})</span>
                   </button>
                   <button
                     onClick={() => setIsVideoMode(true)}
-                    className={`pb-3 inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.2em] border-b transition-colors cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-lg font-mono text-[10px] font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-all cursor-pointer ${
                       isVideoMode
-                        ? 'text-[#F3EFE8] border-[#C8B28A]'
-                        : 'text-[#7A756C] border-transparent hover:text-[#F3EFE8]'
+                        ? 'bg-blue-700 text-white font-extrabold shadow'
+                        : 'bg-neutral-900 text-blue-400 border border-blue-500/35 hover:bg-blue-950/30'
                     }`}
                   >
-                    <Film className="w-3.5 h-3.5 stroke-[1.5]" />
-                    <span>Film Reel</span>
+                    <Film className="w-3.5 h-3.5" />
+                    <span>MAIN VIDEO REEL</span>
                   </button>
                 </div>
               )}
 
-              {/* Primary Media Frame */}
+              {/* Main Media Viewport */}
               <div className="space-y-3">
                 <div
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#07080A] border border-[rgba(218,210,196,0.12)] group"
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-950 rounded-xl border border-neutral-800 group"
                   onClick={() => !isVideoMode && currentImages.length > 0 && setIsLightboxOpen(true)}
                   onTouchStart={handleTouchStart}
                   onTouchEnd={(e) => handleTouchEnd(e, false)}
                 >
-                  {isVideoMode && car.videoUrl ? (
+                  <div className="absolute top-3 right-3 z-10 pointer-events-none select-none text-right">
+                    <span className="font-serif italic font-extrabold text-[14px] text-black tracking-tight drop-shadow-sm block leading-none">
+                      BAKO CARS
+                    </span>
+                    <span className="font-sans text-[8px] text-black font-extrabold uppercase tracking-[0.2em] block mt-0.5">
+                      ABUJA
+                    </span>
+                  </div>
+
+                  {(isVideoMode && car.videoUrl) ? (
                     <video
                       src={getVideoUrl(car.videoUrl)}
                       controls
@@ -379,169 +358,218 @@ export default function CarDetailsModal({
                       className="w-full h-full object-cover"
                     >
                       <source src={getVideoUrl(car.videoUrl)} type="video/mp4" />
+                      <source src={`/${encodeURIComponent(car.videoUrl)}`} type="video/mp4" />
+                      <source src="/GLE%2053%20MAIN%20VIDEO.mp4" type="video/mp4" />
                     </video>
                   ) : currentImages.length > 0 ? (
                     <>
+                      <div className="absolute top-3 left-3 z-20 flex items-center space-x-1.5">
+                        <button
+                          onClick={(e) => { e.stopPropagation(); setIsLightboxOpen(true); }}
+                          className="p-2 bg-black/75 hover:bg-black text-white rounded-lg border border-white/15 transition-all backdrop-blur-sm cursor-pointer"
+                          title="Fullscreen zoom"
+                        >
+                          <Maximize2 className="w-4 h-4" />
+                        </button>
+
+                        <button
+                          onClick={handleDownloadActiveImage}
+                          disabled={isDownloadingSingle}
+                          className="p-2 bg-black/75 hover:bg-black text-white rounded-lg border border-white/15 transition-all backdrop-blur-sm cursor-pointer"
+                          title="Download this high-resolution photo"
+                        >
+                          {isDownloadingSingle ? (
+                            <Loader2 className="w-4 h-4 animate-spin text-blue-400" />
+                          ) : (
+                            <Download className="w-4 h-4 text-white hover:text-blue-400 transition-colors" />
+                          )}
+                        </button>
+
+                        <button
+                          onClick={handleDownloadAllImages}
+                          disabled={isDownloadingAll}
+                          className="px-2.5 py-2 bg-black/75 hover:bg-black text-emerald-400 rounded-lg border border-emerald-500/40 transition-all backdrop-blur-sm cursor-pointer flex items-center space-x-1 font-mono text-[9px] font-bold uppercase"
+                          title="Download all vehicle photos as a ZIP archive"
+                        >
+                          {isDownloadingAll ? (
+                            <>
+                              <Loader2 className="w-3 h-3 animate-spin" />
+                              <span>{downloadProgress || 'PACKAGING...'}</span>
+                            </>
+                          ) : (
+                            <>
+                              <FolderDown className="w-3.5 h-3.5 text-emerald-400" />
+                              <span>DOWNLOAD ALL ({currentImages.length})</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+
                       <img
-                        src={getImageUrl(currentImages[activeImageIdx] || currentImages[0], 1100)}
+                        src={getImageUrl(currentImages[activeImageIdx] || currentImages[0], 1080)}
                         alt={`${car.make} ${car.model}`}
                         loading="eager"
                         decoding="async"
-                        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.015] cursor-zoom-in"
+                        className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.01]"
                         referrerPolicy="no-referrer"
-                        onError={(e) =>
-                          handleImageFallback(e, currentImages[activeImageIdx] || currentImages[0])
-                        }
+                        onError={(e) => {
+                          handleImageFallback(e, currentImages[activeImageIdx] || currentImages[0]);
+                        }}
                       />
-
-                      <div className="absolute top-3.5 left-3.5 z-20 flex items-center gap-2">
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setIsLightboxOpen(true);
-                          }}
-                          className="p-2 bg-[#07080A]/75 hover:bg-[#07080A] text-[#F3EFE8] border border-[rgba(218,210,196,0.2)] backdrop-blur-sm transition-colors cursor-pointer"
-                          title="Fullscreen view"
-                        >
-                          <Maximize2 className="w-3.5 h-3.5 stroke-[1.5]" />
-                        </button>
-                      </div>
 
                       {currentImages.length > 1 && (
                         <>
                           <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handlePrevImage();
-                            }}
-                            className="absolute left-3.5 top-1/2 -translate-y-1/2 p-2.5 bg-[#07080A]/75 hover:bg-[#07080A] text-[#F3EFE8] border border-[rgba(218,210,196,0.2)] backdrop-blur-sm transition-colors cursor-pointer z-10"
-                            aria-label="Previous image"
+                            onClick={(e) => { e.stopPropagation(); handlePrevImage(); }}
+                            className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/75 hover:bg-black text-white rounded-full border border-white/15 transition-all backdrop-blur-sm cursor-pointer z-10"
+                            aria-label="Previous Image"
                           >
-                            <ChevronLeft className="w-4 h-4 stroke-[1.5]" />
+                            <ChevronLeft className="w-5 h-5" />
                           </button>
                           <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleNextImage();
-                            }}
-                            className="absolute right-3.5 top-1/2 -translate-y-1/2 p-2.5 bg-[#07080A]/75 hover:bg-[#07080A] text-[#F3EFE8] border border-[rgba(218,210,196,0.2)] backdrop-blur-sm transition-colors cursor-pointer z-10"
-                            aria-label="Next image"
+                            onClick={(e) => { e.stopPropagation(); handleNextImage(); }}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-black/75 hover:bg-black text-white rounded-full border border-white/15 transition-all backdrop-blur-sm cursor-pointer z-10"
+                            aria-label="Next Image"
                           >
-                            <ChevronRight className="w-4 h-4 stroke-[1.5]" />
+                            <ChevronRight className="w-5 h-5" />
                           </button>
                         </>
                       )}
                     </>
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-[#0F1116] p-8 text-center space-y-2.5">
-                      <Camera className="w-7 h-7 text-[#C8B28A]/65 stroke-[1.5]" />
-                      <p className="font-display text-2xl text-[#F3EFE8]">Photography In Progress</p>
-                      <p className="font-mono text-[10.5px] text-[#B8B2A7] uppercase tracking-[0.18em] max-w-sm">
-                        Message our Abuja desk on WhatsApp for a live walkaround video.
-                      </p>
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-neutral-950 to-black p-8 text-center space-y-3 select-none">
+                      <div className="w-16 h-16 rounded-full border border-neutral-800 bg-neutral-900/90 flex items-center justify-center text-blue-500 shadow-lg">
+                        <Camera className="w-7 h-7" />
+                      </div>
+                      <div>
+                        <span className="font-sans font-black text-white text-base sm:text-lg tracking-wider uppercase block">
+                          Studio Photoshoot In Progress
+                        </span>
+                        <span className="font-mono text-xs text-blue-400 tracking-[0.2em] uppercase font-bold block mt-1">
+                          Official Showroom Imagery Coming Soon
+                        </span>
+                        <p className="font-mono text-[11px] text-neutral-400 uppercase tracking-widest max-w-sm mx-auto mt-2">
+                          Contact our Abuja sales team via WhatsApp for real-time video inspection or walkaround.
+                        </p>
+                      </div>
                     </div>
                   )}
                 </div>
 
-                {/* Image Meta & Download Actions */}
+                {!isVideoMode && currentImages.length > 1 && (
+                  <div className="space-y-2 pt-1">
+                    <div className="flex justify-between items-center text-[10px] font-mono text-neutral-400 px-0.5">
+                      <span className="uppercase tracking-wider font-bold text-neutral-300">
+                        GALLERY ({currentImages.length} PHOTOS)
+                      </span>
+                      <span className="hidden sm:inline text-neutral-500">
+                        Click any photo to view in high resolution
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-4 sm:grid-cols-6 gap-2" id="image-thumbnails-wrapper">
+                      {currentImages.map((img, index) => {
+                        const slotLabel = DETAIL_SLOT_LABELS[index] || `Photo ${index + 1}`;
+                        const isActive = index === activeImageIdx;
+
+                        return (
+                          <div
+                            key={index}
+                            className={`aspect-[16/10] rounded-lg overflow-hidden border transition-all relative group cursor-pointer ${
+                              isActive
+                                ? 'border-blue-500 ring-1 ring-blue-500 bg-neutral-900 shadow-md'
+                                : 'border-neutral-800 hover:border-neutral-600 bg-neutral-950 opacity-75 hover:opacity-100'
+                            }`}
+                            onClick={() => setActiveImageIdx(index)}
+                            title={`View ${slotLabel}`}
+                          >
+                            <img
+                              src={getImageUrl(img, 240)}
+                              alt={slotLabel}
+                              className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
+                              loading="lazy"
+                              decoding="async"
+                              referrerPolicy="no-referrer"
+                              onError={(e) => {
+                                handleImageFallback(e, img);
+                              }}
+                            />
+
+                            <div className="absolute top-1 left-1 z-10">
+                              <span className="bg-black/80 text-white text-[7px] font-mono px-1 py-0.5 rounded">
+                                #{index + 1}
+                              </span>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 {!isVideoMode && currentImages.length > 0 && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B8B2A7]">
-                    <span className="font-tabular">
-                      Plate {activeImageIdx + 1} / {currentImages.length}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 px-1 text-xs border-t border-neutral-800/80">
+                    <span className="font-mono text-[10px] text-neutral-400 tracking-widest uppercase">
+                      PHOTO {activeImageIdx + 1} OF {currentImages.length}
                     </span>
 
-                    <div className="flex items-center gap-4">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={handleDownloadActiveImage}
                         disabled={isDownloadingSingle}
-                        className="inline-flex items-center gap-1.5 hover:text-[#C8B28A] transition-colors cursor-pointer"
+                        className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white rounded-lg flex items-center space-x-1.5 transition-colors cursor-pointer"
                       >
                         {isDownloadingSingle ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C8B28A]" />
+                          <Loader2 className="w-3 h-3 animate-spin text-blue-400" />
                         ) : (
-                          <Download className="w-3.5 h-3.5 stroke-[1.5]" />
+                          <Download className="w-3 h-3 text-blue-400" />
                         )}
-                        <span>Save Photo</span>
+                        <span>DOWNLOAD PHOTO</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={handleDownloadAllImages}
                         disabled={isDownloadingAll}
-                        className="inline-flex items-center gap-1.5 text-[#C8B28A] hover:text-[#F3EFE8] transition-colors cursor-pointer"
+                        className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider bg-neutral-900 hover:bg-emerald-950/50 border border-emerald-500/40 text-emerald-400 hover:text-white rounded-lg flex items-center space-x-1.5 transition-colors cursor-pointer"
                       >
                         {isDownloadingAll ? (
                           <>
-                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            <span>{downloadProgress || 'Archiving...'}</span>
+                            <Loader2 className="w-3 h-3 animate-spin text-emerald-400" />
+                            <span className="text-emerald-400">{downloadProgress || 'PACKAGING...'}</span>
                           </>
                         ) : (
                           <>
-                            <FolderDown className="w-3.5 h-3.5 stroke-[1.5]" />
-                            <span>Save All ({currentImages.length})</span>
+                            <FolderDown className="w-3.5 h-3.5 text-emerald-400" />
+                            <span>DOWNLOAD ALL ({currentImages.length})</span>
                           </>
                         )}
                       </button>
                     </div>
                   </div>
                 )}
-
-                {/* Thumbnail Grid */}
-                {!isVideoMode && currentImages.length > 1 && (
-                  <div className="grid grid-cols-5 sm:grid-cols-6 gap-2 pt-2" id="image-thumbnails-wrapper">
-                    {currentImages.map((img, index) => {
-                      const isActive = index === activeImageIdx;
-                      return (
-                        <button
-                          key={index}
-                          type="button"
-                          onClick={() => setActiveImageIdx(index)}
-                          className={`aspect-[16/10] overflow-hidden border transition-all cursor-pointer ${
-                            isActive
-                              ? 'border-[#C8B28A] opacity-100'
-                              : 'border-[rgba(218,210,196,0.1)] opacity-55 hover:opacity-100'
-                          }`}
-                          title={DETAIL_SLOT_LABELS[index] || `Photo ${index + 1}`}
-                        >
-                          <img
-                            src={getImageUrl(img, 240)}
-                            alt={`View ${index + 1}`}
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                            decoding="async"
-                            referrerPolicy="no-referrer"
-                            onError={(e) => handleImageFallback(e, img)}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
               </div>
 
-              {/* Description & Verified Highlights */}
-              <div className="pt-4 border-t border-[rgba(218,210,196,0.12)] space-y-5">
-                <div className="space-y-2.5">
-                  <h3 className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#C8B28A]">
-                    Overview
-                  </h3>
-                  <p className="text-[14px] text-[#F3EFE8]/78 leading-relaxed font-light">
-                    {car.description ||
-                      `This ${car.year ? `${car.year} ` : ''}${car.make} ${car.model} is available for private inspection behind Tsukunda House, Abuja, with nationwide enclosed delivery available.`}
-                  </p>
-                </div>
+              {/* Vehicle Description Container */}
+              <div className="bg-neutral-900/50 border border-neutral-800 rounded-xl p-5 space-y-4">
+                <h3 className="font-sans text-xs sm:text-sm font-black tracking-[0.2em] uppercase text-white border-b border-neutral-800 pb-3">
+                  VEHICLE DESCRIPTION
+                </h3>
+                <p className="text-neutral-200 text-xs sm:text-sm leading-relaxed uppercase tracking-wider font-mono">
+                  {car.description || `THIS ${car.year ? `${car.year} ` : ''}${car.make} ${car.model} DELIVERS A FOCUSED MIX OF PERFORMANCE, LUXURY, AND PRESENCE. AVAILABLE FOR IMMEDIATE INSPECTION AND NATIONWIDE DELIVERY IN NIGERIA.`}
+                </p>
 
                 {car.highlights && car.highlights.length > 0 && (
-                  <div className="pt-4 border-t border-[rgba(218,210,196,0.1)] space-y-3">
-                    <h4 className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#7A756C]">
-                      Key Equipment &amp; Provenance
-                    </h4>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px] text-[#B8B2A7] font-light">
+                  <div className="pt-2 border-t border-neutral-800">
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-neutral-400 block mb-2">
+                      VERIFIED ATTRIBUTES & PACKAGES
+                    </span>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-neutral-300">
                       {car.highlights.map((highlight, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#8AB09E] shrink-0 mt-1 stroke-[1.5]" />
-                          <span>{highlight}</span>
+                        <li key={idx} className="flex items-start space-x-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <span className="uppercase">{highlight}</span>
                         </li>
                       ))}
                     </ul>
@@ -550,97 +578,150 @@ export default function CarDetailsModal({
               </div>
             </div>
 
-            {/* RIGHT: Hairline Spec Table & Private Concierge Form */}
-            <div className="lg:col-span-5 space-y-8">
-              <div className="bg-[#0F1116] border border-[rgba(218,210,196,0.12)] p-6 space-y-5">
-                <h3 className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#C8B28A] pb-3 border-b border-[rgba(218,210,196,0.1)]">
-                  Specification Sheet
+            {/* RIGHT COLUMN: Specifications, Pricing & Lead Form */}
+            <div className="lg:col-span-5 space-y-5">
+              <div className="bg-neutral-900/50 border border-neutral-800 rounded-xl p-5 space-y-4">
+                <h3 className="font-sans text-xs sm:text-sm font-black tracking-[0.2em] uppercase text-white border-b border-neutral-800 pb-3">
+                  SPECIFICATION BRIEF
                 </h3>
 
-                <dl className="divide-y divide-[rgba(218,210,196,0.08)] text-[12px] font-mono">
-                  {specRows.map((row) => (
-                    <div key={row.label} className="py-2.5 flex items-baseline justify-between gap-4">
-                      <dt className="text-[#7A756C] uppercase tracking-[0.14em] text-[10px] shrink-0">
-                        {row.label}
-                      </dt>
-                      <dd
-                        className={`text-right font-tabular truncate ${row.accent || 'text-[#F3EFE8]'}`}
-                        title={row.value}
-                      >
-                        {row.value}
-                      </dd>
+                <div className="space-y-2 text-xs font-mono">
+                  <div className="flex justify-between py-1.5 border-b border-neutral-800/70">
+                    <span className="text-neutral-400 uppercase tracking-wider">STOCK #</span>
+                    <span className="font-bold text-white uppercase">{car.stockNumber || car.id}</span>
+                  </div>
+                  {car.year ? (
+                    <div className="flex justify-between py-1.5 border-b border-neutral-800/70">
+                      <span className="text-neutral-400 uppercase tracking-wider">YEAR</span>
+                      <span className="font-bold text-white">{car.year}</span>
                     </div>
-                  ))}
-                </dl>
+                  ) : null}
+                  <div className="flex justify-between py-1.5 border-b border-neutral-800/70">
+                    <span className="text-neutral-400 uppercase tracking-wider">BODY STYLE</span>
+                    <span className="font-bold text-white uppercase">{car.bodyType || 'SUV'}</span>
+                  </div>
+                  <div className="flex justify-between py-1.5 border-b border-neutral-800/70">
+                    <span className="text-neutral-400 uppercase tracking-wider">POWERTRAIN</span>
+                    <span className="font-bold text-white uppercase truncate max-w-[200px]" title={car.engine}>
+                      {car.engine || 'High Performance'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between py-1.5 border-b border-neutral-800/70">
+                    <span className="text-neutral-400 uppercase tracking-wider">TRANSMISSION</span>
+                    <span className="font-bold text-white uppercase">{car.transmission || 'Automatic'}</span>
+                  </div>
+                  <div className="flex justify-between py-1.5 border-b border-neutral-800/70">
+                    <span className="text-neutral-400 uppercase tracking-wider">DRIVETRAIN</span>
+                    <span className="font-bold text-white uppercase">{car.drivetrain || 'AWD'}</span>
+                  </div>
+                  <div className="flex justify-between py-1.5 border-b border-neutral-800/70">
+                    <span className="text-neutral-400 uppercase tracking-wider">FUEL TYPE</span>
+                    <span className="font-bold text-white uppercase">{car.fuelType || 'Petrol'}</span>
+                  </div>
+                  {car.condition && (
+                    <div className="flex justify-between py-1.5 border-b border-neutral-800/70">
+                      <span className="text-neutral-400 uppercase tracking-wider">CONDITION</span>
+                      <span className="font-bold text-amber-400 uppercase">{car.condition}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between py-1.5 border-b border-neutral-800/70">
+                    <span className="text-neutral-400 uppercase tracking-wider">PHOTO GALLERY</span>
+                    <span className="font-bold text-blue-500 uppercase">
+                      {currentImages.length > 0 ? `${currentImages.length} PHOTOS` : 'COMING SOON'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between gap-4 py-1.5 border-b border-neutral-800/70">
+                    <span className="text-neutral-400 uppercase tracking-wider shrink-0">SHOWROOM LOCATION</span>
+                    <span className="font-bold text-white uppercase text-right">{car.location || '2FWF+FH2, behind Tsukunda House, Abuja 900103, Nigeria'}</span>
+                  </div>
+                  <div className="flex justify-between py-1.5">
+                    <span className="text-neutral-400 uppercase tracking-wider">INSPECTION STATUS</span>
+                    <span className="font-bold text-emerald-400 uppercase">VERIFIED IN STOCK</span>
+                  </div>
+                </div>
 
-                <a
-                  href={waInquiryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3.5 px-5 bg-[#F3EFE8] hover:bg-[#C8B28A] text-[#07080A] text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors flex items-center justify-center gap-2.5"
-                >
-                  <MessageCircle className="w-4 h-4 stroke-[1.75]" />
-                  <span>Inquire on WhatsApp</span>
-                </a>
-              </div>
-
-              {/* Concierge Inquiry Form */}
-              <div className="bg-[#07080A] border border-[rgba(218,210,196,0.12)] p-6 space-y-5">
-                <div className="pb-3 border-b border-[rgba(218,210,196,0.1)] flex items-baseline justify-between">
-                  <h3 className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#F3EFE8]">
-                    Private Request
-                  </h3>
-                  <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#7A756C]">
-                    Abuja Desk
+                {/* Investment Price Presentation */}
+                <div className="pt-2">
+                  <span className="font-mono text-[9px] uppercase tracking-widest text-neutral-400 block mb-1">
+                    TOTAL INVESTMENT VALUE
+                  </span>
+                  <div className={`font-sans text-2xl sm:text-3xl font-black tracking-tight ${!car.price || car.price <= 0 ? 'text-blue-500' : 'text-white'}`}>
+                    {formatCurrency(car.price)}
+                  </div>
+                  <span className="font-mono text-[9px] text-emerald-400 font-bold block mt-1 uppercase">
+                    &bull; FULL NIGERIA CUSTOMS DUTY PAID &bull; VERIFIED TITLE
                   </span>
                 </div>
 
+                {/* Primary Action Button: INQUIRE ON WHATSAPP */}
+                <div className="pt-2">
+                  <a
+                    href={waInquiryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-blue-800 hover:bg-blue-700 border border-blue-500/40 text-white font-extrabold uppercase py-3.5 px-4 rounded-xl text-xs tracking-wider transition-all duration-200 shadow-lg shadow-blue-900/30 flex items-center justify-center space-x-2 cursor-pointer"
+                  >
+                    <MessageCircle className="w-4 h-4 text-white" />
+                    <span>INQUIRE ON WHATSAPP DIRECTLY</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Inquiry & Test Drive Form */}
+              <div className="bg-neutral-900/50 border border-neutral-800 rounded-xl p-5 space-y-4">
+                <div className="flex justify-between items-center border-b border-neutral-800 pb-3">
+                  <h3 className="font-sans text-xs sm:text-sm font-black tracking-[0.2em] uppercase text-white">
+                    REQUEST PRIVATE CONCIERGE
+                  </h3>
+                  <span className="font-mono text-[9px] text-neutral-400 uppercase">ABUJA FLEET</span>
+                </div>
+
                 {submitSuccess ? (
-                  <div className="py-8 text-center space-y-3">
-                    <CheckCircle2 className="w-7 h-7 text-[#8AB09E] mx-auto stroke-[1.5]" />
-                    <p className="font-display text-2xl text-[#F3EFE8]">Request Received</p>
-                    <p className="text-[12.5px] text-[#B8B2A7] font-light">
-                      Our Abuja specialist will contact you shortly on {phoneNumber}.
+                  <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-center space-y-2">
+                    <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
+                    <p className="font-sans font-bold text-white text-xs uppercase tracking-wider">
+                      INQUIRY LOGGED WITH BAKO CONCIERGE
+                    </p>
+                    <p className="font-mono text-[10px] text-neutral-400 uppercase">
+                      Our desk will reach you on {phoneNumber} shortly.
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleFormSubmit} className="space-y-4">
+                  <form onSubmit={handleFormSubmit} className="space-y-3 font-mono text-xs">
                     <div className="grid grid-cols-2 gap-1.5">
-                      {(['Inquiry', 'Test Drive', 'Finance Quote', 'Trade-In'] as const).map(
-                        (type) => (
-                          <button
-                            key={type}
-                            type="button"
-                            onClick={() => setInquiryType(type)}
-                            className={`py-2 px-2 font-mono text-[10px] uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
-                              inquiryType === type
-                                ? 'border-[#C8B28A] text-[#C8B28A] bg-[#C8B28A]/8'
-                                : 'border-[rgba(218,210,196,0.12)] text-[#7A756C] hover:text-[#F3EFE8]'
-                            }`}
-                          >
-                            {type}
-                          </button>
-                        )
-                      )}
+                      {(['Inquiry', 'Test Drive', 'Finance Quote', 'Trade-In'] as const).map((type) => (
+                        <button
+                          key={type}
+                          type="button"
+                          onClick={() => setInquiryType(type)}
+                          className={`py-2 px-2 text-[10px] font-bold uppercase tracking-wider rounded-lg border transition-all cursor-pointer text-center ${
+                            inquiryType === type
+                              ? 'bg-blue-800 text-white border-blue-500'
+                              : 'bg-neutral-900 text-neutral-400 border-neutral-800 hover:text-white'
+                          }`}
+                        >
+                          {type}
+                        </button>
+                      ))}
                     </div>
 
                     <div>
-                      <label className="block font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#B8B2A7] mb-1.5">
-                        Full Name *
+                      <label className="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">
+                        FULL NAME *
                       </label>
                       <input
                         type="text"
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        placeholder="Your full name"
-                        className="w-full bg-transparent border-b border-[rgba(218,210,196,0.2)] focus:border-[#C8B28A] py-2 text-sm text-[#F3EFE8] placeholder-[#7A756C] focus:outline-none transition-colors"
+                        placeholder="e.g. Alhaji Ibrahim"
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-blue-500 focus:outline-none text-xs font-mono"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#B8B2A7] mb-1.5">
-                        Phone / WhatsApp *
+                      <label className="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">
+                        PHONE NUMBER (WHATSAPP) *
                       </label>
                       <input
                         type="tel"
@@ -648,48 +729,48 @@ export default function CarDetailsModal({
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         placeholder="0816 733 2017"
-                        className="w-full bg-transparent border-b border-[rgba(218,210,196,0.2)] focus:border-[#C8B28A] py-2 text-sm text-[#F3EFE8] placeholder-[#7A756C] focus:outline-none transition-colors font-tabular"
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-blue-500 focus:outline-none text-xs font-mono"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#B8B2A7] mb-1.5">
-                        Email Address
+                      <label className="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">
+                        EMAIL ADDRESS
                       </label>
                       <input
                         type="email"
                         value={emailAddress}
                         onChange={(e) => setEmailAddress(e.target.value)}
-                        placeholder="name@example.com"
-                        className="w-full bg-transparent border-b border-[rgba(218,210,196,0.2)] focus:border-[#C8B28A] py-2 text-sm text-[#F3EFE8] placeholder-[#7A756C] focus:outline-none transition-colors"
+                        placeholder="vip@client.ng"
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-blue-500 focus:outline-none text-xs font-mono"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#B8B2A7] mb-1.5">
-                        Notes
+                      <label className="text-[10px] text-neutral-400 uppercase tracking-wider block mb-1">
+                        INSPECTION NOTES / REQUESTS
                       </label>
                       <textarea
                         rows={2}
                         value={inquiryMessage}
                         onChange={(e) => setInquiryMessage(e.target.value)}
-                        placeholder="Preferred viewing time, trade-in vehicle, or questions..."
-                        className="w-full bg-transparent border-b border-[rgba(218,210,196,0.2)] focus:border-[#C8B28A] py-2 text-sm text-[#F3EFE8] placeholder-[#7A756C] focus:outline-none transition-colors resize-none"
+                        placeholder="Request showroom inspection or specific vehicle questions..."
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-blue-500 focus:outline-none text-xs font-mono resize-none"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-3.5 border border-[rgba(200,178,138,0.5)] hover:bg-[#C8B28A] text-[#F3EFE8] hover:text-[#07080A] text-[10.5px] font-semibold uppercase tracking-[0.22em] transition-colors cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full py-3 bg-white hover:bg-neutral-200 text-black font-sans font-black text-xs uppercase tracking-widest rounded-xl transition-colors cursor-pointer flex items-center justify-center space-x-1.5"
                     >
                       {isSubmitting ? (
                         <>
-                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                          <span>Sending...</span>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>TRANSMITTING...</span>
                         </>
                       ) : (
-                        <span>Submit Request</span>
+                        <span>SUBMIT PRIVATE REQUEST</span>
                       )}
                     </button>
                   </form>
@@ -700,14 +781,14 @@ export default function CarDetailsModal({
         </div>
       </motion.div>
 
-      {/* Fullscreen Lightbox */}
+      {/* Fullscreen Lightbox Zoom Modal */}
       <AnimatePresence>
         {isLightboxOpen && currentImages.length > 0 && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-[#07080A]/98 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[100] bg-black flex items-center justify-center p-2 sm:p-6"
             onClick={() => setIsLightboxOpen(false)}
             onTouchStart={handleTouchStart}
             onTouchEnd={(e) => handleTouchEnd(e, true)}
@@ -716,56 +797,50 @@ export default function CarDetailsModal({
               <img
                 src={getImageUrl(currentImages[activeImageIdx] || currentImages[0], 2048)}
                 alt={`${car.make} ${car.model}`}
-                className="max-w-full max-h-[88vh] object-contain"
+                className="max-w-full max-h-[90vh] object-contain"
               />
 
-              <div className="absolute top-2 right-2 flex items-center gap-2">
+              <div className="absolute top-4 right-4 flex items-center space-x-2">
                 <button
                   onClick={handleDownloadActiveImage}
-                  className="p-2.5 bg-[#07080A]/85 border border-[rgba(218,210,196,0.22)] text-[#F3EFE8] hover:border-[#C8B28A] cursor-pointer"
-                  title="Save photo"
+                  className="p-2 bg-black/80 hover:bg-neutral-800 text-white rounded-full border border-neutral-700 transition-colors cursor-pointer"
+                  title="Download Photo"
                 >
-                  <Download className="w-4 h-4 stroke-[1.5]" />
+                  <Download className="w-5 h-5 text-blue-400" />
                 </button>
                 <button
                   onClick={() => setIsLightboxOpen(false)}
-                  className="p-2.5 bg-[#07080A]/85 border border-[rgba(218,210,196,0.22)] text-[#F3EFE8] hover:border-[#F3EFE8] cursor-pointer"
-                  title="Close"
+                  className="p-2 bg-black/80 hover:bg-neutral-800 text-white rounded-full border border-neutral-700 transition-colors cursor-pointer"
+                  title="Close Lightbox"
                 >
-                  <X className="w-4 h-4 stroke-[1.5]" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
               {currentImages.length > 1 && (
                 <>
                   <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handlePrevImage();
-                    }}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 p-3 bg-[#07080A]/85 border border-[rgba(218,210,196,0.22)] text-[#F3EFE8] hover:border-[#C8B28A] cursor-pointer"
+                    onClick={(e) => { e.stopPropagation(); handlePrevImage(); }}
+                    className="absolute left-4 top-1/2 -translate-y-1/2 p-2.5 bg-black/80 hover:bg-neutral-800 text-white rounded-full border border-neutral-700 transition-colors cursor-pointer"
                   >
-                    <ChevronLeft className="w-5 h-5 stroke-[1.5]" />
+                    <ChevronLeft className="w-6 h-6" />
                   </button>
                   <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleNextImage();
-                    }}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 p-3 bg-[#07080A]/85 border border-[rgba(218,210,196,0.22)] text-[#F3EFE8] hover:border-[#C8B28A] cursor-pointer"
+                    onClick={(e) => { e.stopPropagation(); handleNextImage(); }}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 p-2.5 bg-black/80 hover:bg-neutral-800 text-white rounded-full border border-neutral-700 transition-colors cursor-pointer"
                   >
-                    <ChevronRight className="w-5 h-5 stroke-[1.5]" />
+                    <ChevronRight className="w-6 h-6" />
                   </button>
                 </>
               )}
 
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#B8B2A7] font-tabular">
-                {activeImageIdx + 1} / {currentImages.length}
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/80 px-4 py-1.5 rounded-full border border-neutral-800 text-white font-mono text-xs font-bold uppercase tracking-wider">
+                Photo {activeImageIdx + 1} of {currentImages.length}
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }

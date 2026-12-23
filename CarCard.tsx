@@ -3,9 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, MouseEvent } from 'react';
-import { motion } from 'motion/react';
-import { Heart, ArrowUpRight, Scale, Bell, Camera } from 'lucide-react';
+import React, { useState, useEffect, MouseEvent } from 'react';
+import { Eye, Heart, Scale, Bell, MessageCircle, Camera } from 'lucide-react';
 import { Car, getImageUrl, handleImageFallback } from './types';
 
 interface CarCardProps {
@@ -29,25 +28,34 @@ const CarCard: React.FC<CarCardProps> = ({
   onToggleFavorite,
   onOpenPriceAlert,
 }) => {
-  const [heartPop, setHeartPop] = useState(0);
+  const [currentImgIdx, setCurrentImgIdx] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
   const carImages = car.images && car.images.length > 0 ? car.images : [];
   const hasPhotos = carImages.length > 0;
-  const hasSecondaryPhoto = carImages.length > 1;
-  const isInquireOnly = !car.price || car.price <= 0;
+  const maxPreviewSlots = Math.min(carImages.length, 5);
+
+  useEffect(() => {
+    setCurrentImgIdx(0);
+  }, [car.id, car.images]);
+
+  useEffect(() => {
+    if (!isHovered || maxPreviewSlots <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentImgIdx((prev) => (prev + 1) % maxPreviewSlots);
+    }, 1800);
+    return () => clearInterval(interval);
+  }, [isHovered, maxPreviewSlots]);
 
   const formatCurrency = (val: number) => {
-    if (!val || val <= 0) return 'Inquire for Price';
-    return (
-      '₦' +
-      new Intl.NumberFormat('en-US', {
-        maximumFractionDigits: 0,
-      }).format(val)
-    );
+    if (!val || val <= 0) return 'INQUIRE FOR PRICE';
+    return '₦' + new Intl.NumberFormat('en-US', {
+      maximumFractionDigits: 0,
+    }).format(val);
   };
 
   const handleToggleFavorite = (e: MouseEvent) => {
     e.stopPropagation();
-    setHeartPop((c) => c + 1);
     if (onToggleFavorite) {
       onToggleFavorite(car.id);
     }
@@ -67,182 +75,202 @@ const CarCard: React.FC<CarCardProps> = ({
     }
   };
 
+  const isInquireOnly = !car.price || car.price <= 0;
+
   return (
-    <article
+    <div
       onClick={() => {
         const selection = window.getSelection()?.toString().trim();
         if (selection && selection.length > 0) return;
         onViewDetails(car);
       }}
-      className="group relative bg-[#0B0D10] border border-[rgba(218,210,196,0.12)] hover:border-[rgba(200,178,138,0.48)] transition-all duration-500 ease-out hover:-translate-y-0.5 flex flex-col justify-between cursor-pointer select-text overflow-hidden"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        setCurrentImgIdx(0);
+      }}
+      className="group bg-[#090909] rounded-xl overflow-hidden border border-white/10 hover:border-blue-500/60 transition-colors duration-300 flex flex-col justify-between cursor-pointer select-text shadow-lg hover:shadow-xl"
       id={`car-card-${car.id}`}
     >
-      {/* Subtle Ambient Champagne Sheen on Hover */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden z-20">
-        <div className="bako-sheen absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-[#F3EFE8]/[0.06] to-transparent" />
-      </div>
-
       <div>
-        {/* Gallery Image Frame (Uniform 16:10 ratio with hover cross-fade) */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F1116]">
+        {/* Image Frame (16:10 ratio) */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
           {hasPhotos ? (
-            <>
-              <img
-                src={getImageUrl(carImages[0], 680)}
-                alt={`${car.year ? `${car.year} ` : ''}${car.make} ${car.model}`}
-                loading="lazy"
-                decoding="async"
-                className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 ease-out ${
-                  hasSecondaryPhoto
-                    ? 'group-hover:opacity-0 group-hover:scale-[1.03]'
-                    : 'group-hover:scale-[1.04]'
-                }`}
-                referrerPolicy="no-referrer"
-                onError={(e) => handleImageFallback(e, carImages[0])}
-              />
-              {hasSecondaryPhoto && (
-                <img
-                  src={getImageUrl(carImages[1], 680)}
-                  alt={`${car.year ? `${car.year} ` : ''}${car.make} ${car.model} alternate view`}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-[1.04] transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-100"
-                  referrerPolicy="no-referrer"
-                  onError={(e) => handleImageFallback(e, carImages[1])}
-                />
-              )}
-            </>
+            <img
+              src={getImageUrl(carImages[currentImgIdx] || carImages[0], 640)}
+              alt={`${car.year ? `${car.year} ` : ''}${car.make} ${car.model}`}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                handleImageFallback(e, carImages[currentImgIdx] || carImages[0]);
+              }}
+            />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center bg-[#0F1116] p-6 text-center space-y-2">
-              <Camera className="w-5 h-5 text-[#C8B28A]/65 stroke-[1.5]" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#B8B2A7]">
-                Photography In Progress
-              </span>
+            <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-black to-neutral-950 p-6 text-center space-y-2.5">
+              <div className="w-12 h-12 rounded-full border border-white/15 bg-neutral-900 flex items-center justify-center text-blue-500">
+                <Camera className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <span className="font-sans font-extrabold text-white text-xs tracking-wider uppercase block">
+                  {car.make} {car.model}
+                </span>
+                <span className="font-mono text-[10px] text-blue-500 tracking-[0.2em] uppercase font-bold block">
+                  Official Photos Coming Soon
+                </span>
+                <span className="font-mono text-[9px] text-white/40 uppercase tracking-widest block">
+                  Available for Inspection in Abuja
+                </span>
+              </div>
             </div>
           )}
 
-          {/* Subtle gradient vignette */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/65 via-transparent to-[#07080A]/25 pointer-events-none" />
+          {/* Subtle bottom gradient for badge legibility */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none" />
 
-          {/* Save-to-Favourites Heart with Spring Pop */}
-          <button
-            type="button"
-            onClick={handleToggleFavorite}
-            aria-label={isFavorite ? 'Remove from favourites' : 'Save to favourites'}
-            className="absolute top-3.5 right-3.5 z-20 p-2 bg-[#07080A]/60 hover:bg-[#07080A]/90 backdrop-blur-sm border border-[rgba(218,210,196,0.2)] transition-colors cursor-pointer"
-            id={`fav-btn-${car.id}`}
-          >
-            <motion.span
-              key={heartPop}
-              initial={heartPop > 0 ? { scale: 0.72 } : false}
-              animate={{ scale: 1 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-              className="block"
-            >
-              <Heart
-                className={`w-3.5 h-3.5 stroke-[1.75] transition-colors ${
-                  isFavorite ? 'text-[#C8B28A] fill-[#C8B28A]' : 'text-[#F3EFE8]/85'
-                }`}
-              />
-            </motion.span>
-          </button>
-
-          {/* Subtle unboxed status marker (only if Reserved / Incoming) */}
-          {car.status && car.status !== 'In Stock' && (
-            <span className="absolute top-3.5 left-3.5 z-10 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#F3EFE8] bg-[#07080A]/75 backdrop-blur-sm px-2.5 py-1">
-              {car.status}
+          {/* Top Left Status Pill */}
+          <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5">
+            {car.status && car.status !== 'In Stock' && (
+              <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-bold rounded bg-blue-800 text-white">
+                {car.status}
+              </span>
+            )}
+            <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-bold rounded bg-black/80 text-white border border-white/15 backdrop-blur-md">
+              {hasPhotos ? `${carImages.length} Photos` : 'In Showroom'}
             </span>
+          </div>
+
+          {/* Top Right Save Button */}
+          <div className="absolute top-3 right-3 z-20">
+            <button
+              onClick={handleToggleFavorite}
+              aria-label="Save to garage"
+              className={`p-2 rounded-full border transition-all cursor-pointer ${
+                isFavorite
+                  ? 'bg-blue-700 border-blue-500 text-white'
+                  : 'bg-black/70 border-white/20 text-white hover:bg-black'
+              }`}
+              id={`fav-btn-${car.id}`}
+            >
+              <Heart className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />
+            </button>
+          </div>
+
+          {/* Slide indicator dots */}
+          {maxPreviewSlots > 1 && (
+            <div className="absolute bottom-2.5 left-3 right-3 flex space-x-1 z-20 pointer-events-none">
+              {Array.from({ length: maxPreviewSlots }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className={`h-0.5 flex-1 rounded-full transition-all duration-300 ${
+                    idx === currentImgIdx ? 'bg-blue-500' : 'bg-white/30'
+                  }`}
+                />
+              ))}
+            </div>
           )}
         </div>
 
-        {/* Gallery Plate Content */}
-        <div className="p-5 sm:p-6 space-y-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B8B2A7] font-tabular">
-              <span className="truncate">
-                {car.year ? `${car.year} · ` : ''}{car.make}
-              </span>
-              <span className="shrink-0 text-[#7A756C]">{car.bodyType}</span>
+        {/* Content Body */}
+        <div className="p-5 space-y-3">
+          <div>
+            <div className="flex items-center justify-between text-xs font-mono text-white/50 uppercase tracking-wider mb-1">
+              <span>{car.year ? `${car.year} • ` : ''}{car.make}</span>
+              <span>{car.bodyType}</span>
             </div>
-
-            <h3 className="font-display text-[22px] sm:text-[24px] font-normal leading-tight text-[#F3EFE8] group-hover:text-[#C8B28A] transition-colors duration-300 truncate select-text">
+            <h3 className="font-display text-lg font-bold text-white tracking-tight truncate group-hover:text-blue-400 transition-colors">
               {car.model}
             </h3>
           </div>
 
-          {/* Unboxed Price & Duty Status */}
-          <div className="pt-4 border-t border-[rgba(218,210,196,0.1)] flex items-baseline justify-between gap-3">
-            <span
-              className={`font-mono font-tabular tracking-tight ${
-                isInquireOnly
-                  ? 'text-[12px] uppercase tracking-[0.16em] text-[#C8B28A]'
-                  : 'text-[17px] font-medium text-[#F3EFE8]'
-              }`}
-            >
-              {formatCurrency(car.price)}
-            </span>
+          {/* Price & Duty Status */}
+          <div className="pt-2 border-t border-white/10 flex items-baseline justify-between gap-2">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-white/40 block">
+                Showroom Price
+              </span>
+              <span
+                className={`font-mono text-lg font-extrabold tracking-tight tabular-nums ${
+                  isInquireOnly ? 'text-blue-500 text-sm' : 'text-white'
+                }`}
+              >
+                {formatCurrency(car.price)}
+              </span>
+            </div>
 
-            <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#8AB09E] shrink-0">
-              Duty Paid
+            <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider font-semibold">
+              • Duty Paid
             </span>
           </div>
 
-          {/* Minimal Spec Line (unboxed) */}
-          <p className="font-mono text-[10.5px] text-[#7A756C] tracking-[0.06em] truncate font-tabular">
-            {[
-              car.mileage ? `${car.mileage.toLocaleString()} mi` : null,
-              car.engine || null,
-              car.transmission || null,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
+          {/* Key Specs Pill Row */}
+          <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] font-mono text-white/70">
+            <div className="bg-black border border-white/10 rounded-lg px-2.5 py-1.5 truncate">
+              {car.engine || 'V8 Biturbo'}
+            </div>
+            <div className="bg-black border border-white/10 rounded-lg px-2.5 py-1.5 truncate text-right" title={car.location || '2FWF+FH2, behind Tsukunda House, Abuja 900103, Nigeria'}>
+              {car.location || '2FWF+FH2, behind Tsukunda House, Abuja 900103, Nigeria'}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Single Crisp Drawer Trigger + Subtle Secondary Text Links */}
-      <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[rgba(218,210,196,0.08)] flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onViewDetails(car);
-          }}
-          className="inline-flex items-center gap-2 text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#F3EFE8] group-hover:text-[#C8B28A] transition-colors cursor-pointer"
-        >
-          <span>Inspect &amp; Inquire</span>
-          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </button>
+      {/* Card Actions Footer */}
+      <div className="px-5 pb-5 pt-1 space-y-2">
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onViewDetails(car);
+            }}
+            className="py-2.5 px-3 bg-white hover:bg-neutral-200 text-black font-display font-bold text-[11px] uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
+          >
+            <Eye className="w-3.5 h-3.5" />
+            <span>View Specs</span>
+          </button>
 
-        <div className="flex items-center gap-3.5">
+          <a
+            href={`https://wa.me/message/JCOUM7I4Z2XVB1?text=${encodeURIComponent(
+              `Hello Bako Cars, I am inquiring about the ${car.year ? `${car.year} ` : ''}${car.make} ${car.model} (Stock: ${car.stockNumber || car.id}).`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="py-2.5 px-3 bg-blue-800 hover:bg-blue-700 text-white border border-blue-500/40 font-display font-bold text-[11px] uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
+          >
+            <MessageCircle className="w-3.5 h-3.5 text-white" />
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        <div className="flex items-center justify-between pt-1">
           {onToggleCompare && (
             <button
-              type="button"
               onClick={handleCompareClick}
-              className={`inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.16em] transition-colors cursor-pointer ${
-                isCompared ? 'text-[#C8B28A]' : 'text-[#7A756C] hover:text-[#F3EFE8]'
+              className={`text-[10px] font-mono uppercase tracking-wider flex items-center space-x-1 py-1 transition-colors cursor-pointer ${
+                isCompared ? 'text-blue-400 font-bold' : 'text-white/45 hover:text-white'
               }`}
               id={`compare-btn-${car.id}`}
             >
               <Scale className="w-3 h-3" />
-              <span>{isCompared ? 'Added' : 'Compare'}</span>
+              <span>{isCompared ? 'Comparing' : '+ Compare'}</span>
             </button>
           )}
 
           {isInquireOnly && onOpenPriceAlert && (
             <button
-              type="button"
               onClick={handlePriceAlertClick}
-              className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#C8B28A] hover:text-[#F3EFE8] transition-colors cursor-pointer"
+              className="text-[10px] font-mono uppercase tracking-wider text-blue-400 hover:text-blue-300 flex items-center space-x-1 py-1 transition-colors cursor-pointer ml-auto"
               id={`price-alert-btn-${car.id}`}
             >
               <Bell className="w-3 h-3" />
-              <span>Alert</span>
+              <span>Price Alert</span>
             </button>
           )}
         </div>
       </div>
-    </article>
+    </div>
   );
 };
 

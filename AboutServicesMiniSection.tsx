@@ -3,10 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ArrowUpRight } from 'lucide-react';
-import autoSpaImg from './src/assets/images/editorial_auto_spa_1798029750541.jpg';
-import importAllocationImg from './src/assets/images/editorial_import_allocation_1798029751086.jpg';
-import { MaskedReveal, SubtleFadeUp } from './MotionPrimitives';
+import React from 'react';
+import { motion } from 'motion/react';
+import { Car, RefreshCw, Globe, Sparkles, MessageCircle, ArrowUpRight } from 'lucide-react';
 
 interface AboutServicesMiniSectionProps {
   onExploreInventory?: () => void;
@@ -19,168 +18,166 @@ export default function AboutServicesMiniSection({
   onTradeInClick,
   onContactClick,
 }: AboutServicesMiniSectionProps) {
-  const waUrl =
-    'https://wa.me/message/JCOUM7I4Z2XVB1?text=' +
-    encodeURIComponent(
-      'Hello Bako Cars, I want to inquire about your vehicle sales, trade-in, 40% discount vehicle importation, or on-stand car wash & detailing services.'
-    );
+  const waUrl = "https://wa.me/message/JCOUM7I4Z2XVB1?text=" + encodeURIComponent("Hello Bako Cars, I want to inquire about your vehicle sales, trade-in, 40% discount vehicle importation, or on-stand car wash & detailing services.");
 
-  const pillars = [
+  const services = [
     {
       id: 'sales',
       number: '01',
-      label: 'Duty Paid · Abuja Floor',
-      title: 'Verified Showroom Fleet',
-      description:
-        'Handpicked Mercedes-Benz, Range Rover, Porsche, Lexus, and executive Toyota models with authenticated customs papers and clean titles.',
-      actionText: 'Browse Fleet',
+      title: 'WE SELL PRESTIGE CARS',
+      subtitle: 'VERIFIED SHOWROOM FLEET',
+      description: 'Handpicked exotic Mercedes-Benz, performance Toyotas, Range Rovers, and luxury sports cars with full paid customs duties and verified titles.',
+      icon: Car,
+      accent: 'border-white/10 hover:border-blue-600/60',
+      badge: 'DUTY PAID',
+      actionText: 'BROWSE INVENTORY',
       onClick: onExploreInventory,
     },
     {
       id: 'trade',
       number: '02',
-      label: 'Same-Day Valuation',
-      title: 'Trade-In Equity',
-      description:
-        'Upgrade smoothly with transparent market appraisals, fair vehicle exchanges, and rapid ownership documentation.',
-      actionText: 'Request Appraisal',
+      title: 'TRADE & VEHICLE UPGRADE',
+      subtitle: 'INSTANT FAIR APPRAISALS',
+      description: 'Upgrade your current machine with zero hassle. We offer market-leading valuations, transparent vehicle exchanges, and rapid ownership transfer.',
+      icon: RefreshCw,
+      accent: 'border-white/10 hover:border-blue-600/60',
+      badge: 'SAME-DAY DEAL',
+      actionText: 'TRADE-IN INQUIRY',
       onClick: onTradeInClick,
     },
     {
       id: 'import',
       number: '03',
-      label: 'USA · Europe · Dubai · Canada — 40% Off Promo',
-      title: 'Global Import Allocation',
-      description:
-        'Direct procurement from international auctions and authorized dealers straight to Abuja with express customs clearance and enclosed delivery.',
-      actionText: 'Claim 40% Import Rate',
+      title: 'DIRECT VEHICLE IMPORTATION',
+      subtitle: 'USA • EUROPE • DUBAI • CANADA',
+      description: 'Custom vehicle procurement from global auctions and verified premier dealers straight to Abuja with express customs clearance and door-to-door delivery.',
+      icon: Globe,
+      accent: 'border-blue-600/60 hover:border-blue-500 ring-1 ring-blue-600/20',
+      badge: '🔥 40% OFF IMPORT PROMO',
+      badgeClass: 'bg-blue-700 text-white font-black shadow-md shadow-blue-900/40',
+      actionText: 'CLAIM 40% IMPORT DEAL',
+      isPromo: true,
       onClick: onContactClick,
     },
     {
       id: 'carwash',
       number: '04',
-      label: 'On-Site Behind Tsukunda House',
-      title: 'Precision Auto Spa',
-      description:
-        'Executive hand wash, interior leather rejuvenation, paint correction, and ceramic armor protection right at our showroom stand.',
-      actionText: 'Book Detailing Bay',
+      title: 'ON-STAND CAR WASH & DETAILING',
+      subtitle: 'PRECISION AUTO SPA AT THE GALLERY',
+      description: 'Visit our stand behind Tsukunda House for executive hand wash, interior leather rejuvenation, ceramic protection, and showroom mirror-finish detailing.',
+      icon: Sparkles,
+      accent: 'border-white/10 hover:border-emerald-500/50',
+      badge: 'ON-SITE STAND',
+      badgeClass: 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30',
+      actionText: 'BOOK AUTO DETAILING',
       onClick: onContactClick,
     },
   ];
 
   return (
-    <section
-      className="w-full bg-[#0B0D10] py-20 sm:py-28 border-b border-[rgba(218,210,196,0.1)]"
-      id="about-bako-services-mini"
-    >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-16">
-        {/* Heading Row */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[rgba(218,210,196,0.12)]">
-          <div className="space-y-3">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.28em] text-[#C8B28A]">
-              Abuja Automotive House
-            </p>
-            <MaskedReveal as="h2" className="font-display text-4xl sm:text-5xl font-normal text-[#F3EFE8] leading-[1.05]">
-              Ownership, end to end.
-            </MaskedReveal>
+    <section className="w-full bg-black py-14 border-t border-b border-white/10 relative overflow-hidden" id="about-bako-services-mini">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
+        
+        {/* Header Title with Signature Accent */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+          <div>
+            <div className="flex items-center space-x-2">
+              <span className="font-mono text-[9px] sm:text-[10px] uppercase font-bold text-blue-500 tracking-[0.3em]">
+                THE COMPLETE AUTOMOTIVE ECOSYSTEM
+              </span>
+              <span className="w-8 h-[1px] bg-blue-600/60" />
+            </div>
+
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1.5">
+              <h2 className="font-sans font-black text-2xl sm:text-3xl lg:text-4xl text-white tracking-wider uppercase">
+                WHAT WE DO AT BAKO CARS
+              </h2>
+              <span className="font-signature text-2xl sm:text-3xl text-blue-500 transform -rotate-2 select-none">
+                Abuja Premier Hub
+              </span>
+            </div>
           </div>
 
-          <a
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 self-start md:self-auto pb-1.5 border-b border-[rgba(200,178,138,0.45)] hover:border-[#F3EFE8] text-[11px] font-medium uppercase tracking-[0.22em] text-[#F3EFE8] hover:text-[#C8B28A] transition-colors whitespace-nowrap shrink-0"
-          >
-            <span>Speak With Concierge</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        </div>
-
-        {/* Asymmetric Editorial Showcase for Import & Auto Spa */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          <SubtleFadeUp delay={0.05} className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0F1116] border border-[rgba(218,210,196,0.12)] group">
-              <img
-                src={importAllocationImg}
-                alt="Direct luxury vehicle importation allocation"
-                className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/85 via-[#07080A]/15 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 space-y-1.5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C8B28A]">
-                  03 · Limited Import Allocation — 40% Off Handling
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl text-[#F3EFE8] font-normal">
-                  Global Sourcing to Abuja
-                </h3>
-              </div>
-            </div>
-          </SubtleFadeUp>
-
-          <SubtleFadeUp delay={0.14} className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0F1116] border border-[rgba(218,210,196,0.12)] group">
-              <img
-                src={autoSpaImg}
-                alt="Bako Cars Precision Auto Spa and Ceramic Detailing Bay"
-                className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/85 via-[#07080A]/15 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 space-y-1.5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C8B28A]">
-                  04 · On-Site Behind Tsukunda House
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl text-[#F3EFE8] font-normal">
-                  Precision Auto Spa &amp; Detailing
-                </h3>
-              </div>
-            </div>
-          </SubtleFadeUp>
-        </div>
-
-        {/* Hairline 4-Column Service Directory */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-[rgba(218,210,196,0.12)]">
-          {pillars.map((pillar, idx) => (
-            <SubtleFadeUp
-              key={pillar.id}
-              delay={idx * 0.06}
-              className="py-8 md:pr-8 lg:px-6 lg:first:pl-0 lg:last:pr-0 border-b lg:border-b-0 lg:border-r lg:last:border-r-0 border-[rgba(218,210,196,0.1)] flex flex-col justify-between group"
+          <div className="flex items-center gap-3">
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-2 bg-blue-800 hover:bg-blue-700 border border-blue-500/40 rounded-xl text-white font-sans text-[11px] font-bold tracking-widest uppercase px-5 py-3 transition-all shadow-lg shadow-blue-900/30"
             >
-              <div className="space-y-4">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-mono text-[11px] text-[#C8B28A] tracking-[0.2em] font-tabular">
-                    {pillar.number}.
-                  </span>
-                </div>
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7A756C] mb-2">
-                    {pillar.label}
-                  </p>
-                  <h3 className="font-display text-2xl text-[#F3EFE8] group-hover:text-[#C8B28A] transition-colors font-normal">
-                    {pillar.title}
-                  </h3>
-                </div>
-                <p className="text-[13.5px] text-[#B8B2A7] leading-relaxed font-light">
-                  {pillar.description}
-                </p>
-              </div>
-
-              <button
-                onClick={() => {
-                  if (pillar.onClick) pillar.onClick();
-                  else window.open(waUrl, '_blank', 'noopener,noreferrer');
-                }}
-                className="mt-8 inline-flex items-center justify-between w-full text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#F3EFE8]/80 group-hover:text-[#C8B28A] transition-colors cursor-pointer pt-4 border-t border-[rgba(218,210,196,0.08)]"
-              >
-                <span>{pillar.actionText}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
-            </SubtleFadeUp>
-          ))}
+              <MessageCircle className="w-4 h-4 text-white" />
+              <span>DIRECT DESK CHAT</span>
+            </a>
+          </div>
         </div>
+
+        {/* 4 Core Pillars Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {services.map((service, idx) => {
+            const Icon = service.icon;
+            return (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className={`relative bg-[#090909] rounded-2xl border ${service.accent} p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5 shadow-xl`}
+                id={`service-card-${service.id}`}
+              >
+                <div className="space-y-4">
+                  {/* Top Bar: Icon + Number / Promo Badge */}
+                  <div className="flex items-start justify-between">
+                    <div className={`p-2.5 rounded-xl bg-black border ${service.isPromo ? 'border-blue-500 text-blue-500' : 'border-white/10 text-blue-500'} group-hover:scale-105 transition-transform`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+
+                    <div className="text-right">
+                      <span className={`font-mono text-[9px] uppercase px-2.5 py-1 rounded-md tracking-wider inline-block ${
+                        service.badgeClass || 'bg-white/5 text-white/75 border border-white/10'
+                      }`}>
+                        {service.badge}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Main Title and Subtitle */}
+                  <div>
+                    <span className="font-mono text-[8.5px] text-white/45 tracking-[0.25em] block uppercase">
+                      {service.subtitle}
+                    </span>
+                    <h3 className="font-sans font-black text-base text-white uppercase tracking-wide mt-1 group-hover:text-blue-400 transition-colors">
+                      {service.title}
+                    </h3>
+                  </div>
+
+                  {/* Description */}
+                  <p className="font-mono text-[11px] text-white/60 uppercase tracking-wide leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+
+                {/* Bottom Action Link */}
+                <div className="pt-5 border-t border-white/10 mt-6">
+                  <button
+                    onClick={() => {
+                      if (service.onClick) {
+                        service.onClick();
+                      } else {
+                        window.open(waUrl, '_blank');
+                      }
+                    }}
+                    className="w-full flex items-center justify-between font-sans text-[10px] font-extrabold tracking-widest text-white/75 group-hover:text-blue-400 uppercase transition-colors text-left cursor-pointer"
+                  >
+                    <span>{service.actionText}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </button>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
       </div>
     </section>
   );

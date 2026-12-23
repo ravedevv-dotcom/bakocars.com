@@ -3,98 +3,89 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus, Minus } from 'lucide-react';
-import { LUXURY_SPRING, MaskedReveal } from './MotionPrimitives';
 
 interface FaqItem {
   question: string;
   answer: string;
 }
 
-const FAQS: FaqItem[] = [
-  {
-    question: 'Where do your vehicles come from?',
-    answer:
-      'Every vehicle is sourced through trusted private collectors, authorized dealers, and verified auctions across the USA, Europe, Canada, and Dubai. Each undergoes pedigree authentication and condition inspection before entering our Abuja inventory.',
-  },
-  {
-    question: 'Are all showroom vehicles duty paid?',
-    answer:
-      'Yes. Vehicles listed on our Abuja showroom floor come with paid Nigeria Customs duty certificates, verified VIN documentation, and clean ownership papers ready for transfer.',
-  },
-  {
-    question: 'Can I trade in my current vehicle?',
-    answer:
-      'Yes. Bring your current vehicle behind Tsukunda House or message our WhatsApp desk with photos and mileage for a transparent same-day valuation applied directly toward your next acquisition.',
-  },
-  {
-    question: 'Do you handle direct importation to Nigeria?',
-    answer:
-      'Yes. Our Global Import Allocation desk procures specific trims directly from international auctions and dealers, including customs clearance and enclosed delivery to Abuja. Ask our concierge about our current 40% off handling promo.',
-  },
-  {
-    question: 'Do you ship vehicles nationwide?',
-    answer:
-      'We arrange insured flatbed and enclosed delivery directly from our Abuja gallery to Lagos, Port Harcourt, Kano, Enugu, and nationwide.',
-  },
-  {
-    question: 'Can I book detailing or a wash at the showroom?',
-    answer:
-      'Our Precision Auto Spa & Detailing Stand operates Monday through Saturday behind Tsukunda House, offering pH-neutral hand washes, interior leather rejuvenation, paint correction, and ceramic coating.',
-  },
-];
-
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const FAQS: FaqItem[] = [
+    {
+      question: 'WHERE DO YOUR VEHICLES COME FROM',
+      answer: 'Our vehicles are hand-selected from trusted networks, premium collectors, and authorized high-end luxury auctions worldwide. Each automobile undergoes a rigorous pedigree authentication and aesthetic verification process before entering our inventory.',
+    },
+    {
+      question: 'DO YOU OFFER FINANCING OPTIONS',
+      answer: 'Yes. Bako Cars collaborates with premier luxury automobile financial groups and major tier-1 lenders to deliver personalized competitive rates, flexible terms, and discreet financing options tailored to your profile.',
+    },
+    {
+      question: 'CAN I TRADE IN MY CURRENT VEHICLE',
+      answer: 'Absolutely. We provide professional premium valuations on premium exotics and luxury trade-ins. Our appraisal specialists calculate market value swiftly to apply directly to your next acquisition.',
+    },
+    {
+      question: 'DO YOU SHIP VEHICLES NATIONWIDE',
+      answer: 'Yes, we provide fully insured, premium enclosed logistics and white-glove flatbed delivery nationwide. Your vehicle arrives in pristine, showroom condition directly to your garage or preferred address.',
+    },
+    {
+      question: 'CAN I REQUEST A CUSTOM BUILD OR MODIFICATION',
+      answer: 'Indeed. We specialize in high-end bespoke enhancements through authorized partners—including custom forged carbon body structures, aerodynamic packages, high-fidelity custom interiors, and premium performance exhaust layouts.',
+    },
+    {
+      question: 'ARE YOUR VEHICLES INSPECTED BEFORE SALE',
+      answer: 'Every specimen in our showroom passes through our multi-point rigorous technical verification. We audit drivetrain diagnostics, structural health, electrical modules, and premium interior elements to guarantee impeccable quality standards.',
+    },
+  ];
+
+  const toggleFaq = (index: number) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
 
   return (
-    <section
-      className="w-full bg-[#07080A] py-20 sm:py-28 border-b border-[rgba(218,210,196,0.1)]"
-      id="faq-section"
-    >
-      <div className="max-w-4xl mx-auto px-5 sm:px-8">
-        <div className="text-center mb-14 space-y-3">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.28em] text-[#C8B28A]">
-            Client Guidance
-          </p>
-          <MaskedReveal as="h2" className="font-display text-4xl sm:text-5xl font-normal text-[#F3EFE8] leading-none">
-            Frequently Asked Questions
-          </MaskedReveal>
+    <section className="w-full bg-black py-14" id="faq-section">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        
+        {/* Core FAQ Stacked Heading */}
+        <div className="text-center mb-10">
+          <h2 className="font-sans font-black tracking-widest text-2xl sm:text-3xl uppercase leading-tight">
+            <span className="text-blue-500 mr-2">FREQUENTLY</span>
+            <span className="text-white">ASKED</span>
+            <span className="block text-white mt-1">QUESTIONS</span>
+          </h2>
+          <div className="h-[3px] bg-blue-700 w-24 mx-auto mt-3.5 rounded-full" />
         </div>
 
-        <div className="border-t border-[rgba(218,210,196,0.12)] divide-y divide-[rgba(218,210,196,0.12)]">
+        {/* ACCORDION CONTAINER */}
+        <div className="border-t border-white/10">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div key={faq.question}>
+              <div
+                key={`faq-${idx}`}
+                className="border-b border-white/10 overflow-hidden transition-colors hover:bg-neutral-950/70"
+              >
                 <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full py-6 flex items-center justify-between gap-6 text-left group cursor-pointer focus:outline-none"
-                  aria-expanded={isOpen}
+                  onClick={() => toggleFaq(idx)}
+                  className="w-full py-5 px-4 flex items-center justify-between text-left focus:outline-none group select-none cursor-pointer"
                 >
-                  <div className="flex items-baseline gap-5 min-w-0">
-                    <span className="font-mono text-[10.5px] text-[#7A756C] font-tabular shrink-0">
-                      0{idx + 1}
-                    </span>
-                    <span
-                      className={`font-display text-xl sm:text-2xl font-normal transition-colors duration-300 ${
-                        isOpen ? 'text-[#C8B28A]' : 'text-[#F3EFE8] group-hover:text-[#C8B28A]'
-                      }`}
-                    >
-                      {faq.question}
-                    </span>
-                  </div>
-
-                  <span className="shrink-0 text-[#C8B28A]/80">
-                    {isOpen ? (
-                      <Minus className="w-4 h-4 stroke-[1.5]" />
-                    ) : (
-                      <Plus className="w-4 h-4 stroke-[1.5]" />
-                    )}
+                  <span className={`font-sans font-extrabold tracking-widest text-[11px] sm:text-[13px] transition-colors uppercase ${
+                    isOpen ? 'text-blue-400' : 'text-white/90 group-hover:text-blue-400'
+                  }`}>
+                    {faq.question}
                   </span>
+                  
+                  <div className="text-white/40 group-hover:text-blue-400 transition-colors shrink-0 ml-4">
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-blue-500" />
+                    ) : (
+                      <Plus className="w-4 h-4" />
+                    )}
+                  </div>
                 </button>
 
                 <AnimatePresence initial={false}>
@@ -103,11 +94,10 @@ export default function FaqSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={LUXURY_SPRING}
-                      className="overflow-hidden"
+                      transition={{ duration: 0.3, ease: 'easeInOut' }}
                     >
-                      <div className="pb-7 pl-9 pr-8">
-                        <p className="text-[14.5px] text-[#B8B2A7] leading-relaxed font-light max-w-2xl">
+                      <div className="px-4 pb-6 border-t border-white/[0.04] pt-4 bg-[#070707]">
+                        <p className="font-mono text-[10px] sm:text-[11px] text-white/70 leading-relaxed tracking-wider uppercase">
                           {faq.answer}
                         </p>
                       </div>
@@ -118,6 +108,7 @@ export default function FaqSection() {
             );
           })}
         </div>
+
       </div>
     </section>
   );
