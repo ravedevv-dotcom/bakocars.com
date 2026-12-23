@@ -3,10 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { Car, getImageUrl, handleImageFallback } from './types';
 import { SHOWROOM_VEHICLES } from './data';
-import { Bell, MessageCircle, Camera, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, Bell, Camera, ChevronLeft, ChevronRight } from 'lucide-react';
+import { GalleryTiltFrame, MaskedReveal } from './MotionPrimitives';
 
 interface NewInventoryProps {
   vehicles: Car[];
@@ -28,182 +29,135 @@ const PopularListingCard: React.FC<PopularListingCardProps> = ({
   onViewDetails,
   onOpenPriceAlert,
 }) => {
-  const [tilt, setTilt] = useState<{ rotateX: number; rotateY: number; glareX: number; glareY: number } | null>(null);
-
-  const formatCurrency = (val: number) => {
-    if (!val || val <= 0) return 'INQUIRE FOR PRICE';
-    return '₦' + new Intl.NumberFormat('en-US', {
-      maximumFractionDigits: 0,
-    }).format(val);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotateX = ((y - centerY) / centerY) * -6.5;
-    const rotateY = ((x - centerX) / centerX) * 8.5;
-    const glareX = (x / rect.width) * 100;
-    const glareY = (y / rect.height) * 100;
-
-    setTilt({ rotateX, rotateY, glareX, glareY });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt(null);
-  };
-
   const hasPhotos = car.images && car.images.length > 0;
+  const hasSecondaryPhoto = car.images && car.images.length > 1;
   const isInquireOnly = !car.price || car.price <= 0;
 
+  const formatCurrency = (val: number) => {
+    if (!val || val <= 0) return 'Inquire for Price';
+    return (
+      '₦' +
+      new Intl.NumberFormat('en-US', {
+        maximumFractionDigits: 0,
+      }).format(val)
+    );
+  };
+
   return (
-    <div
-      className="bako-perspective-wrap shrink-0 w-[295px] sm:w-[335px] snap-start py-2"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      <div
+    <div className="shrink-0 w-[300px] sm:w-[360px] snap-start py-2">
+      <GalleryTiltFrame
         onClick={() => {
           const selection = window.getSelection()?.toString().trim();
           if (selection && selection.length > 0) return;
           onViewDetails(car);
         }}
-        style={
-          tilt
-            ? {
-                transform: `perspective(1200px) rotateX(${tilt.rotateX.toFixed(2)}deg) rotateY(${tilt.rotateY.toFixed(2)}deg) translateY(-6px) scale3d(1.015, 1.015, 1.015)`,
-                transition: 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease',
-              }
-            : {
-                animationDelay: `${(idx % 6) * -1.4}s`,
-              }
-        }
-        className={`${
-          !tilt ? 'bako-card-idle-3d' : ''
-        } relative h-full bg-[#090909] rounded-xl overflow-hidden border border-white/10 hover:border-blue-500/75 transition-colors duration-300 flex flex-col justify-between group cursor-pointer select-text shadow-[0_14px_34px_rgba(0,0,0,0.85)] hover:shadow-[0_22px_50px_rgba(30,64,175,0.28)]`}
+        className="group h-full bg-[#0B0D10] border border-[rgba(218,210,196,0.12)] hover:border-[rgba(200,178,138,0.48)] flex flex-col justify-between cursor-pointer select-text overflow-hidden"
       >
-        {/* Dynamic 3D Specular Glare Overlay */}
-        {tilt && (
-          <div
-            className="pointer-events-none absolute inset-0 z-30 transition-opacity duration-300"
-            style={{
-              background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(59, 130, 246, 0.16), transparent 60%)`,
-            }}
-          />
-        )}
+        {/* Ambient Champagne Sheen */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden z-20">
+          <div className="bako-sheen absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-[#F3EFE8]/[0.06] to-transparent" />
+        </div>
 
         <div>
-          {/* Top Image Box */}
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F1116]">
             {hasPhotos ? (
-              <img
-                src={getImageUrl(car.images[0], 640)}
-                alt={`${car.year ? `${car.year} ` : ''}${car.make} ${car.model}`}
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                loading={idx < 4 ? 'eager' : 'lazy'}
-                decoding="async"
-                referrerPolicy="no-referrer"
-                onError={(e) => {
-                  handleImageFallback(e, car.images[0]);
-                }}
-              />
+              <>
+                <img
+                  src={getImageUrl(car.images[0], 720)}
+                  alt={`${car.year ? `${car.year} ` : ''}${car.make} ${car.model}`}
+                  className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 ease-out ${
+                    hasSecondaryPhoto
+                      ? 'group-hover:opacity-0 group-hover:scale-[1.03]'
+                      : 'group-hover:scale-[1.04]'
+                  }`}
+                  loading={idx < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => handleImageFallback(e, car.images[0])}
+                />
+                {hasSecondaryPhoto && (
+                  <img
+                    src={getImageUrl(car.images[1], 720)}
+                    alt={`${car.year ? `${car.year} ` : ''}${car.make} ${car.model} alternate view`}
+                    className="absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-[1.04] transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-100"
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => handleImageFallback(e, car.images[1])}
+                  />
+                )}
+              </>
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-black to-neutral-950 p-6 text-center space-y-2 select-none">
-                <div className="w-11 h-11 rounded-full border border-white/15 bg-neutral-900 flex items-center justify-center text-blue-500">
-                  <Camera className="w-5 h-5" />
-                </div>
-                <span className="font-mono text-[10px] text-blue-500 tracking-[0.2em] uppercase font-bold block">
+              <div className="w-full h-full flex flex-col items-center justify-center bg-[#0F1116] p-6 text-center space-y-2">
+                <Camera className="w-5 h-5 text-[#C8B28A]/65 stroke-[1.5]" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#B8B2A7]">
                   Photos Coming Soon
                 </span>
               </div>
             )}
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none" />
-
-            {/* Top Left Status Pill */}
-            <div className="absolute top-3 left-3 z-10">
-              <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-bold rounded bg-black/80 text-white border border-white/15 backdrop-blur-md">
-                {hasPhotos ? `${car.images.length} Photos` : 'In Showroom'}
-              </span>
-            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/65 via-transparent to-transparent pointer-events-none" />
           </div>
 
-          {/* Info Text Area */}
-          <div className="p-5 space-y-3">
-            <div>
-              <div className="flex items-center justify-between text-xs font-mono text-white/50 uppercase tracking-wider mb-1">
-                <span>{car.year ? `${car.year} • ` : ''}{car.make}</span>
-                <span>{car.bodyType}</span>
+          <div className="p-6 space-y-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#B8B2A7] font-tabular">
+                <span className="truncate">
+                  {car.year ? `${car.year} · ` : ''}{car.make}
+                </span>
+                <span className="shrink-0 text-[#7A756C]">{car.bodyType}</span>
               </div>
-              <h3 className="font-display text-lg font-bold text-white tracking-tight truncate group-hover:text-blue-400 transition-colors">
+              <h3 className="font-display text-2xl font-normal text-[#F3EFE8] group-hover:text-[#C8B28A] transition-colors truncate select-text">
                 {car.model}
               </h3>
             </div>
 
-            <div className="pt-2 border-t border-white/10 flex items-baseline justify-between gap-2">
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-white/40 block">
-                  Showroom Price
-                </span>
-                <span
-                  className={`font-mono text-lg font-extrabold tracking-tight tabular-nums ${
-                    isInquireOnly ? 'text-blue-500 text-sm' : 'text-white'
-                  }`}
-                >
-                  {formatCurrency(car.price)}
-                </span>
-              </div>
+            <div className="pt-4 border-t border-[rgba(218,210,196,0.1)] flex items-baseline justify-between gap-2">
+              <span
+                className={`font-mono font-tabular tracking-tight ${
+                  isInquireOnly
+                    ? 'text-[12px] uppercase tracking-[0.16em] text-[#C8B28A]'
+                    : 'text-[17px] font-medium text-[#F3EFE8]'
+                }`}
+              >
+                {formatCurrency(car.price)}
+              </span>
 
-              <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider font-semibold">
-                • Duty Paid
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#8AB09E] shrink-0">
+                Duty Paid
               </span>
             </div>
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="px-5 pb-5 pt-1 space-y-2">
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onViewDetails(car);
-              }}
-              className="py-2.5 px-3 bg-white hover:bg-neutral-200 text-black font-display font-bold text-[11px] uppercase tracking-wider rounded-lg transition-colors text-center cursor-pointer"
-            >
-              View Specs
-            </button>
-            <a
-              href={`https://wa.me/message/JCOUM7I4Z2XVB1?text=${encodeURIComponent(
-                `Hello Bako Cars, I am interested in the ${car.year ? `${car.year} ` : ''}${car.make} ${car.model} (Stock #: ${car.stockNumber || car.id}).`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="py-2.5 px-3 bg-blue-800 hover:bg-blue-700 text-white border border-blue-500/40 font-display font-bold text-[11px] uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
-            >
-              <MessageCircle className="w-3.5 h-3.5 text-white" />
-              <span>Inquire</span>
-            </a>
-          </div>
+        <div className="px-6 pb-5 pt-3 border-t border-[rgba(218,210,196,0.08)] flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onViewDetails(car);
+            }}
+            className="inline-flex items-center gap-2 text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#F3EFE8] group-hover:text-[#C8B28A] transition-colors cursor-pointer"
+          >
+            <span>Inspect &amp; Inquire</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </button>
 
           {isInquireOnly && onOpenPriceAlert && (
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onOpenPriceAlert(car);
               }}
-              className="w-full py-1.5 text-[10px] font-mono text-blue-400 hover:text-blue-300 uppercase tracking-wider transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
+              className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#C8B28A] hover:text-[#F3EFE8] transition-colors cursor-pointer"
             >
               <Bell className="w-3 h-3" />
-              <span>Notify If Price Changes</span>
+              <span>Alert</span>
             </button>
           )}
         </div>
-      </div>
+      </GalleryTiltFrame>
     </div>
   );
 };
@@ -230,50 +184,52 @@ export default function NewInventory({
 
   const handleScroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
-      const scrollOffset = direction === 'left' ? -360 : 360;
-      scrollRef.current.scrollBy({ left: scrollOffset, behavior: 'smooth' });
+      scrollRef.current.scrollBy({
+        left: direction === 'left' ? -384 : 384,
+        behavior: 'smooth',
+      });
     }
   };
 
   return (
-    <section className="py-20 bg-black text-white border-t border-white/10 select-text" id="new-inventory-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading + Horizontal Carousel Navigation Arrows */}
-        <div className="flex items-end justify-between mb-10 pb-4 border-b border-white/10 gap-4">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-blue-500 font-semibold block mb-2">
-              Curated Showroom Arrivals
-            </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight uppercase text-white">
+    <section
+      className="py-20 sm:py-28 bg-[#07080A] border-b border-[rgba(218,210,196,0.1)] select-text"
+      id="new-inventory-section"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex items-end justify-between mb-10 pb-6 border-b border-[rgba(218,210,196,0.12)] gap-4">
+          <div className="space-y-3">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.28em] text-[#C8B28A]">
+              Featured Selection
+            </p>
+            <MaskedReveal as="h2" className="font-display text-4xl sm:text-5xl font-normal text-[#F3EFE8] leading-none">
               Popular Listings
-            </h2>
-            <div className="w-20 h-1 bg-blue-700 mt-3 rounded-full" />
+            </MaskedReveal>
           </div>
 
-          {/* Left / Right Horizontal Scroll Controls */}
-          <div className="flex items-center space-x-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
+              type="button"
               onClick={() => handleScroll('left')}
-              className="p-2.5 border border-white/10 hover:border-blue-500 text-white/70 hover:text-white bg-neutral-900 hover:bg-blue-950/50 transition-all rounded-xl cursor-pointer"
+              className="p-3 border border-[rgba(218,210,196,0.16)] hover:border-[#C8B28A] text-[#F3EFE8]/75 hover:text-[#F3EFE8] transition-colors cursor-pointer"
               aria-label="Scroll left"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4 stroke-[1.5]" />
             </button>
             <button
+              type="button"
               onClick={() => handleScroll('right')}
-              className="p-2.5 border border-white/10 hover:border-blue-500 text-white/70 hover:text-white bg-neutral-900 hover:bg-blue-950/50 transition-all rounded-xl cursor-pointer"
+              className="p-3 border border-[rgba(218,210,196,0.16)] hover:border-[#C8B28A] text-[#F3EFE8]/75 hover:text-[#F3EFE8] transition-colors cursor-pointer"
               aria-label="Scroll right"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 stroke-[1.5]" />
             </button>
           </div>
         </div>
 
-        {/* Horizontal Side-by-Side Placement with New Style & Slowed Per-Card 3D Motion */}
         <div
           ref={scrollRef}
-          className="flex flex-nowrap space-x-6 overflow-x-auto pb-6 pt-2 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent snap-x snap-mandatory"
-          style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.15) transparent' }}
+          className="flex flex-nowrap gap-6 overflow-x-auto pb-4 bako-horizontal-scroll snap-x snap-mandatory no-scrollbar"
         >
           {newCars.map((car, idx) => (
             <PopularListingCard

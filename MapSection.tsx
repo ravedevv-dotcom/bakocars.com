@@ -4,12 +4,21 @@
  */
 
 import React, { useState } from 'react';
-import { MapPin, Clock, Phone, Navigation, Copy, Check, ExternalLink } from 'lucide-react';
+import { Copy, Check, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { MaskedReveal, SubtleFadeUp } from './MotionPrimitives';
 
 export default function MapSection() {
   const [copied, setCopied] = useState(false);
-  const addressText = "2FWF+FH2, behind Tsukunda House, Abuja 900103, Nigeria";
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Tsukunda House, Abuja, Nigeria")}`;
+  const [bookingService, setBookingService] = useState<'Viewing' | 'Auto Spa' | 'Trade-In'>('Viewing');
+  const [bookingName, setBookingName] = useState('');
+  const [bookingPhone, setBookingPhone] = useState('');
+  const [bookingDate, setBookingDate] = useState('');
+  const [bookingSubmitted, setBookingSubmitted] = useState(false);
+
+  const addressText = '2FWF+FH2, behind Tsukunda House, Abuja 900103, Nigeria';
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    'Tsukunda House, Abuja, Nigeria'
+  )}`;
 
   const copyAddress = () => {
     navigator.clipboard.writeText(addressText);
@@ -17,190 +26,208 @@ export default function MapSection() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleBookingSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!bookingName.trim() || !bookingPhone.trim()) return;
+    setBookingSubmitted(true);
+  };
+
   return (
-    <section className="w-full bg-black py-14 border-t border-white/10" id="location-map-section">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Heading */}
-        <div className="text-center sm:text-left mb-8 pb-4 border-b border-white/10 relative">
-          <h2 className="font-sans font-black tracking-widest text-xl sm:text-2xl text-white uppercase relative inline-block">
-            <span className="text-blue-500 mr-2">OUR</span> SHOWROOM
-            <span className="absolute -bottom-4 left-0 h-[3px] bg-blue-700 w-24 block rounded-full" />
-          </h2>
-          <p className="mt-2 text-white/40 font-mono text-[9.5px] tracking-[0.4em] uppercase">
-            VISIT BAKO CARS PRESTIGE GALLERY
-          </p>
+    <section
+      className="w-full bg-[#0B0D10] py-20 sm:py-28 border-b border-[rgba(218,210,196,0.1)]"
+      id="location-map-section"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[rgba(218,210,196,0.12)]">
+          <div className="space-y-3">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.28em] text-[#C8B28A]">
+              Visit Us · Central Business District
+            </p>
+            <MaskedReveal as="h2" className="font-display text-4xl sm:text-5xl font-normal text-[#F3EFE8] leading-none">
+              The Abuja Showroom
+            </MaskedReveal>
+          </div>
+
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2.5 self-start md:self-auto pb-1.5 border-b border-[rgba(200,178,138,0.45)] hover:border-[#F3EFE8] text-[11px] font-medium uppercase tracking-[0.22em] text-[#F3EFE8] hover:text-[#C8B28A] transition-colors"
+          >
+            <span>Open in Google Maps</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          
-          {/* LEFT COLUMN: Showroom coordinates and metadata details */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-[#090909] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left: Details + Compact Detailing Bay / Visit Booking Module */}
+          <SubtleFadeUp className="lg:col-span-5 flex flex-col justify-between bg-[#07080A] border border-[rgba(218,210,196,0.12)] p-7 sm:p-9 space-y-8">
             <div className="space-y-6">
-              
-              {/* Brand Watermark / Title */}
-              <div className="flex justify-between items-start">
-                <div className="space-y-1">
-                  <h3 className="font-sans font-extrabold tracking-widest text-white text-base sm:text-lg uppercase">
-                    BAKO CARS
-                  </h3>
-                  <div className="h-[2px] bg-blue-700 w-12" />
-                </div>
-                <div className="text-right select-none pointer-events-none opacity-45">
-                  <span className="font-sans text-[6px] font-black text-white tracking-[0.2em] block uppercase">
-                    SHOWROOM
-                  </span>
-                  <span className="font-signature text-[20px] text-blue-500 leading-none -mt-1 block transform -rotate-2">
-                    by Bako
-                  </span>
-                </div>
-              </div>
-
-              {/* Coordinates List details */}
-              <div className="space-y-5 pt-2">
-                
-                {/* 1. Address card */}
-                <div className="flex items-start space-x-4">
-                  <div className="p-2 border border-white/10 bg-black text-blue-500 rounded-lg shrink-0 mt-0.5">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div className="space-y-1 flex-grow">
-                    <p className="font-mono text-[9px] text-white/40 tracking-widest uppercase font-semibold">ADDRESS</p>
-                    <p className="font-sans text-[12px] sm:text-[13px] text-white/90 leading-relaxed max-w-sm">
-                      {addressText}
-                    </p>
-                  </div>
-                </div>
-
-                {/* 2. Opening hours */}
-                <div className="flex items-start space-x-4">
-                  <div className="p-2 border border-white/10 bg-black text-blue-500 rounded-lg shrink-0 mt-0.5">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div className="space-y-1">
-                    <p className="font-mono text-[9px] text-white/40 tracking-widest uppercase font-semibold">GALLERY HOURS</p>
-                    <div className="font-sans text-[11px] sm:text-[12px] text-white/80 space-y-0.5">
-                      <p className="flex justify-between w-48 font-mono">
-                        <span className="text-white/40">MON - SAT:</span>
-                        <span className="text-white font-medium">9AM – 7PM</span>
-                      </p>
-                      <p className="flex justify-between w-48 font-mono">
-                        <span className="text-white/40">SUNDAYS:</span>
-                        <span className="text-blue-500 font-bold tracking-wider">APPOINTMENT</span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 3. Direct dealer contacts */}
-                <div className="flex items-start space-x-4">
-                  <div className="p-2 border border-white/10 bg-black text-blue-500 rounded-lg shrink-0 mt-0.5">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div className="space-y-1">
-                    <p className="font-mono text-[9px] text-white/40 tracking-widest uppercase font-semibold">TELEPHONE</p>
-                    <p className="font-mono text-[11px] text-white/90 tracking-wider">
-                      07058099349 <span className="text-white/25">|</span> 08167332017
-                    </p>
-                  </div>
-                </div>
-
-                {/* 4. On-Stand Car Wash & Detailing Bay */}
-                <div className="p-4 border border-emerald-500/30 bg-emerald-500/[0.05] rounded-xl space-y-1.5">
-                  <div className="flex items-center space-x-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <p className="font-sans font-extrabold text-[11px] text-white uppercase tracking-wider">
-                      WANNA DETAIL OR WASH YOUR CAR?
-                    </p>
-                  </div>
-                  <p className="font-mono text-[10px] text-white/65 uppercase leading-relaxed">
-                    Our on-stand precision car wash & auto detailing bay is active behind Tsukunda House. Walk in for instant foam bath, interior deep clean & ceramic coat!
-                  </p>
-                </div>
-
-              </div>
-
-            </div>
-
-            {/* Interactive navigation controls */}
-            <div className="space-y-3 pt-6 border-t border-white/10">
-              <div className="grid grid-cols-2 gap-3">
-                
+              <div className="space-y-1.5">
+                <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#7A756C]">
+                  Address
+                </span>
+                <p className="text-[14.5px] text-[#F3EFE8] leading-relaxed font-light">
+                  {addressText}
+                </p>
                 <button
+                  type="button"
                   onClick={copyAddress}
-                  className="px-4 py-3 border border-white/15 bg-black text-white hover:border-blue-500 transition-all duration-300 text-[9.5px] font-mono font-bold uppercase tracking-[0.18em] flex items-center justify-center space-x-2 rounded-xl cursor-pointer select-none"
+                  className="inline-flex items-center gap-1.5 pt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8B28A] hover:text-[#F3EFE8] transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                      <span>COPIED</span>
+                      <Check className="w-3 h-3" />
+                      <span>Address Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                      <span>COPY ADDRESS</span>
+                      <Copy className="w-3 h-3" />
+                      <span>Copy Address</span>
                     </>
                   )}
                 </button>
-
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-3 bg-blue-800 hover:bg-blue-700 border border-blue-500/40 text-white transition-all duration-300 text-[9.5px] font-mono font-bold uppercase tracking-[0.18em] flex items-center justify-center space-x-2 rounded-xl text-center"
-                >
-                  <Navigation className="w-3.5 h-3.5 shrink-0" />
-                  <span>DIRECTIONS</span>
-                </a>
-
               </div>
 
-              {/* Direct WhatsApp channel connection info box */}
-              <a
-                href="https://wa.me/message/JCOUM7I4Z2XVB1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between p-3.5 rounded-xl border border-white/10 bg-black/70 hover:border-blue-500/50 transition-all w-full group text-left"
-              >
-                <div className="flex items-center space-x-3">
-                  <div className="w-2 h-2 rounded-full bg-blue-500 animate-ping" />
-                  <div>
-                    <p className="font-sans font-bold text-white text-[11px] group-hover:text-blue-400 transition-colors">WHATSAPP DIGITAL CONCIERGE</p>
-                    <p className="font-mono text-[9px] text-white/40 tracking-wide">CONNECT IN REAL-TIME FOR ENQUIRIES</p>
-                  </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-[rgba(218,210,196,0.1)]">
+                <div className="space-y-1.5">
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#7A756C]">
+                    Hours
+                  </span>
+                  <p className="font-mono text-[12px] text-[#F3EFE8] font-tabular">
+                    Mon – Sat · 9AM – 7PM
+                  </p>
+                  <p className="font-mono text-[10.5px] text-[#C8B28A]">
+                    Sunday · By Appointment
+                  </p>
                 </div>
-                <ExternalLink className="w-3.5 h-3.5 text-white/30 group-hover:text-blue-400 transition-all shrink-0" />
-              </a>
+
+                <div className="space-y-1.5">
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#7A756C]">
+                    Telephone
+                  </span>
+                  <p className="font-mono text-[12px] text-[#F3EFE8] font-tabular">
+                    0816 733 2017
+                  </p>
+                  <p className="font-mono text-[12px] text-[#B8B2A7] font-tabular">
+                    0705 809 9349
+                  </p>
+                </div>
+              </div>
             </div>
 
-          </div>
+            {/* Integrated Detailing Bay / Private Visit Booking */}
+            <div className="pt-6 border-t border-[rgba(218,210,196,0.12)] space-y-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="font-display text-2xl text-[#F3EFE8] font-normal">
+                  Book a Visit or Auto Spa
+                </h3>
+              </div>
 
-          {/* RIGHT COLUMN: Google Maps interactive iframe */}
-          <div className="lg:col-span-7 bg-[#090909] border border-white/10 rounded-2xl p-2 flex flex-col justify-between relative group overflow-hidden">
-            <div className="w-full h-[330px] sm:h-full min-h-[330px] relative overflow-hidden rounded-xl bg-black">
+              {bookingSubmitted ? (
+                <div className="py-5 space-y-2.5">
+                  <div className="inline-flex items-center gap-2 text-[#8AB09E] font-mono text-[10.5px] uppercase tracking-[0.18em]">
+                    <CheckCircle2 className="w-4 h-4 stroke-[1.5]" />
+                    <span>Reservation Logged</span>
+                  </div>
+                  <p className="text-[13px] text-[#B8B2A7] font-light">
+                    We have reserved your {bookingService.toLowerCase()} inquiry for {bookingName}. Our Abuja desk will confirm on {bookingPhone}.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBookingSubmitted(false);
+                      setBookingName('');
+                      setBookingPhone('');
+                      setBookingDate('');
+                    }}
+                    className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8B28A] hover:text-[#F3EFE8] cursor-pointer pt-1"
+                  >
+                    New Request
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleBookingSubmit} className="space-y-4">
+                  <div className="flex items-center gap-5 border-b border-[rgba(218,210,196,0.12)]">
+                    {(['Viewing', 'Auto Spa', 'Trade-In'] as const).map((svc) => (
+                      <button
+                        key={svc}
+                        type="button"
+                        onClick={() => setBookingService(svc)}
+                        className={`pb-2 font-mono text-[10px] uppercase tracking-[0.18em] border-b transition-colors cursor-pointer ${
+                          bookingService === svc
+                            ? 'text-[#F3EFE8] border-[#C8B28A]'
+                            : 'text-[#7A756C] border-transparent hover:text-[#F3EFE8]'
+                        }`}
+                      >
+                        {svc}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      required
+                      value={bookingName}
+                      onChange={(e) => setBookingName(e.target.value)}
+                      placeholder="Full Name"
+                      className="bg-transparent border-b border-[rgba(218,210,196,0.2)] focus:border-[#C8B28A] py-2 text-sm text-[#F3EFE8] placeholder-[#7A756C] focus:outline-none"
+                    />
+                    <input
+                      type="tel"
+                      required
+                      value={bookingPhone}
+                      onChange={(e) => setBookingPhone(e.target.value)}
+                      placeholder="WhatsApp / Phone"
+                      className="bg-transparent border-b border-[rgba(218,210,196,0.2)] focus:border-[#C8B28A] py-2 text-sm text-[#F3EFE8] placeholder-[#7A756C] focus:outline-none font-tabular"
+                    />
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row sm:items-end gap-4">
+                    <input
+                      type="date"
+                      value={bookingDate}
+                      onChange={(e) => setBookingDate(e.target.value)}
+                      className="flex-1 bg-transparent border-b border-[rgba(218,210,196,0.2)] focus:border-[#C8B28A] py-2 text-sm text-[#B8B2A7] focus:outline-none font-mono"
+                    />
+                    <button
+                      type="submit"
+                      className="px-6 py-2.5 bg-[#F3EFE8] hover:bg-[#C8B28A] text-[#07080A] text-[10.5px] font-semibold uppercase tracking-[0.22em] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                    >
+                      Confirm Slot
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </SubtleFadeUp>
+
+          {/* Right: Dark-Styled Abuja Showroom Map */}
+          <SubtleFadeUp delay={0.12} className="lg:col-span-7 bg-[#07080A] border border-[rgba(218,210,196,0.12)] p-2">
+            <div className="w-full h-[360px] lg:h-full min-h-[420px] relative overflow-hidden bg-[#0F1116]">
               <iframe
                 title="Bako Cars Showroom Map"
                 src="https://maps.google.com/maps?q=Tsukunda%20House,%20Abuja,%20Nigeria&t=m&z=15&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="100%"
-                style={{ border: 0, filter: 'grayscale(1) invert(0.9) contrast(1.1) brightness(0.85)' }}
+                style={{
+                  border: 0,
+                  filter: 'grayscale(1) invert(0.92) contrast(1.06) brightness(0.82)',
+                }}
                 allowFullScreen={false}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full rounded-xl"
+                className="w-full h-full"
               />
-              
-              <div className="absolute top-4 left-4 bg-black/85 border border-white/15 rounded-lg px-3.5 py-2 backdrop-blur-md flex items-center space-x-2 select-none pointer-events-none">
-                <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-                <span className="font-mono text-[8.5px] tracking-widest text-white uppercase font-black">
-                  BAKO CARS ABUJA HQ
+              <div className="absolute bottom-4 left-4 bg-[#07080A]/88 border border-[rgba(218,210,196,0.16)] px-4 py-2 backdrop-blur-md pointer-events-none">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-[#F3EFE8] uppercase">
+                  Bako Cars · 2FWF+FH2 Abuja
                 </span>
               </div>
             </div>
-          </div>
-
+          </SubtleFadeUp>
         </div>
-
       </div>
     </section>
   );

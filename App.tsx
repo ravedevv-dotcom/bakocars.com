@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { Car, FilterState, Inquiry, getImageUrl, handleImageFallback } from './types';
 import { SHOWROOM_VEHICLES } from './data';
 import { subscribeToVehicles, refreshLocalVehicles } from './inventoryStore';
@@ -28,18 +28,11 @@ import FaqSection from './FaqSection';
 import MapSection from './MapSection';
 import WhatsAppFloatingButton from './WhatsAppFloatingButton';
 import CloudPhotoManagerModal from './CloudPhotoManagerModal';
+import { LUXURY_EASE } from './MotionPrimitives';
 
-// Icons
-import {
-  Car as CarIcon,
-  Camera,
-  AlertCircle,
-  Award,
-  Disc,
-} from 'lucide-react';
+import { Camera, AlertCircle } from 'lucide-react';
 
 export default function App() {
-  // Live showroom vehicles
   const [vehicles, setVehicles] = useState<Car[]>(SHOWROOM_VEHICLES);
   const [showPhotoManager, setShowPhotoManager] = useState(false);
   const [selectedUploadCarId, setSelectedUploadCarId] = useState<string | undefined>(undefined);
@@ -70,7 +63,6 @@ export default function App() {
     };
   }, []);
 
-  // Inventory bounds derived dynamically from database
   const minPrice = useMemo(() => {
     return Math.min(...vehicles.map((v) => v.price));
   }, [vehicles]);
@@ -79,7 +71,6 @@ export default function App() {
     return Math.max(...vehicles.map((v) => v.price));
   }, [vehicles]);
 
-  // Filter matrix state
   const [filters, setFilters] = useState<FilterState>({
     search: '',
     make: 'All',
@@ -91,13 +82,15 @@ export default function App() {
     sortBy: 'price-desc',
   });
 
-  // UI state managers
   const [selectedCar, setSelectedCar] = useState<Car | null>(null);
-  const [modalInquiryType, setModalInquiryType] = useState<'Inquiry' | 'Test Drive' | 'Finance Quote' | 'Trade-In'>('Inquiry');
-  const [currentPage, setCurrentPage] = useState<'hero' | 'inventory' | 'favourites' | 'concierge' | 'contact'>('hero');
+  const [modalInquiryType, setModalInquiryType] = useState<
+    'Inquiry' | 'Test Drive' | 'Finance Quote' | 'Trade-In'
+  >('Inquiry');
+  const [currentPage, setCurrentPage] = useState<
+    'hero' | 'inventory' | 'favourites' | 'concierge' | 'contact'
+  >('hero');
   const [, setAllInquiries] = useState<Inquiry[]>([]);
 
-  // Favourites & Price Alert Engine States
   const [favoriteCarIds, setFavoriteCarIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('bako_favorite_cars');
@@ -110,9 +103,7 @@ export default function App() {
 
   const handleToggleFavorite = (carId: string) => {
     setFavoriteCarIds((prev) => {
-      const updated = prev.includes(carId)
-        ? prev.filter((id) => id !== carId)
-        : [...prev, carId];
+      const updated = prev.includes(carId) ? prev.filter((id) => id !== carId) : [...prev, carId];
       try {
         localStorage.setItem('bako_favorite_cars', JSON.stringify(updated));
       } catch (e) {
@@ -122,35 +113,34 @@ export default function App() {
     });
   };
 
-  // Comparison states
   const [comparedCarIds, setComparedCarIds] = useState<string[]>([]);
 
   const handleToggleCompare = (carId: string) => {
     setComparedCarIds((prev) => {
-      if (prev.includes(carId)) {
-        return prev.filter((id) => id !== carId);
-      }
-      if (prev.length >= 4) {
-        return prev;
-      }
+      if (prev.includes(carId)) return prev.filter((id) => id !== carId);
+      if (prev.length >= 4) return prev;
       return [...prev, carId];
     });
   };
 
   const formatCurrency = (val: number) => {
-    if (!val || val <= 0) return 'INQUIRE FOR PRICE';
-    return '₦' + new Intl.NumberFormat('en-US', {
-      maximumFractionDigits: 0,
-    }).format(val);
+    if (!val || val <= 0) return 'Inquire for Price';
+    return (
+      '₦' +
+      new Intl.NumberFormat('en-US', {
+        maximumFractionDigits: 0,
+      }).format(val)
+    );
   };
 
-  // Car Details view trigger
-  const handleViewCarDetails = (car: Car, inquiryType: 'Inquiry' | 'Test Drive' | 'Finance Quote' | 'Trade-In' = 'Inquiry') => {
+  const handleViewCarDetails = (
+    car: Car,
+    inquiryType: 'Inquiry' | 'Test Drive' | 'Finance Quote' | 'Trade-In' = 'Inquiry'
+  ) => {
     setModalInquiryType(inquiryType);
     setSelectedCar(car);
   };
 
-  // Nav page changer
   const handleNavClick = (sectionId: string) => {
     const validPages: ('hero' | 'inventory' | 'favourites' | 'concierge' | 'contact')[] = [
       'hero',
@@ -172,8 +162,16 @@ export default function App() {
     });
   };
 
-  // High-precision keyword and automotive model search matcher
-  const matchSmartVehicleSearch = (vehicle: typeof vehicles[0], rawSearch: string): boolean => {
+  const handleSelectMakeFromMarquee = (make: string) => {
+    setFilters((prev) => ({
+      ...prev,
+      search: make,
+      make: 'All',
+    }));
+    handleNavClick('inventory');
+  };
+
+  const matchSmartVehicleSearch = (vehicle: Car, rawSearch: string): boolean => {
     const query = rawSearch.trim().toLowerCase();
     if (!query) return true;
 
@@ -198,7 +196,10 @@ export default function App() {
       vehicle.vin,
       vehicle.chassisNumber,
       vehicle.stockNumber,
-    ].filter(Boolean).map(s => String(s).toLowerCase()).join(' ');
+    ]
+      .filter(Boolean)
+      .map((s) => String(s).toLowerCase())
+      .join(' ');
 
     const normalizedQuery = query
       .replace(/\bmerc\b/g, 'mercedes')
@@ -213,9 +214,7 @@ export default function App() {
       return wordBoundaryRegex.test(makeModel) || wordBoundaryRegex.test(fullText);
     }
 
-    if (fullText.includes(normalizedQuery)) {
-      return true;
-    }
+    if (fullText.includes(normalizedQuery)) return true;
 
     const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
     return tokens.every((token) => {
@@ -226,58 +225,51 @@ export default function App() {
         const wbRegex = new RegExp(`(^|[^a-z0-9])${p}\\s*${n}([^a-z0-9]|$)`, 'i');
         return wbRegex.test(makeModel) || wbRegex.test(fullText);
       }
-
       if (token.length === 1 && /[a-z]/i.test(token)) {
         const singleWb = new RegExp(`(^|[^a-z0-9])${token}([^a-z0-9]|$)`, 'i');
         return singleWb.test(makeModel);
       }
-
       if (fullText.includes(token)) return true;
-
       const cleanToken = token.replace(/[^a-z0-9]/g, '');
       if (cleanToken.length >= 3 && makeModelClean.includes(cleanToken)) return true;
-
       if (token === 'awd' || token === '4wd') {
         return fullText.includes('4matic') || fullText.includes('awd') || fullText.includes('4wd');
       }
       if (token === 'auto') return fullText.includes('automatic');
       if (token === 'pano') return fullText.includes('panoramic');
-
       return false;
     });
   };
 
-  // Core Filtering computations
   const filteredVehicles = useMemo(() => {
-    return vehicles.filter((vehicle) => {
-      if (vehicle.status === 'Sold') return false;
-
-      if (filters.search.trim()) {
-        if (!matchSmartVehicleSearch(vehicle, filters.search)) return false;
-      }
-
-      if (filters.make !== 'All' && vehicle.make !== filters.make) return false;
-      if (filters.bodyType !== 'All' && vehicle.bodyType !== filters.bodyType) return false;
-      if (filters.transmission !== 'All' && vehicle.transmission !== filters.transmission) return false;
-      if (vehicle.year < filters.minYear) return false;
-      if (vehicle.price > filters.maxPrice) return false;
-
-      return true;
-    }).sort((a, b) => {
-      switch (filters.sortBy) {
-        case 'price-asc':
-          return a.price - b.price;
-        case 'price-desc':
-          return b.price - a.price;
-        case 'year-desc':
-          return b.year - a.year;
-        default:
-          return b.price - a.price;
-      }
-    });
+    return vehicles
+      .filter((vehicle) => {
+        if (vehicle.status === 'Sold') return false;
+        if (filters.search.trim()) {
+          if (!matchSmartVehicleSearch(vehicle, filters.search)) return false;
+        }
+        if (filters.make !== 'All' && vehicle.make !== filters.make) return false;
+        if (filters.bodyType !== 'All' && vehicle.bodyType !== filters.bodyType) return false;
+        if (filters.transmission !== 'All' && vehicle.transmission !== filters.transmission)
+          return false;
+        if (vehicle.year < filters.minYear) return false;
+        if (vehicle.price > filters.maxPrice) return false;
+        return true;
+      })
+      .sort((a, b) => {
+        switch (filters.sortBy) {
+          case 'price-asc':
+            return a.price - b.price;
+          case 'price-desc':
+            return b.price - a.price;
+          case 'year-desc':
+            return b.year - a.year;
+          default:
+            return b.price - a.price;
+        }
+      });
   }, [vehicles, filters]);
 
-  // Lead dispatch capture
   const handleInquirySubmit = (newInquiry: Omit<Inquiry, 'id' | 'dateSubmitted' | 'status'>) => {
     const fullInquiry: Inquiry = {
       ...newInquiry,
@@ -286,311 +278,253 @@ export default function App() {
       status: 'New',
     };
     setAllInquiries((prev) => [fullInquiry, ...prev]);
-    console.log('Bako Private Lead Registered:', fullInquiry);
   };
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-blue-700/40 selection:text-white antialiased overflow-x-hidden flex flex-col justify-between">
-      
-      {/* Sticky Premium Header navbar */}
-      <Header
-        onNavClick={handleNavClick}
-        activeSection={currentPage}
-        totalInventoryCount={vehicles.length}
-        favoritesCount={favoriteCarIds.length}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#07080A] text-[#F3EFE8] font-sans antialiased overflow-x-hidden flex flex-col justify-between">
+        <Header
+          onNavClick={handleNavClick}
+          activeSection={currentPage}
+          totalInventoryCount={vehicles.length}
+          favoritesCount={favoriteCarIds.length}
+        />
 
-      {/* Main Page Routing & Transition Body */}
-      <div className="flex-grow pt-20">
-        <AnimatePresence mode="wait">
-          {currentPage === 'hero' && (
-            <motion.div
-              key="page-hero"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
-            >
-              <Hero
-                onExploreClick={() => handleNavClick('inventory')}
-                onContactClick={() => handleNavClick('contact')}
-              />
-              <BrandMarquee />
-              <InstagramSection />
-              
-              {/* Mini About Us & 4 Service Pillars */}
-              <AboutServicesMiniSection
-                onExploreInventory={() => handleNavClick('inventory')}
-                onTradeInClick={() => handleNavClick('trade-in')}
-                onContactClick={() => handleNavClick('contact')}
-              />
+        <main className="flex-grow pt-20">
+          <AnimatePresence mode="wait">
+            {currentPage === 'hero' && (
+              <motion.div
+                key="page-hero"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, ease: LUXURY_EASE }}
+              >
+                <Hero
+                  onExploreClick={() => handleNavClick('inventory')}
+                  onContactClick={() => handleNavClick('contact')}
+                />
+                <BrandMarquee
+                  activeMake={filters.search}
+                  onSelectMake={handleSelectMakeFromMarquee}
+                />
+                <InstagramSection
+                  vehicles={vehicles}
+                  onViewCar={(c) => handleViewCarDetails(c, 'Inquiry')}
+                />
+                <AboutServicesMiniSection
+                  onExploreInventory={() => handleNavClick('inventory')}
+                  onTradeInClick={() => handleNavClick('trade-in')}
+                  onContactClick={() => handleNavClick('contact')}
+                />
+                <NewInventory
+                  vehicles={vehicles}
+                  onViewDetails={(c) => handleViewCarDetails(c, 'Inquiry')}
+                  onGetApproved={(c) => handleViewCarDetails(c, 'Finance Quote')}
+                  onOpenPriceAlert={(c) => setPriceAlertCar(c)}
+                />
+                <WhyChoose />
+                <FaqSection />
+                <MapSection />
+              </motion.div>
+            )}
 
-              <NewInventory
-                vehicles={vehicles}
-                onViewDetails={(c) => handleViewCarDetails(c, 'Inquiry')}
-                onGetApproved={(c) => handleViewCarDetails(c, 'Finance Quote')}
-                onOpenPriceAlert={(c) => setPriceAlertCar(c)}
-              />
-
-              <WhyChoose />
-              <FaqSection />
-              <MapSection />
-            </motion.div>
-          )}
-
-          {currentPage === 'inventory' && (
-            <motion.div
-              key="page-inventory"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.45 }}
-              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12"
-            >
-              <div className="text-center">
-                <div className="inline-flex items-center space-x-2 text-[9.5px] font-mono text-blue-400 tracking-[0.25em] uppercase bg-blue-950/40 px-4 py-1.5 border border-blue-500/35 rounded-full mb-4">
-                  <CarIcon className="w-3.5 h-3.5 text-blue-500" />
-                  <span>curated showroom fleet</span>
+            {currentPage === 'inventory' && (
+              <motion.div
+                key="page-inventory"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: LUXURY_EASE }}
+                className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20 space-y-12"
+              >
+                <div className="max-w-3xl space-y-4 pb-8 border-b border-[rgba(218,210,196,0.12)]">
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.28em] text-[#C8B28A]">
+                    Abuja Showroom Fleet
+                  </p>
+                  <h2 className="font-display text-4xl sm:text-6xl font-normal text-[#F3EFE8] leading-none">
+                    The Collection
+                  </h2>
+                  <p className="text-[14px] sm:text-[15px] text-[#B8B2A7] font-light leading-relaxed max-w-xl">
+                    Verified duty-paid luxury SUVs, executive sedans, and performance editions available for private viewing behind Tsukunda House.
+                  </p>
                 </div>
-                <h2 className="font-sans text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-[0.2em] uppercase">
-                  THE BAKO EXOTIC INVENTORY
-                </h2>
-                <p className="text-white/55 text-xs sm:text-sm font-light max-w-xl mx-auto mt-4 leading-relaxed uppercase tracking-wider">
-                  Explore our pristine collection. Handpicked prestige Mercedes-Benz couplings, performance-graded Toyotas, and other iconic driving exotics. No custom requests, just raw mechanical pedigree.
-                </p>
-              </div>
 
-              {/* Filtering Workspace card */}
-              <InventoryFilters
-                filters={filters}
-                setFilters={setFilters}
-                minInventoryPrice={minPrice}
-                maxInventoryPrice={maxPrice}
-                resultsCount={filteredVehicles.length}
-              />
+                <InventoryFilters
+                  filters={filters}
+                  setFilters={setFilters}
+                  minInventoryPrice={minPrice}
+                  maxInventoryPrice={maxPrice}
+                  resultsCount={filteredVehicles.length}
+                />
 
-              {/* FLEET SIDE-BY-SIDE COMPARE WORKSPACE PANEL */}
-              {comparedCarIds.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="w-full bg-[#090909] border border-white/10 rounded-2xl p-6 md:p-8 space-y-6"
-                  id="vehicle-comparison-workspace"
-                >
-                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-white/10 pb-4">
-                    <div>
-                      <h3 className="font-display text-base sm:text-lg font-bold text-white tracking-widest uppercase">
-                        FLEET SIDE-BY-SIDE COMPARISON
+                {/* Comparison Workspace */}
+                {comparedCarIds.length > 0 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="w-full bg-[#0B0D10] border border-[rgba(218,210,196,0.14)] p-6 sm:p-8 space-y-6"
+                    id="vehicle-comparison-workspace"
+                  >
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-[rgba(218,210,196,0.12)] pb-5 gap-4">
+                      <div>
+                        <h3 className="font-display text-2xl font-normal text-[#F3EFE8]">
+                          Side-by-Side Comparison
+                        </h3>
+                        <p className="font-mono text-[10px] text-[#B8B2A7] uppercase tracking-[0.18em] mt-1 font-tabular">
+                          {comparedCarIds.length} Selected
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => setComparedCarIds([])}
+                        className="font-mono text-[10px] text-[#C8B28A] hover:text-[#F3EFE8] uppercase tracking-[0.2em] border-b border-[rgba(200,178,138,0.4)] pb-0.5 cursor-pointer"
+                      >
+                        Clear Comparison
+                      </button>
+                    </div>
+
+                    {comparedCarIds.length < 2 ? (
+                      <p className="text-center py-6 text-[#B8B2A7] font-mono text-[11px] uppercase tracking-[0.16em]">
+                        Select at least two vehicles to compare specifications.
+                      </p>
+                    ) : (
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse min-w-[650px]">
+                          <thead>
+                            <tr className="border-b border-[rgba(218,210,196,0.12)]">
+                              <th className="py-4 font-mono text-[10px] text-[#7A756C] uppercase tracking-[0.18em] w-[160px]">
+                                Attribute
+                              </th>
+                              {comparedCarIds.map((carId) => {
+                                const car = vehicles.find((c) => c.id === carId);
+                                if (!car) return null;
+                                return (
+                                  <th key={carId} className="py-4 px-4 w-[260px]">
+                                    <div className="space-y-2.5">
+                                      <img
+                                        src={getImageUrl(car.images[0], 400)}
+                                        alt={car.model}
+                                        className="w-full h-24 object-cover bg-[#0F1116]"
+                                        loading="lazy"
+                                        referrerPolicy="no-referrer"
+                                        onError={(e) => handleImageFallback(e, car.images[0])}
+                                      />
+                                      <div>
+                                        <span className="font-mono text-[9.5px] text-[#C8B28A] block tracking-[0.16em] uppercase font-tabular">
+                                          {car.year} · {car.make}
+                                        </span>
+                                        <span className="font-display font-normal text-xl text-[#F3EFE8] block truncate">
+                                          {car.model}
+                                        </span>
+                                      </div>
+                                    </div>
+                                  </th>
+                                );
+                              })}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[rgba(218,210,196,0.08)] font-mono text-[11px] text-[#F3EFE8] font-tabular">
+                            <tr>
+                              <td className="py-3 text-[#7A756C] text-[10px] uppercase tracking-[0.16em]">Price</td>
+                              {comparedCarIds.map((carId) => {
+                                const car = vehicles.find((c) => c.id === carId);
+                                return (
+                                  <td key={carId} className="py-3 px-4 font-medium">
+                                    {car ? formatCurrency(car.price) : '-'}
+                                  </td>
+                                );
+                              })}
+                            </tr>
+                            <tr>
+                              <td className="py-3 text-[#7A756C] text-[10px] uppercase tracking-[0.16em]">Powertrain</td>
+                              {comparedCarIds.map((carId) => {
+                                const car = vehicles.find((c) => c.id === carId);
+                                return <td key={carId} className="py-3 px-4 text-[#B8B2A7]">{car ? car.engine : '-'}</td>;
+                              })}
+                            </tr>
+                            <tr>
+                              <td className="py-3 text-[#7A756C] text-[10px] uppercase tracking-[0.16em]">Transmission</td>
+                              {comparedCarIds.map((carId) => {
+                                const car = vehicles.find((c) => c.id === carId);
+                                return <td key={carId} className="py-3 px-4">{car ? car.transmission : '-'}</td>;
+                              })}
+                            </tr>
+                            <tr>
+                              <td className="py-3 text-[#7A756C] text-[10px] uppercase tracking-[0.16em]">Duty Status</td>
+                              {comparedCarIds.map((carId) => (
+                                <td key={carId} className="py-3 px-4 text-[#8AB09E]">Paid &amp; Verified</td>
+                              ))}
+                            </tr>
+                            <tr>
+                              <td className="py-4"></td>
+                              {comparedCarIds.map((carId) => {
+                                const car = vehicles.find((c) => c.id === carId);
+                                if (!car) return null;
+                                return (
+                                  <td key={carId} className="py-4 px-4">
+                                    <div className="flex items-center gap-4">
+                                      <button
+                                        onClick={() => handleViewCarDetails(car, 'Inquiry')}
+                                        className="px-4 py-2 bg-[#F3EFE8] hover:bg-[#C8B28A] text-[#07080A] text-[10px] font-semibold uppercase tracking-[0.18em] cursor-pointer transition-colors"
+                                      >
+                                        Inspect
+                                      </button>
+                                      <button
+                                        onClick={() => setComparedCarIds((prev) => prev.filter((id) => id !== carId))}
+                                        className="text-[10px] uppercase tracking-[0.16em] text-[#7A756C] hover:text-[#F3EFE8] cursor-pointer"
+                                      >
+                                        Remove
+                                      </button>
+                                    </div>
+                                  </td>
+                                );
+                              })}
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </motion.div>
+                )}
+
+                {filteredVehicles.length > 0 ? (
+                  <div
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+                    id="inventory-grid"
+                  >
+                    {filteredVehicles.map((car, index) => (
+                      <div key={car.id} id={`car-card-wrap-${car.id}`}>
+                        <CarCard
+                          car={car}
+                          index={index}
+                          onViewDetails={(c) => handleViewCarDetails(c, 'Inquiry')}
+                          isCompared={comparedCarIds.includes(car.id)}
+                          onToggleCompare={handleToggleCompare}
+                          isFavorite={favoriteCarIds.includes(car.id)}
+                          onToggleFavorite={handleToggleFavorite}
+                          onOpenPriceAlert={(c) => setPriceAlertCar(c)}
+                          onUploadPhotos={(carId) => {
+                            setSelectedUploadCarId(carId);
+                            setShowPhotoManager(true);
+                          }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div
+                    className="text-center py-24 bg-[#0B0D10] border border-[rgba(218,210,196,0.12)] space-y-5 max-w-xl mx-auto px-8"
+                    id="inventory-empty-state"
+                  >
+                    <AlertCircle className="w-7 h-7 text-[#C8B28A]/70 mx-auto stroke-[1.5]" />
+                    <div className="space-y-2">
+                      <h3 className="font-display text-3xl text-[#F3EFE8] font-normal">
+                        No matching vehicles
                       </h3>
-                      <p className="font-mono text-[9px] text-white/45 uppercase tracking-widest mt-1">
-                        Comparing {comparedCarIds.length} select {comparedCarIds.length === 1 ? 'exotic' : 'exotics'} of Bako Cars
+                      <p className="text-[13.5px] text-[#B8B2A7] font-light max-w-sm mx-auto leading-relaxed">
+                        Try clearing your search filter or exploring all available makes in our Abuja showroom.
                       </p>
                     </div>
-                    <button
-                      onClick={() => setComparedCarIds([])}
-                      className="mt-3 sm:mt-0 font-mono text-[9px] font-bold text-white/60 hover:text-white uppercase tracking-[0.2em] border border-white/15 hover:border-blue-500 rounded-xl px-4 py-2 transition-all cursor-pointer"
-                    >
-                      Clear Comparison
-                    </button>
-                  </div>
-
-                  {comparedCarIds.length < 2 ? (
-                    <div className="text-center py-8 text-white/45 text-[10px] font-mono uppercase tracking-[0.15em]">
-                      Select at least <span className="text-white font-bold">two exotics</span> using the "+ COMPARE" button on the car cards below to run side-by-side diagnostic specs.
-                    </div>
-                  ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left font-sans text-xs border-collapse min-w-[650px]">
-                        <thead>
-                          <tr className="border-b border-white/10">
-                            <th className="py-4 font-mono text-[9px] text-white/45 uppercase tracking-[0.2em] w-[180px]">Specifications</th>
-                            {comparedCarIds.map(carId => {
-                              const car = vehicles.find(c => c.id === carId);
-                              if (!car) return null;
-                              return (
-                                <th key={carId} className="py-4 px-4 w-[280px]">
-                                  <div className="space-y-3">
-                                    <img
-                                      src={getImageUrl(car.images[0], 400)}
-                                      alt={car.model}
-                                      className="w-full h-24 object-cover rounded-xl border border-white/10"
-                                      loading="lazy"
-                                      decoding="async"
-                                      referrerPolicy="no-referrer"
-                                      onError={(e) => {
-                                        handleImageFallback(e, car.images[0]);
-                                      }}
-                                    />
-                                    <div>
-                                      <span className="font-mono text-[8px] text-blue-500 block tracking-widest">{car.year} • {car.make}</span>
-                                      <span className="font-display font-black text-xs sm:text-sm tracking-tight text-white block truncate">{car.model}</span>
-                                    </div>
-                                  </div>
-                                </th>
-                              );
-                            })}
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-white/10 font-mono text-[10px] text-white/95">
-                          <tr>
-                            <td className="py-3 text-white/45 font-mono text-[9px] uppercase tracking-wider">Investment Value</td>
-                            {comparedCarIds.map(carId => {
-                              const car = vehicles.find(c => c.id === carId);
-                              return (
-                                <td key={carId} className={`py-3 px-4 font-bold ${car && (!car.price || car.price <= 0) ? 'text-blue-500' : 'text-white'}`}>
-                                  {car ? formatCurrency(car.price) : '-'}
-                                </td>
-                              );
-                            })}
-                          </tr>
-                          <tr>
-                            <td className="py-3 text-white/45 font-mono text-[9px] uppercase tracking-wider">Engine Power</td>
-                            {comparedCarIds.map(carId => {
-                              const car = vehicles.find(c => c.id === carId);
-                              return <td key={carId} className="py-3 px-4">{car ? `${car.power} HP` : '-'}</td>;
-                            })}
-                          </tr>
-                          <tr>
-                            <td className="py-3 text-white/45 font-mono text-[9px] uppercase tracking-wider">0-60 MPH Speed</td>
-                            {comparedCarIds.map(carId => {
-                              const car = vehicles.find(c => c.id === carId);
-                              return <td key={carId} className="py-3 px-4">{car ? car.acceleration : '-'}</td>;
-                            })}
-                          </tr>
-                          <tr>
-                            <td className="py-3 text-white/45 font-mono text-[9px] uppercase tracking-wider">Customs Duty</td>
-                            {comparedCarIds.map(carId => {
-                              return (
-                                <td key={carId} className="py-3 px-4 text-emerald-400 font-bold uppercase text-xs">
-                                  PAID & CLEARED
-                                </td>
-                              );
-                            })}
-                          </tr>
-                          <tr>
-                            <td className="py-3 text-white/45 font-mono text-[9px] uppercase tracking-wider">Power Plant</td>
-                            {comparedCarIds.map(carId => {
-                              const car = vehicles.find(c => c.id === carId);
-                              return <td key={carId} className="py-3 px-4 text-xs font-sans text-white/80">{car ? car.engine : '-'}</td>;
-                            })}
-                          </tr>
-                          <tr>
-                            <td className="py-3 text-white/45 font-mono text-[9px] uppercase tracking-wider">Top Velocity</td>
-                            {comparedCarIds.map(carId => {
-                              const car = vehicles.find(c => c.id === carId);
-                              return <td key={carId} className="py-3 px-4">{car ? car.topSpeed : '-'}</td>;
-                            })}
-                          </tr>
-                          <tr>
-                            <td className="py-3 text-white/45 font-mono text-[9px] uppercase tracking-wider">Drivetrain</td>
-                            {comparedCarIds.map(carId => {
-                              const car = vehicles.find(c => c.id === carId);
-                              return <td key={carId} className="py-3 px-4 uppercase">{car ? car.transmission : '-'}</td>;
-                            })}
-                          </tr>
-                          <tr>
-                            <td className="py-3 text-white/45 font-mono text-[9px] uppercase tracking-wider">Fuel System</td>
-                            {comparedCarIds.map(carId => {
-                              const car = vehicles.find(c => c.id === carId);
-                              return <td key={carId} className="py-3 px-4 uppercase">{car ? car.fuelType : '-'}</td>;
-                            })}
-                          </tr>
-                          <tr>
-                            <td className="py-3 text-white/45 font-mono text-[9px] uppercase tracking-wider">Showroom Location</td>
-                            {comparedCarIds.map(carId => {
-                              const car = vehicles.find(c => c.id === carId);
-                              return <td key={carId} className="py-3 px-4 uppercase text-xs font-sans text-white/80">{car ? car.location : 'Abuja'}</td>;
-                            })}
-                          </tr>
-                          <tr>
-                            <td className="py-3 text-white/45 font-mono text-[9px] uppercase tracking-wider">Performance Merits</td>
-                            {comparedCarIds.map(carId => {
-                              const car = vehicles.find(c => c.id === carId);
-                              return (
-                                <td key={carId} className="py-3 px-4 text-xs font-sans text-white/70">
-                                  {car ? (
-                                    <ul className="list-disc pl-4 space-y-1">
-                                      {car.highlights.slice(0, 3).map((hl, i) => (
-                                        <li key={i}>{hl}</li>
-                                      ))}
-                                    </ul>
-                                  ) : '-'}
-                                </td>
-                              );
-                            })}
-                          </tr>
-                          <tr className="border-t border-white/10">
-                            <td className="py-4"></td>
-                            {comparedCarIds.map(carId => {
-                              const car = vehicles.find(c => c.id === carId);
-                              if (!car) return null;
-                              return (
-                                <td key={carId} className="py-4 px-4">
-                                  <div className="flex flex-col sm:flex-row gap-2">
-                                    <button
-                                      onClick={() => handleViewCarDetails(car, 'Inquiry')}
-                                      className="flex-1 bg-blue-800 hover:bg-blue-700 text-white font-sans font-black text-[9px] uppercase tracking-[0.15em] py-2.5 rounded-xl text-center cursor-pointer transition-colors"
-                                    >
-                                      SPEC VIEW
-                                    </button>
-                                    <button
-                                      onClick={() => setComparedCarIds(prev => prev.filter(id => id !== carId))}
-                                      className="px-3 py-2.5 border border-white/15 hover:border-red-500 hover:text-red-400 rounded-xl text-white/60 font-sans text-[9px] uppercase tracking-[0.15em] transition-all cursor-pointer"
-                                    >
-                                      REMOVE
-                                    </button>
-                                  </div>
-                                </td>
-                              );
-                            })}
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                </motion.div>
-              )}
-
-              {/* Grid display or Empty matching state */}
-              {filteredVehicles.length > 0 ? (
-                <div
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
-                  id="inventory-grid"
-                >
-                  {filteredVehicles.map((car, index) => (
-                    <div key={car.id} id={`car-card-wrap-${car.id}`}>
-                      <CarCard
-                        car={car}
-                        index={index}
-                        onViewDetails={(c) => handleViewCarDetails(c, 'Inquiry')}
-                        isCompared={comparedCarIds.includes(car.id)}
-                        onToggleCompare={handleToggleCompare}
-                        isFavorite={favoriteCarIds.includes(car.id)}
-                        onToggleFavorite={handleToggleFavorite}
-                        onOpenPriceAlert={(c) => setPriceAlertCar(c)}
-                        onUploadPhotos={(carId) => {
-                          setSelectedUploadCarId(carId);
-                          setShowPhotoManager(true);
-                        }}
-                      />
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div
-                  className="text-center py-20 bg-[#090909] border border-white/10 rounded-2xl space-y-5 max-w-xl mx-auto p-6"
-                  id="inventory-empty-state"
-                >
-                  <div className="h-14 w-14 bg-blue-950/40 border border-blue-500/35 rounded-xl flex items-center justify-center mx-auto text-blue-500">
-                    <AlertCircle className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-sans text-xs font-bold tracking-[0.2em] text-white uppercase">ZERO MACHINES MATCHED</h3>
-                    <p className="text-[10px] font-mono text-white/45 mt-1 max-w-sm mx-auto leading-relaxed uppercase tracking-widest">
-                      We could not find active showroom fleet cars matching your filter parameters. Try pulling your price ceiling up, or selecting all builders.
-                    </p>
-                  </div>
-                  <div>
                     <button
                       onClick={() => {
                         setFilters({
@@ -604,165 +538,157 @@ export default function App() {
                           sortBy: 'price-desc',
                         });
                       }}
-                      className="px-6 py-3 bg-blue-800 hover:bg-blue-700 text-white font-sans text-xs font-bold tracking-[0.2em] uppercase rounded-xl cursor-pointer transition-colors"
+                      className="px-7 py-3.5 bg-[#F3EFE8] hover:bg-[#C8B28A] text-[#07080A] text-[10.5px] font-semibold tracking-[0.22em] uppercase cursor-pointer transition-colors"
                     >
-                      RESET ALL SHOWROOM SEARCHES
+                      Reset Filters
                     </button>
                   </div>
-                </div>
-              )}
-            </motion.div>
-          )}
+                )}
+              </motion.div>
+            )}
 
-          {currentPage === 'favourites' && (
-            <motion.div
-              key="page-favourites"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.45 }}
-              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"
-            >
-              <FavoritesSection
-                vehicles={vehicles}
-                favoriteCarIds={favoriteCarIds}
-                onToggleFavorite={handleToggleFavorite}
-                onViewDetails={(c) => handleViewCarDetails(c, 'Inquiry')}
-                onOpenPriceAlert={(c) => setPriceAlertCar(c)}
-                onExploreInventory={() => handleNavClick('inventory')}
-              />
-            </motion.div>
-          )}
+            {currentPage === 'favourites' && (
+              <motion.div
+                key="page-favourites"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: LUXURY_EASE }}
+                className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20"
+              >
+                <FavoritesSection
+                  vehicles={vehicles}
+                  favoriteCarIds={favoriteCarIds}
+                  onToggleFavorite={handleToggleFavorite}
+                  onViewDetails={(c) => handleViewCarDetails(c, 'Inquiry')}
+                  onOpenPriceAlert={(c) => setPriceAlertCar(c)}
+                  onExploreInventory={() => handleNavClick('inventory')}
+                />
+              </motion.div>
+            )}
 
-          {currentPage === 'concierge' && (
-            <motion.div
-              key="page-concierge"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.45 }}
-              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12"
-            >
-              <div className="text-center">
-                <div className="inline-flex items-center space-x-2 text-[9.5px] font-mono text-blue-400 tracking-[0.25em] uppercase bg-blue-950/40 px-4 py-1.5 border border-blue-500/35 rounded-full mb-4">
-                  <Award className="w-3.5 h-3.5 text-blue-500" />
-                  <span>the bako luxury standard</span>
+            {currentPage === 'concierge' && (
+              <motion.div
+                key="page-concierge"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: LUXURY_EASE }}
+                className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20 space-y-12"
+              >
+                <div className="max-w-3xl space-y-4 pb-8 border-b border-[rgba(218,210,196,0.12)]">
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.28em] text-[#C8B28A]">
+                    Why Bako Cars
+                  </p>
+                  <h2 className="font-display text-4xl sm:text-6xl font-normal text-[#F3EFE8] leading-none">
+                    Acquisitions without compromise.
+                  </h2>
                 </div>
-                <h2 className="font-sans text-2xl sm:text-4xl font-black text-white tracking-[0.2em] uppercase">
-                  ACQUISITIONS WITHOUT COMPROMISE
-                </h2>
-                <p className="text-white/55 text-xs sm:text-sm font-light max-w-xl mx-auto mt-4 leading-relaxed uppercase tracking-wider">
-                  We operate exclusively in premium collectibles and low-mileage select models. Our focus is delivering pristine visual vehicles with fully authenticated maintenance timelines.
+
+                <TrustSection />
+              </motion.div>
+            )}
+
+            {currentPage === 'contact' && (
+              <motion.div
+                key="page-contact"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: LUXURY_EASE }}
+                className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20"
+              >
+                <ContactSection />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </main>
+
+        {/* Ultra-Clean Minimal Footer */}
+        <footer className="bg-[#07080A] border-t border-[rgba(218,210,196,0.12)] py-14">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-[rgba(218,210,196,0.1)]">
+              <div className="space-y-1.5">
+                <span className="font-display text-2xl font-medium tracking-[0.28em] text-[#F3EFE8] uppercase block">
+                  Bako Cars
+                </span>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#7A756C]">
+                  2FWF+FH2 · Behind Tsukunda House · Abuja
                 </p>
               </div>
 
-              <TrustSection />
-            </motion.div>
-          )}
-
-          {currentPage === 'contact' && (
-            <motion.div
-              key="page-contact"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.45 }}
-              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"
-            >
-              <ContactSection />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {/* FOOTER CO-ORDINATES AND DISCLAIMERS */}
-      <footer className="bg-[#050505] border-t border-white/10 py-12 mt-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-8 mb-8 gap-6">
-            
-            <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 border border-white/15 bg-neutral-900 rounded-xl flex items-center justify-center">
-                <Disc className="w-4 h-4 text-blue-500 animate-spin duration-[15000ms]" />
-              </div>
-              <div>
-                <span className="font-sans text-base font-black tracking-[0.2em] text-white">BAKO.CARS</span>
-                <span className="block font-mono text-[8px] text-blue-500 tracking-wider -mt-1 uppercase">NIGERIA SELECT EXOTICS</span>
+              <div className="flex flex-wrap gap-x-8 gap-y-3 font-mono text-[10.5px] text-[#B8B2A7] uppercase tracking-[0.2em]">
+                <button onClick={() => handleNavClick('hero')} className="hover:text-[#F3EFE8] transition-colors cursor-pointer">
+                  Home
+                </button>
+                <button onClick={() => handleNavClick('inventory')} className="hover:text-[#F3EFE8] transition-colors cursor-pointer">
+                  Inventory
+                </button>
+                <button onClick={() => handleNavClick('favourites')} className="hover:text-[#F3EFE8] transition-colors cursor-pointer">
+                  Favourites
+                </button>
+                <button onClick={() => handleNavClick('concierge')} className="hover:text-[#F3EFE8] transition-colors cursor-pointer">
+                  Why Bako
+                </button>
+                <button onClick={() => handleNavClick('contact')} className="hover:text-[#F3EFE8] transition-colors cursor-pointer">
+                  Showroom
+                </button>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-[10px] font-mono text-white/45 tracking-widest uppercase">
-              <button onClick={() => handleNavClick('hero')} className="hover:text-blue-400 transition-colors cursor-pointer">HOME</button>
-              <button onClick={() => handleNavClick('inventory')} className="hover:text-blue-400 transition-colors cursor-pointer">INVENTORY</button>
-              <button onClick={() => handleNavClick('concierge')} className="hover:text-blue-400 transition-colors cursor-pointer">WHY BAKO</button>
-              <button onClick={() => handleNavClick('contact')} className="hover:text-blue-400 transition-colors cursor-pointer">SHOWROOM DIRECTIONS</button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-[9px] font-mono text-white/35 leading-relaxed uppercase tracking-wider" id="footer-legals">
-            <div>
-              <p className="font-semibold text-white/50 mb-1">NIGERIA SHOWROOM LICENSE & PRIVILEGES</p>
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-[11px] font-mono text-[#7A756C]" id="footer-legals">
               <p>
-                &copy; {new Date().getFullYear()} Bako Cars Nigeria. All prestige assets shown are pre-owned or select dealer imports. Bako Cars does not do custom bespoke vehicle fabrications from factory. Vehicle stock is highly active and ex-showroom values do not bundle state tax, licensing fees, title, doc costs, or outbound transport coverage.
+                &copy; {new Date().getFullYear()} Bako Cars Nigeria · 0816 733 2017 · 0705 809 9349
               </p>
-            </div>
-            <div className="flex md:justify-end items-end flex-col gap-2">
-              <p className="md:text-right">
-                INSPIRATION CREDITS &middot; styled with passion after Motor Cars of Nigeria.<br />
-                Proudly serving Nigeria & worldwide exotic collectors.
-              </p>
+
               <button
                 onClick={() => setShowPhotoManager(true)}
-                className="hover:text-blue-400 transition-colors flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-widest text-white/40 cursor-pointer pt-1"
+                className="inline-flex items-center gap-1.5 hover:text-[#C8B28A] transition-colors cursor-pointer uppercase tracking-[0.18em] text-[10px]"
                 title="Showroom Staff Media Manager"
               >
-                <Camera className="w-3 h-3 text-blue-500" />
-                <span>Showroom Photo Manager</span>
+                <Camera className="w-3.5 h-3.5 stroke-[1.5]" />
+                <span>Media Manager</span>
               </button>
             </div>
           </div>
-        </div>
-      </footer>
+        </footer>
 
-      {/* SHOWROOM PHOTO MANAGER & LIVE CLOUD PUBLISHER */}
-      {showPhotoManager && (
-        <CloudPhotoManagerModal
-          cars={vehicles}
-          initialCarId={selectedUploadCarId}
-          onClose={() => {
-            setShowPhotoManager(false);
-            setSelectedUploadCarId(undefined);
-          }}
-          onPhotosUpdated={() => {
-            refreshLocalVehicles();
-          }}
-        />
-      )}
-
-      {/* IMMERSIVE MODAL OVERLAY SHEET FOR DETAILED VEHICLE VIEW */}
-      <AnimatePresence>
-        {selectedCar && (
-          <CarDetailsModal
-            car={selectedCar}
-            onClose={() => setSelectedCar(null)}
-            onSubmitInquiry={handleInquirySubmit}
-            initialInquiryType={modalInquiryType}
+        {showPhotoManager && (
+          <CloudPhotoManagerModal
+            cars={vehicles}
+            initialCarId={selectedUploadCarId}
+            onClose={() => {
+              setShowPhotoManager(false);
+              setSelectedUploadCarId(undefined);
+            }}
+            onPhotosUpdated={() => {
+              refreshLocalVehicles();
+            }}
           />
         )}
-      </AnimatePresence>
 
-      {/* PRICE ALERT MODAL FOR INQUIRE VEHICLES */}
-      <AnimatePresence>
-        {priceAlertCar && (
-          <PriceAlertModal
-            car={priceAlertCar}
-            onClose={() => setPriceAlertCar(null)}
-          />
-        )}
-      </AnimatePresence>
+        <AnimatePresence>
+          {selectedCar && (
+            <CarDetailsModal
+              car={selectedCar}
+              onClose={() => setSelectedCar(null)}
+              onSubmitInquiry={handleInquirySubmit}
+              initialInquiryType={modalInquiryType}
+            />
+          )}
+        </AnimatePresence>
 
-      {/* BAKO DIRECT WHATSAPP VIP FLOATING ACTION BUTTON */}
-      <WhatsAppFloatingButton />
+        <AnimatePresence>
+          {priceAlertCar && (
+            <PriceAlertModal
+              car={priceAlertCar}
+              onClose={() => setPriceAlertCar(null)}
+            />
+          )}
+        </AnimatePresence>
 
-    </div>
+        <WhatsAppFloatingButton />
+      </div>
+    </MotionConfig>
   );
 }

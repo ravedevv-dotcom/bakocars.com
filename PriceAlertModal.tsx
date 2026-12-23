@@ -3,10 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, FormEvent } from 'react';
-import { X, Bell, CheckCircle2, Mail, Phone, User } from 'lucide-react';
+import { useState, FormEvent } from 'react';
+import { X, CheckCircle2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Car } from './types';
+import { LUXURY_EASE } from './MotionPrimitives';
 
 interface PriceAlertModalProps {
   car: Car | null;
@@ -28,147 +29,130 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[90] bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[90] bg-[#07080A]/85 backdrop-blur-md flex items-center justify-center p-4"
       id="price-alert-modal-overlay"
       onClick={onClose}
     >
       <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 15 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 15 }}
+        initial={{ opacity: 0, y: 18, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 18, scale: 0.98 }}
+        transition={{ duration: 0.35, ease: LUXURY_EASE }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#090909] border border-white/15 w-full max-w-lg p-6 sm:p-8 rounded-2xl shadow-2xl relative"
+        className="bg-[#0B0D10] border border-[rgba(218,210,196,0.16)] w-full max-w-lg p-7 sm:p-9 relative"
         id="price-alert-modal-box"
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-white/60 hover:text-white border border-white/10 hover:border-white/30 bg-black rounded-xl transition-all cursor-pointer"
+          className="absolute top-5 right-5 p-2 text-[#B8B2A7] hover:text-[#F3EFE8] border border-[rgba(218,210,196,0.16)] hover:border-[#C8B28A] transition-colors cursor-pointer"
           id="close-price-alert-modal-btn"
           aria-label="Close"
         >
-          <X className="w-4 h-4" />
+          <X className="w-4 h-4 stroke-[1.5]" />
         </button>
 
         {!submitted ? (
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="flex items-center space-x-3 pb-4 border-b border-white/10">
-              <div className="p-2.5 bg-blue-950/40 border border-blue-500/35 rounded-xl text-blue-500">
-                <Bell className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="font-mono text-[9px] text-blue-500 uppercase tracking-[0.2em] block font-bold">
-                  PRICE NOTIFICATION ALERT
-                </span>
-                <h3 className="font-sans text-lg font-black text-white uppercase tracking-wider">
-                  NOTIFY ME IF PRICE CHANGES
-                </h3>
-              </div>
-            </div>
-
-            <div className="bg-black border border-white/10 p-4 rounded-xl flex items-center justify-between">
-              <div>
-                <span className="font-mono text-[9px] text-white/40 uppercase tracking-widest block">SELECTED VEHICLE</span>
-                <span className="font-sans text-xs font-bold text-white uppercase">{car.year} {car.make} {car.model}</span>
-                <span className="font-mono text-[9px] text-white/45 block mt-0.5">STOCK NO: {car.stockNumber || 'N/A'}</span>
-              </div>
-              <span className="bg-blue-800 text-white rounded-md font-mono text-[9px] font-bold px-2.5 py-1 uppercase tracking-widest">
-                INQUIRE LISTING
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-1.5 pr-10 pb-5 border-b border-[rgba(218,210,196,0.12)]">
+              <span className="font-mono text-[10px] text-[#C8B28A] uppercase tracking-[0.24em] block">
+                Valuation Notice
               </span>
+              <h3 className="font-display text-3xl text-[#F3EFE8] font-normal">
+                Request Price Alert
+              </h3>
             </div>
 
-            <p className="text-white/70 text-xs leading-relaxed uppercase font-mono tracking-wider">
-              Enter your details below to receive instant SMS & Email notifications when Bako Cars updates the official market valuation for this vehicle.
-            </p>
+            <div className="pb-4 border-b border-[rgba(218,210,196,0.1)] space-y-1">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7A756C]">
+                {car.year ? `${car.year} · ` : ''}{car.make} · Stock {car.stockNumber || car.id}
+              </p>
+              <p className="font-display text-2xl text-[#F3EFE8] font-normal">{car.model}</p>
+            </div>
 
-            <div className="space-y-3.5">
+            <div className="space-y-4">
               <div>
-                <label htmlFor="alert-name" className="block text-[9px] font-mono text-white/50 uppercase tracking-[0.2em] mb-1">
-                  FULL NAME
+                <label
+                  htmlFor="alert-name"
+                  className="block font-mono text-[9.5px] text-[#B8B2A7] uppercase tracking-[0.18em] mb-1.5"
+                >
+                  Full Name *
                 </label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-white/35 absolute left-3.5 top-3 pointer-events-none" />
-                  <input
-                    id="alert-name"
-                    type="text"
-                    required
-                    placeholder="Your Full Name"
-                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-blue-500"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
-                </div>
+                <input
+                  id="alert-name"
+                  type="text"
+                  required
+                  placeholder="Your full name"
+                  className="w-full py-2 bg-transparent border-b border-[rgba(218,210,196,0.2)] text-sm text-[#F3EFE8] placeholder-[#7A756C] focus:outline-none focus:border-[#C8B28A]"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
               </div>
 
               <div>
-                <label htmlFor="alert-email" className="block text-[9px] font-mono text-white/50 uppercase tracking-[0.2em] mb-1">
-                  EMAIL ADDRESS
+                <label
+                  htmlFor="alert-email"
+                  className="block font-mono text-[9.5px] text-[#B8B2A7] uppercase tracking-[0.18em] mb-1.5"
+                >
+                  Email Address *
                 </label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-white/35 absolute left-3.5 top-3 pointer-events-none" />
-                  <input
-                    id="alert-email"
-                    type="email"
-                    required
-                    placeholder="yourname@example.com"
-                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-blue-500"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
+                <input
+                  id="alert-email"
+                  type="email"
+                  required
+                  placeholder="name@example.com"
+                  className="w-full py-2 bg-transparent border-b border-[rgba(218,210,196,0.2)] text-sm text-[#F3EFE8] placeholder-[#7A756C] focus:outline-none focus:border-[#C8B28A]"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
               </div>
 
               <div>
-                <label htmlFor="alert-phone" className="block text-[9px] font-mono text-white/50 uppercase tracking-[0.2em] mb-1">
-                  PHONE NUMBER
+                <label
+                  htmlFor="alert-phone"
+                  className="block font-mono text-[9.5px] text-[#B8B2A7] uppercase tracking-[0.18em] mb-1.5"
+                >
+                  Phone / WhatsApp *
                 </label>
-                <div className="relative">
-                  <Phone className="w-4 h-4 text-white/35 absolute left-3.5 top-3 pointer-events-none" />
-                  <input
-                    id="alert-phone"
-                    type="tel"
-                    required
-                    placeholder="e.g. 0816 733 2017"
-                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-blue-500"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                  />
-                </div>
+                <input
+                  id="alert-phone"
+                  type="tel"
+                  required
+                  placeholder="0816 733 2017"
+                  className="w-full py-2 bg-transparent border-b border-[rgba(218,210,196,0.2)] text-sm text-[#F3EFE8] placeholder-[#7A756C] focus:outline-none focus:border-[#C8B28A] font-tabular"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
               </div>
             </div>
 
             <button
               type="submit"
-              className="w-full bg-blue-800 hover:bg-blue-700 text-white font-sans text-xs font-bold tracking-[0.2em] py-4 rounded-xl transition-all cursor-pointer uppercase flex items-center justify-center space-x-2"
+              className="w-full py-3.5 bg-[#F3EFE8] hover:bg-[#C8B28A] text-[#07080A] text-[10.5px] font-semibold tracking-[0.22em] uppercase transition-colors cursor-pointer"
               id="subscribe-price-alert-submit-btn"
             >
-              <Bell className="w-4 h-4 text-white" />
-              <span>ACTIVATE PRICE ALERT</span>
+              Notify Me
             </button>
           </form>
         ) : (
-          <div className="text-center py-6 space-y-4">
-            <div className="w-12 h-12 bg-blue-950/40 border border-blue-500/40 rounded-xl flex items-center justify-center mx-auto text-blue-500">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="font-sans text-sm font-bold tracking-[0.2em] uppercase text-white">PRICE ALERT ACTIVATED!</h3>
-              <p className="text-[9px] font-mono text-blue-400 tracking-widest mt-1 uppercase">
-                SUBSCRIPTION STORED FOR {car.make} {car.model}
-              </p>
-            </div>
-            <p className="text-white/65 text-xs leading-relaxed max-w-sm mx-auto font-mono">
-              Thank you, <span className="font-bold text-white">{name}</span>. We will automatically alert your email (<span className="text-white font-bold">{email}</span>) and phone (<span className="text-white font-bold">{phone}</span>) as soon as Bako Cars updates the pricing for this vehicle.
+          <div className="text-center py-8 space-y-4">
+            <CheckCircle2 className="w-7 h-7 text-[#8AB09E] mx-auto stroke-[1.5]" />
+            <h3 className="font-display text-3xl text-[#F3EFE8] font-normal">Alert Registered</h3>
+            <p className="text-[13.5px] text-[#B8B2A7] font-light max-w-sm mx-auto leading-relaxed">
+              We will notify {email} and {phone} once official pricing is published for the {car.make} {car.model}.
             </p>
             <button
               onClick={onClose}
-              className="px-6 py-3 bg-blue-800 hover:bg-blue-700 text-white text-[10px] font-mono rounded-xl tracking-widest transition-colors cursor-pointer uppercase"
+              className="px-7 py-3 border border-[rgba(218,210,196,0.25)] hover:border-[#F3EFE8] text-[#F3EFE8] font-mono text-[10px] uppercase tracking-[0.2em] cursor-pointer transition-colors"
             >
-              DONE / CLOSE
+              Close
             </button>
           </div>
         )}
       </motion.div>
-    </div>
+    </motion.div>
   );
 }

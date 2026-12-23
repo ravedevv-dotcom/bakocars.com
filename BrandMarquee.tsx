@@ -3,54 +3,77 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { motion } from 'motion/react';
+interface BrandMarqueeProps {
+  activeMake?: string;
+  onSelectMake?: (make: string) => void;
+}
 
-export default function BrandMarquee() {
-  const BRANDS = [
-    { name: 'MERCEDES', style: 'font-sans tracking-[0.35em] font-extrabold' },
-    { name: 'BMW', style: 'font-mono tracking-[0.4em] font-black text-[13px]' },
-    { name: 'TOYOTA', style: 'font-sans tracking-[0.4em] font-black text-[12px]' },
-    { name: 'HONDA', style: 'font-serif tracking-[0.3em] font-extrabold' },
-    { name: 'LEXUS', style: 'font-sans tracking-[0.45em] font-black italic text-[13px]' },
-    { name: 'JEEP', style: 'font-mono tracking-[0.4em] font-black text-[13px]' },
-    { name: 'BRABUS', style: 'font-sans tracking-[0.3em] font-black border border-blue-500/40 rounded-full px-3.5 py-0.5 text-[10px] bg-blue-950/40 text-blue-300' },
-    { name: 'TESLA', style: 'font-mono tracking-[0.5em] font-bold text-[12px]' },
-    { name: 'BYD', style: 'font-sans tracking-[0.35em] font-extrabold italic' },
-    { name: 'FORD', style: 'font-serif italic font-black tracking-[0.25em]' },
-    { name: 'DODGE', style: 'font-mono tracking-[0.3em] font-black text-[13px]' },
-    { name: 'MAYBACH', style: 'font-serif tracking-[0.4em] font-black text-[13px]' },
-  ];
+const BRANDS = [
+  'Mercedes-Benz',
+  'Range Rover',
+  'Porsche',
+  'Lexus',
+  'Toyota',
+  'BMW',
+  'Audi',
+  'Maybach',
+  'Brabus',
+  'Chevrolet',
+  'Honda',
+  'Volkswagen',
+];
 
-  const DUPLICATED_BRANDS = [...BRANDS, ...BRANDS, ...BRANDS];
+export default function BrandMarquee({ activeMake = 'All', onSelectMake }: BrandMarqueeProps) {
+  const repeated = [...BRANDS, ...BRANDS];
 
   return (
-    <section className="w-full bg-neutral-950 py-7 border-t border-b border-white/10 my-4 overflow-hidden relative select-none" id="luxury-brand-marquee">
-      {/* Luxury fading gradient overlay masks on edges */}
-      <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black via-black/80 to-transparent z-10 pointer-events-none" id="marquee-mask-left" />
-      <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-black via-black/80 to-transparent z-10 pointer-events-none" id="marquee-mask-right" />
+    <section
+      className="w-full bg-[#07080A] border-t border-b border-[rgba(218,210,196,0.1)] py-7 overflow-hidden relative select-none"
+      id="luxury-brand-marquee"
+    >
+      {/* Edge Vignettes */}
+      <div
+        className="absolute inset-y-0 left-0 w-24 sm:w-36 bg-gradient-to-r from-[#07080A] via-[#07080A]/80 to-transparent z-10 pointer-events-none"
+        id="marquee-mask-left"
+      />
+      <div
+        className="absolute inset-y-0 right-0 w-24 sm:w-36 bg-gradient-to-l from-[#07080A] via-[#07080A]/80 to-transparent z-10 pointer-events-none"
+        id="marquee-mask-right"
+      />
 
-      {/* Continuous marquee */}
-      <div className="relative w-full overflow-hidden whitespace-nowrap">
-        <motion.div
-          className="inline-flex items-center space-x-16 sm:space-x-24"
-          initial={{ x: 0 }}
-          animate={{ x: '-33.333%' }}
-          transition={{
-            repeat: Infinity,
-            repeatType: 'loop',
-            duration: 28,
-            ease: 'linear',
-          }}
-        >
-          {DUPLICATED_BRANDS.map((brand, i) => (
-            <div
-              key={`marquee-brand-${i}`}
-              className={`text-white/80 hover:text-blue-500 transition-colors duration-300 text-sm sm:text-base cursor-default select-none flex-shrink-0 ${brand.style}`}
+      <div className="animate-marquee-track items-center">
+        {repeated.map((brand, idx) => {
+          const isActive =
+            activeMake !== 'All' &&
+            (brand.toLowerCase().includes(activeMake.toLowerCase()) ||
+              activeMake.toLowerCase().includes(brand.toLowerCase()));
+
+          return (
+            <button
+              key={`${brand}-${idx}`}
+              type="button"
+              onClick={() => onSelectMake && onSelectMake(brand)}
+              className={`group relative mx-8 sm:mx-14 py-1 flex items-center whitespace-nowrap shrink-0 transition-colors duration-300 ${
+                onSelectMake ? 'cursor-pointer' : 'cursor-default'
+              }`}
             >
-              {brand.name}
-            </div>
-          ))}
-        </motion.div>
+              <span
+                className={`font-display text-[17px] sm:text-[21px] tracking-[0.26em] uppercase font-normal transition-colors duration-300 ${
+                  isActive
+                    ? 'text-[#C8B28A]'
+                    : 'text-[#F3EFE8]/52 group-hover:text-[#F3EFE8]'
+                }`}
+              >
+                {brand}
+              </span>
+              <span
+                className={`absolute bottom-0 left-0 right-0 h-[1px] bg-[#C8B28A] transition-transform duration-300 origin-left ${
+                  isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                }`}
+              />
+            </button>
+          );
+        })}
       </div>
     </section>
   );

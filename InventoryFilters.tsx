@@ -4,8 +4,10 @@
  */
 
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { Search, RotateCcw, ArrowRight } from 'lucide-react';
 import { FilterState } from './types';
+import { LUXURY_EASE } from './MotionPrimitives';
 
 interface InventoryFiltersProps {
   filters: FilterState;
@@ -23,11 +25,11 @@ const QUICK_TAGS = [
   'Range Rover',
   'Lexus',
   'Toyota',
+  'Porsche',
   'AMG',
   'G63',
   'GLE',
   'C300',
-  'ML350',
   'Corolla',
 ];
 
@@ -52,8 +54,7 @@ export default function InventoryFilters({
         document.getElementById('inventory-grid') ||
         document.getElementById('inventory-filters-container');
       if (target) {
-        const yOffset = -100;
-        const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        const y = target.getBoundingClientRect().top + window.pageYOffset - 108;
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
     }, 80);
@@ -96,23 +97,22 @@ export default function InventoryFilters({
 
   return (
     <div
-      className="bg-[#090909] border border-white/10 rounded-2xl p-5 sm:p-7 mb-10 shadow-xl"
+      className="bg-[#0B0D10] border border-[rgba(218,210,196,0.12)] p-5 sm:p-8 mb-12"
       id="inventory-filters-container"
     >
-      <form onSubmit={handleSearchSubmit} className="space-y-4">
-        <div className="flex flex-col sm:flex-row items-stretch gap-3">
-          <div className="relative flex-1">
+      <form onSubmit={handleSearchSubmit} className="space-y-6">
+        {/* Search Bar */}
+        <div className="flex flex-col sm:flex-row items-stretch gap-3 border-b border-[rgba(218,210,196,0.16)] pb-3 focus-within:border-[#C8B28A] transition-colors">
+          <div className="relative flex-1 flex items-center">
             <label htmlFor="inventory-search-input" className="sr-only">
               Search Showroom Fleet
             </label>
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-              <Search className="h-4 w-4 text-neutral-400" />
-            </div>
+            <Search className="h-4 w-4 text-[#C8B28A]/80 shrink-0 mr-3.5 stroke-[1.5]" />
             <input
               id="inventory-search-input"
               type="text"
-              className="block w-full pl-11 pr-4 py-3.5 bg-black border border-white/15 rounded-xl text-sm text-white placeholder-neutral-500 transition-colors focus:border-blue-500 focus:outline-none font-sans"
-              placeholder="Search model, make, trim or spec (e.g., G63, Range Rover, ML350, C300, Corolla)..."
+              className="block w-full bg-transparent text-sm sm:text-base text-[#F3EFE8] placeholder-[#7A756C] focus:outline-none font-light"
+              placeholder="Search make, model, year, or trim (e.g. G63, Range Rover, ES350, Corolla)..."
               value={filters.search}
               onChange={(e) => setFilters({ ...filters, search: e.target.value })}
               onKeyDown={(e) => {
@@ -126,80 +126,93 @@ export default function InventoryFilters({
 
           <button
             type="submit"
-            className="bg-blue-800 hover:bg-blue-700 border border-blue-500/40 text-white px-7 py-3.5 font-display text-xs font-extrabold tracking-[0.2em] uppercase rounded-xl cursor-pointer flex items-center justify-center space-x-2 shrink-0 transition-colors"
+            className="inline-flex items-center justify-center gap-2.5 bg-[#F3EFE8] hover:bg-[#C8B28A] text-[#07080A] px-7 py-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             id="search-action-btn"
           >
-            <span>SEARCH FLEET</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Search</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        {/* Filter Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-          <div className="flex flex-wrap items-center gap-2" id="quick-search-tags">
+        {/* Underline Make Tabs & Sort Selector */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div
+            className="flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar pb-1"
+            id="quick-search-tags"
+          >
             {QUICK_TAGS.map((tag) => {
               const isAll = tag === 'All';
               const isSelected = isAll
-                ? filters.search === ''
-                : filters.search.toLowerCase() === tag.toLowerCase();
+                ? filters.search === '' && filters.make === 'All'
+                : filters.search.toLowerCase() === tag.toLowerCase() ||
+                  (filters.make !== 'All' && filters.make.toLowerCase().includes(tag.toLowerCase()));
               return (
                 <button
                   key={tag}
                   type="button"
                   onClick={() => {
                     const nextQuery = isAll ? '' : tag;
-                    setFilters({ ...filters, search: nextQuery });
+                    setFilters({ ...filters, search: nextQuery, make: 'All' });
                     if (nextQuery) addRecentSearchAndTrigger(nextQuery);
                   }}
-                  className={`px-3.5 py-1.5 text-[10px] font-mono font-bold transition-all cursor-pointer rounded-lg uppercase tracking-wider border whitespace-nowrap shrink-0 ${
+                  className={`relative py-1.5 text-[10.5px] font-mono uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-blue-800 text-white border-blue-500'
-                      : 'bg-black hover:border-white/30 border-white/10 text-neutral-400 hover:text-white'
+                      ? 'text-[#F3EFE8]'
+                      : 'text-[#7A756C] hover:text-[#F3EFE8]'
                   }`}
                   id={`quick-tag-${tag}`}
                 >
                   {tag}
+                  {isSelected && (
+                    <motion.span
+                      layoutId="filter-active-underline"
+                      transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                      className="absolute bottom-0 left-0 right-0 h-[1px] bg-[#C8B28A]"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
 
-          {/* Sort Selector */}
-          <div className="flex items-center space-x-2 shrink-0">
-            <span className="text-[10px] font-mono uppercase text-neutral-400 tracking-wider">
-              SORT:
-            </span>
+          <div className="flex items-center gap-3 shrink-0">
+            <label
+              htmlFor="inventory-sort-select"
+              className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#7A756C]"
+            >
+              Sort
+            </label>
             <select
               id="inventory-sort-select"
-              className="bg-black border border-white/15 rounded-xl px-3.5 py-2 text-[10px] font-mono text-white uppercase tracking-wider cursor-pointer focus:border-blue-500 focus:outline-none"
+              className="bg-[#07080A] border border-[rgba(218,210,196,0.16)] focus:border-[#C8B28A] px-3.5 py-2 text-[10.5px] font-mono text-[#F3EFE8] uppercase tracking-[0.14em] cursor-pointer focus:outline-none"
               value={filters.sortBy}
               onChange={(e) => {
                 setFilters({ ...filters, sortBy: e.target.value as FilterState['sortBy'] });
               }}
             >
-              <option value="price-desc">PRICE: HIGH TO LOW</option>
-              <option value="price-asc">PRICE: LOW TO HIGH</option>
-              <option value="year-desc">YEAR: NEWEST FIRST</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="year-desc">Year: Newest First</option>
             </select>
           </div>
         </div>
       </form>
 
-      {/* Results Bar & Clear Control */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-4 mt-4 border-t border-white/10 gap-3">
-        <div className="font-mono text-xs text-neutral-400 tracking-wider uppercase">
-          SHOWING <span className="text-white font-bold tabular-nums">{resultsCount}</span> DUTY-PAID VEHICLES IN ABUJA SHOWROOM
-        </div>
+      {/* Results Bar */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-5 mt-6 border-t border-[rgba(218,210,196,0.1)] gap-3">
+        <p className="font-mono text-[10.5px] text-[#B8B2A7] tracking-[0.16em] uppercase font-tabular">
+          Showing <span className="text-[#F3EFE8] font-medium">{resultsCount}</span> duty-paid vehicles in Abuja
+        </p>
 
-        {filters.search && (
+        {(filters.search || filters.make !== 'All') && (
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center space-x-1.5 text-xs font-mono text-blue-400 hover:text-white transition-colors cursor-pointer tracking-wider uppercase"
+            className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[#C8B28A] hover:text-[#F3EFE8] transition-colors cursor-pointer tracking-[0.18em] uppercase"
             id="filters-reset-btn"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>CLEAR FILTER ({filters.search})</span>
+            <RotateCcw className="w-3 h-3" />
+            <span>Reset ({filters.search || filters.make})</span>
           </button>
         )}
       </div>
