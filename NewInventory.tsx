@@ -83,7 +83,7 @@ const PopularListingCard: React.FC<PopularListingCardProps> = ({
         }
         className={`${
           !tilt ? 'bako-card-idle-3d' : ''
-        } relative h-full bg-[#090909] rounded-xl overflow-hidden border border-white/10 hover:border-gold-500/75 transition-colors duration-300 flex flex-col justify-between group cursor-pointer select-text shadow-[0_14px_34px_rgba(0,0,0,0.85)] hover:shadow-[0_22px_50px_rgba(166, 134, 60,0.28)]`}
+        } relative h-full bg-[#090909] rounded-xl overflow-hidden border border-white/10 hover:border-gold-500/75 transition-colors duration-300 flex flex-col justify-between group cursor-pointer select-text shadow-[0_14px_34px_rgba(0,0,0,0.85)] hover:shadow-[0_22px_50px_rgba(166,134,60,0.28)]`}
       >
         {/* Dynamic 3D Specular Glare Overlay */}
         {tilt && (

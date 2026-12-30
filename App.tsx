@@ -28,6 +28,7 @@ import FaqSection from './FaqSection';
 import MapSection from './MapSection';
 import WhatsAppFloatingButton from './WhatsAppFloatingButton';
 import CloudPhotoManagerModal from './CloudPhotoManagerModal';
+import NewYearFireworks from './NewYearFireworks';
 
 // Icons
 import {
@@ -35,6 +36,7 @@ import {
   AlertCircle,
   Award,
   Disc,
+  X,
 } from 'lucide-react';
 
 export default function App() {
@@ -42,6 +44,22 @@ export default function App() {
   const [vehicles, setVehicles] = useState<Car[]>(SHOWROOM_VEHICLES);
   const [showPhotoManager, setShowPhotoManager] = useState(false);
   const [selectedUploadCarId, setSelectedUploadCarId] = useState<string | undefined>(undefined);
+  const [showNewYearBanner, setShowNewYearBanner] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('bako_nye_2027_banner_dismissed') !== '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleDismissNewYearBanner = () => {
+    setShowNewYearBanner(false);
+    try {
+      sessionStorage.setItem('bako_nye_2027_banner_dismissed', '1');
+    } catch {
+      // ignore
+    }
+  };
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -301,6 +319,25 @@ export default function App() {
 
       {/* Main Page Routing & Transition Body */}
       <div className="flex-grow pt-20">
+        {showNewYearBanner && (
+          <div
+            className="w-full bg-gradient-to-r from-[#171208] via-[#2b210c] to-[#171208] border-b border-gold-500/30 px-4 py-2 flex items-center justify-center relative"
+            id="new-year-2027-banner"
+          >
+            <p className="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.22em] text-gold-300 text-center pr-6">
+              Happy New Year 2027 &middot; Wishing Our Collectors Smooth Miles Ahead
+            </p>
+            <button
+              type="button"
+              onClick={handleDismissNewYearBanner}
+              aria-label="Dismiss New Year banner"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-gold-300/70 hover:text-white transition-colors cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
         <AnimatePresence mode="wait">
           {currentPage === 'hero' && (
             <motion.div
@@ -753,6 +790,9 @@ export default function App() {
 
       {/* BAKO DIRECT WHATSAPP VIP FLOATING ACTION BUTTON */}
       <WhatsAppFloatingButton />
+
+      {/* ONE-TIME 2027 NEW YEAR CHAMPAGNE FIREWORKS INTRO */}
+      <NewYearFireworks />
 
     </div>
   );

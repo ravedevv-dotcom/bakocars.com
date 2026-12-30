@@ -99,13 +99,13 @@ export default function InstagramSection() {
                   {/* Verification Statistics counts */}
                   <div className="flex items-center justify-center sm:justify-start space-x-4 font-mono text-[10px] sm:text-[11px] tracking-wide text-white/45 uppercase">
                     <span>
-                      <strong className="text-white font-sans mr-0.5 font-bold">1,271</strong> posts
+                      <strong className="text-white font-sans mr-0.5 font-bold">1,577</strong> posts
                     </span>
                     <span>
-                      <strong className="text-white font-sans mr-0.5 font-extrabold">14.5K</strong> followers
+                      <strong className="text-white font-sans mr-0.5 font-extrabold">15.1K</strong> followers
                     </span>
                     <span>
-                      <strong className="text-white font-sans mr-0.5 font-bold">155</strong> following
+                      <strong className="text-white font-sans mr-0.5 font-bold">211</strong> following
                     </span>
                   </div>
                 </div>

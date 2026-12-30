@@ -57,7 +57,7 @@ export default function WhatsAppFloatingButton({
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Chat on WhatsApp with Bako Cars"
-        className="group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#4A3916] via-[#8A6D2D] to-[#C2A052] text-white shadow-[0_8px_30px_rgba(194, 160, 82,0.5)] border border-gold-400/40 hover:shadow-[0_8px_35px_rgba(212, 180, 106,0.75)] transition-all cursor-pointer"
+        className="group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#4A3916] via-[#8A6D2D] to-[#C2A052] text-white shadow-[0_8px_30px_rgba(194,160,82,0.5)] border border-gold-400/40 hover:shadow-[0_8px_35px_rgba(212,180,106,0.75)] transition-all cursor-pointer"
       >
         <span className="absolute -inset-1 rounded-full bg-gold-600/25 animate-pulse pointer-events-none" />
         <MessageCircle className="w-7 h-7 sm:w-8 sm:h-8 fill-current drop-shadow-md text-white z-10 transition-transform group-hover:scale-110" />

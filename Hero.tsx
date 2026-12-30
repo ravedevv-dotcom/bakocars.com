@@ -78,13 +78,18 @@ export default function Hero({
           {/* CENTER PANEL: Hero Typography Header & Action Triggers */}
           <div className="text-center space-y-6 max-w-2xl mx-auto pointer-events-auto">
             
-            {/* Styled "WELCOME TO" subtitle */}
+            {/* Subtle 2027 New Year greeting + "WELCOME TO" subtitle */}
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="space-y-1"
+              className="space-y-2.5"
             >
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1 border border-gold-500/40 bg-black/60 backdrop-blur-sm rounded-full">
+                <span className="font-mono text-[9px] sm:text-[10px] font-bold text-gold-300 tracking-[0.32em] uppercase">
+                  Happy New Year · 2027
+                </span>
+              </div>
               <p className="text-[10px] sm:text-[12px] font-mono font-bold text-white/60 tracking-[0.5em] uppercase">
                 WELCOME TO
               </p>
@@ -104,7 +109,7 @@ export default function Hero({
               
               {/* Overlayed Signature text "of Nigeria" in Dark Blue */}
               <div className="relative -mt-2 sm:-mt-4 mr-4 sm:mr-8">
-                <span className="font-signature text-[34px] sm:text-[56px] md:text-[64px] text-gold-500 drop-shadow-[0_4px_20px_rgba(194, 160, 82,0.65)] font-extralight block transform -rotate-3 leading-none select-none">
+                <span className="font-signature text-[34px] sm:text-[56px] md:text-[64px] text-gold-500 drop-shadow-[0_4px_20px_rgba(194,160,82,0.65)] font-extralight block transform -rotate-3 leading-none select-none">
                   of Nigeria
                 </span>
               </div>
