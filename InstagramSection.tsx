@@ -9,7 +9,7 @@ import { handleImageFallback } from './types';
 
 export default function InstagramSection() {
   return (
-    <section className="w-full bg-black py-12 border-b border-white/5" id="instagram-brand-section">
+    <section className="w-full bg-[#0F0F0F] py-12 border-b border-white/5" id="instagram-brand-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           
@@ -52,15 +52,15 @@ export default function InstagramSection() {
               href="https://www.instagram.com/bakocars_/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col sm:flex-row items-center justify-between gap-6 bg-[#090909] border border-white/10 hover:border-gold-600/60 p-6 sm:p-7 rounded-2xl hover:bg-neutral-950 transition-all duration-300 w-full group relative shadow-[0_18px_45px_rgba(0,0,0,0.85)] cursor-pointer"
+              className="flex flex-col sm:flex-row items-center justify-between gap-6 bg-[#1A1A1A] border border-white/10 hover:border-gold-600/60 p-6 sm:p-7 rounded-2xl hover:bg-[#1A1A1A] transition-all duration-300 w-full group relative shadow-[0_18px_45px_rgba(0,0,0,0.85)] cursor-pointer"
               id="instagram-profile-widget"
             >
               <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-5 w-full text-center sm:text-left">
                 {/* 1. Profile Avatar Frame with properly fitted Bako Cars logo */}
                 <div className="relative shrink-0 mx-auto sm:mx-0">
                   <div className="p-[2.5px] rounded-full bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#962fbf] transition-transform duration-300 group-hover:scale-105">
-                    <div className="p-[2px] bg-black rounded-full">
-                      <div className="w-[74px] h-[74px] rounded-full bg-[#181818] border border-white/10 overflow-hidden flex items-center justify-center p-1">
+                    <div className="p-[2px] bg-[#0F0F0F] rounded-full">
+                      <div className="w-[74px] h-[74px] rounded-full bg-[#1A1A1A] border border-white/10 overflow-hidden flex items-center justify-center p-1">
                         <img
                           src="/bakocars-logo.jpg"
                           alt="Bako Cars Logo"

@@ -18,7 +18,7 @@ export default function MapSection() {
   };
 
   return (
-    <section className="w-full bg-black py-14 border-t border-white/10" id="location-map-section">
+    <section className="w-full bg-[#0F0F0F] py-14 border-t border-white/10" id="location-map-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
@@ -35,7 +35,7 @@ export default function MapSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* LEFT COLUMN: Showroom coordinates and metadata details */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-[#090909] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-8">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-[#1A1A1A] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-8">
             <div className="space-y-6">
               
               {/* Brand Watermark / Title */}
@@ -61,7 +61,7 @@ export default function MapSection() {
                 
                 {/* 1. Address card */}
                 <div className="flex items-start space-x-4">
-                  <div className="p-2 border border-white/10 bg-black text-gold-500 rounded-lg shrink-0 mt-0.5">
+                  <div className="p-2 border border-white/10 bg-[#0F0F0F] text-gold-500 rounded-lg shrink-0 mt-0.5">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div className="space-y-1 flex-grow">
@@ -74,7 +74,7 @@ export default function MapSection() {
 
                 {/* 2. Opening hours */}
                 <div className="flex items-start space-x-4">
-                  <div className="p-2 border border-white/10 bg-black text-gold-500 rounded-lg shrink-0 mt-0.5">
+                  <div className="p-2 border border-white/10 bg-[#0F0F0F] text-gold-500 rounded-lg shrink-0 mt-0.5">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div className="space-y-1">
@@ -94,7 +94,7 @@ export default function MapSection() {
 
                 {/* 3. Direct dealer contacts */}
                 <div className="flex items-start space-x-4">
-                  <div className="p-2 border border-white/10 bg-black text-gold-500 rounded-lg shrink-0 mt-0.5">
+                  <div className="p-2 border border-white/10 bg-[#0F0F0F] text-gold-500 rounded-lg shrink-0 mt-0.5">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div className="space-y-1">
@@ -128,7 +128,7 @@ export default function MapSection() {
                 
                 <button
                   onClick={copyAddress}
-                  className="px-4 py-3 border border-white/15 bg-black text-white hover:border-gold-500 transition-all duration-300 text-[9.5px] font-mono font-bold uppercase tracking-[0.18em] flex items-center justify-center space-x-2 rounded-xl cursor-pointer select-none"
+                  className="px-4 py-3 border border-white/15 bg-[#0F0F0F] text-white hover:border-gold-500 transition-all duration-300 text-[9.5px] font-mono font-bold uppercase tracking-[0.18em] flex items-center justify-center space-x-2 rounded-xl cursor-pointer select-none"
                 >
                   {copied ? (
                     <>
@@ -176,8 +176,8 @@ export default function MapSection() {
           </div>
 
           {/* RIGHT COLUMN: Google Maps interactive iframe */}
-          <div className="lg:col-span-7 bg-[#090909] border border-white/10 rounded-2xl p-2 flex flex-col justify-between relative group overflow-hidden">
-            <div className="w-full h-[330px] sm:h-full min-h-[330px] relative overflow-hidden rounded-xl bg-black">
+          <div className="lg:col-span-7 bg-[#1A1A1A] border border-white/10 rounded-2xl p-2 flex flex-col justify-between relative group overflow-hidden">
+            <div className="w-full h-[330px] sm:h-full min-h-[330px] relative overflow-hidden rounded-xl bg-[#0F0F0F]">
               <iframe
                 title="Bako Cars Showroom Map"
                 src="https://maps.google.com/maps?q=Tsukunda%20House,%20Abuja,%20Nigeria&t=m&z=15&ie=UTF8&iwloc=&output=embed"

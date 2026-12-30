@@ -47,7 +47,7 @@ export default function FaqSection() {
   };
 
   return (
-    <section className="w-full bg-black py-14" id="faq-section">
+    <section className="w-full bg-[#0F0F0F] py-14" id="faq-section">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         
         {/* Core FAQ Stacked Heading */}
@@ -96,7 +96,7 @@ export default function FaqSection() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3, ease: 'easeInOut' }}
                     >
-                      <div className="px-4 pb-6 border-t border-white/[0.04] pt-4 bg-[#070707]">
+                      <div className="px-4 pb-6 border-t border-white/[0.04] pt-4 bg-[#1A1A1A]">
                         <p className="font-mono text-[10px] sm:text-[11px] text-white/70 leading-relaxed tracking-wider uppercase">
                           {faq.answer}
                         </p>

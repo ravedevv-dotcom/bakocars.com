@@ -51,7 +51,7 @@ export default function FavoritesSection({
         {favoriteCars.length > 0 && (
           <button
             onClick={handleClearAll}
-            className="flex items-center space-x-2 px-5 py-2.5 bg-neutral-900 border border-white/15 hover:border-red-500 text-neutral-300 hover:text-red-400 rounded-xl font-mono text-[10px] uppercase tracking-widest transition-all cursor-pointer self-start md:self-auto"
+            className="flex items-center space-x-2 px-5 py-2.5 bg-[#1A1A1A] border border-white/15 hover:border-red-500 text-neutral-300 hover:text-red-400 rounded-xl font-mono text-[10px] uppercase tracking-widest transition-all cursor-pointer self-start md:self-auto"
             id="clear-all-favorites-btn"
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -78,10 +78,10 @@ export default function FavoritesSection({
         </div>
       ) : (
         <div
-          className="text-center py-20 bg-[#090909] border border-white/10 rounded-2xl space-y-5 max-w-xl mx-auto p-6"
+          className="text-center py-20 bg-[#1A1A1A] border border-white/10 rounded-2xl space-y-5 max-w-xl mx-auto p-6"
           id="favorites-empty-state"
         >
-          <div className="h-14 w-14 bg-neutral-900 border border-white/10 rounded-xl flex items-center justify-center mx-auto text-gold-500">
+          <div className="h-14 w-14 bg-[#1A1A1A] border border-white/10 rounded-xl flex items-center justify-center mx-auto text-gold-500">
             <Heart className="w-6 h-6" />
           </div>
           <div>

@@ -96,7 +96,7 @@ export default function InventoryFilters({
 
   return (
     <div
-      className="bg-[#090909] border border-white/10 rounded-2xl p-5 sm:p-7 mb-10 shadow-xl"
+      className="bg-[#1A1A1A] border border-white/10 rounded-2xl p-5 sm:p-7 mb-10 shadow-xl"
       id="inventory-filters-container"
     >
       <form onSubmit={handleSearchSubmit} className="space-y-4">
@@ -111,7 +111,7 @@ export default function InventoryFilters({
             <input
               id="inventory-search-input"
               type="text"
-              className="block w-full pl-11 pr-4 py-3.5 bg-black border border-white/15 rounded-xl text-sm text-white placeholder-neutral-500 transition-colors focus:border-gold-500 focus:outline-none font-sans"
+              className="block w-full pl-11 pr-4 py-3.5 bg-[#0F0F0F] border border-white/15 rounded-xl text-sm text-white placeholder-neutral-500 transition-colors focus:border-gold-500 focus:outline-none font-sans"
               placeholder="Search model, make, trim or spec (e.g., G63, Range Rover, ML350, C300, Corolla)..."
               value={filters.search}
               onChange={(e) => setFilters({ ...filters, search: e.target.value })}
@@ -154,7 +154,7 @@ export default function InventoryFilters({
                   className={`px-3.5 py-1.5 text-[10px] font-mono font-bold transition-all cursor-pointer rounded-lg uppercase tracking-wider border whitespace-nowrap shrink-0 ${
                     isSelected
                       ? 'bg-gold-800 text-white border-gold-500'
-                      : 'bg-black hover:border-white/30 border-white/10 text-neutral-400 hover:text-white'
+                      : 'bg-[#0F0F0F] hover:border-white/30 border-white/10 text-neutral-400 hover:text-white'
                   }`}
                   id={`quick-tag-${tag}`}
                 >
@@ -171,7 +171,7 @@ export default function InventoryFilters({
             </span>
             <select
               id="inventory-sort-select"
-              className="bg-black border border-white/15 rounded-xl px-3.5 py-2 text-[10px] font-mono text-white uppercase tracking-wider cursor-pointer focus:border-gold-500 focus:outline-none"
+              className="bg-[#0F0F0F] border border-white/15 rounded-xl px-3.5 py-2 text-[10px] font-mono text-white uppercase tracking-wider cursor-pointer focus:border-gold-500 focus:outline-none"
               value={filters.sortBy}
               onChange={(e) => {
                 setFilters({ ...filters, sortBy: e.target.value as FilterState['sortBy'] });

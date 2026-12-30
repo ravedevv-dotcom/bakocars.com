@@ -6,17 +6,16 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 
-const STORAGE_KEY = 'bako_new_year_2027_seen';
 const SAFETY_MAX_DURATION_MS = 6200;
 const LAST_LAUNCH_MS = 3900;
 
 const GOLD_PALETTE = [
-  '#E5CE96', // soft champagne
-  '#D4B46A', // warm brushed gold
-  '#C2A052', // satin metallic gold
-  '#F5EFE0', // warm ivory sparkle
-  '#FFFFFF', // crisp star white
-  '#A6863C', // rich bronze gold
+  '#D4AF37', // rich soft gold
+  '#C9A962', // warm muted gold
+  '#F5F0E8', // warm cream highlight
+  '#E2C98A', // light champagne gold
+  '#FFFFFF', // pure white sparkle
+  '#8E7334', // deep bronze gold
 ];
 
 interface Rocket {
@@ -54,13 +53,6 @@ export default function NewYearFireworks() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    try {
-      if (localStorage.getItem(STORAGE_KEY) === '1') return;
-      localStorage.setItem(STORAGE_KEY, '1');
-    } catch {
-      // Storage unavailable; still show once for current mount
-    }
 
     setVisible(true);
 
@@ -296,7 +288,7 @@ export default function NewYearFireworks() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           onClick={dismiss}
           onTouchStart={dismiss}
-          className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-[2px] flex items-center justify-center overflow-hidden cursor-pointer select-none"
+          className="fixed inset-0 z-[100] bg-[#0F0F0F]/80 backdrop-blur-[2px] flex items-center justify-center overflow-hidden cursor-pointer select-none"
           role="dialog"
           aria-label="Happy New Year 2027 from Bako Cars — tap anywhere to enter"
         >
@@ -313,16 +305,16 @@ export default function NewYearFireworks() {
             transition={{ duration: 0.85, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 text-center px-6 space-y-3 pointer-events-none select-none"
           >
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.45em] text-gold-300/90">
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.45em] text-[#F5F0E8]/90">
               Abuja · Midnight Celebration
             </p>
             <h2 className="font-sans text-2xl sm:text-4xl font-black uppercase tracking-[0.26em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
               Happy New Year
             </h2>
-            <p className="font-display text-6xl sm:text-8xl md:text-9xl font-black tracking-[0.08em] leading-none bg-gradient-to-b from-[#F5EFE0] via-[#D4B46A] to-[#8A6D2D] bg-clip-text text-transparent drop-shadow-[0_8px_36px_rgba(194,160,82,0.45)]">
+            <p className="font-display text-6xl sm:text-8xl md:text-9xl font-black tracking-[0.08em] leading-none bg-gradient-to-b from-[#F5F0E8] via-[#D4AF37] to-[#8E7334] bg-clip-text text-transparent drop-shadow-[0_8px_36px_rgba(201,169,98,0.45)]">
               2027
             </p>
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.38em] text-white/75 pt-1">
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.38em] text-[#F5F0E8]/80 pt-1">
               Bako Cars of Nigeria
             </p>
           </motion.div>
@@ -330,9 +322,9 @@ export default function NewYearFireworks() {
           {/* Subtle passive hint */}
           <motion.p
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.65 }}
+            animate={{ opacity: 0.7 }}
             transition={{ delay: 0.8, duration: 0.6 }}
-            className="absolute bottom-7 left-1/2 -translate-x-1/2 font-mono text-[9.5px] uppercase tracking-[0.28em] text-gold-300/80 pointer-events-none whitespace-nowrap"
+            className="absolute bottom-7 left-1/2 -translate-x-1/2 font-mono text-[9.5px] uppercase tracking-[0.28em] text-[#F5F0E8]/80 pointer-events-none whitespace-nowrap"
           >
             Tap anywhere to continue
           </motion.p>

@@ -75,7 +75,7 @@ export default function AboutServicesMiniSection({
   ];
 
   return (
-    <section className="w-full bg-black py-14 border-t border-b border-white/10 relative overflow-hidden" id="about-bako-services-mini">
+    <section className="w-full bg-[#0F0F0F] py-14 border-t border-b border-white/10 relative overflow-hidden" id="about-bako-services-mini">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
         
         {/* Header Title with Signature Accent */}
@@ -122,13 +122,13 @@ export default function AboutServicesMiniSection({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className={`relative bg-[#090909] rounded-2xl border ${service.accent} p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5 shadow-xl`}
+                className={`relative bg-[#1A1A1A] rounded-2xl border ${service.accent} p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1.5 shadow-xl`}
                 id={`service-card-${service.id}`}
               >
                 <div className="space-y-4">
                   {/* Top Bar: Icon + Number / Promo Badge */}
                   <div className="flex items-start justify-between">
-                    <div className={`p-2.5 rounded-xl bg-black border ${service.isPromo ? 'border-gold-500 text-gold-500' : 'border-white/10 text-gold-500'} group-hover:scale-105 transition-transform`}>
+                    <div className={`p-2.5 rounded-xl bg-[#0F0F0F] border ${service.isPromo ? 'border-gold-500 text-gold-500' : 'border-white/10 text-gold-500'} group-hover:scale-105 transition-transform`}>
                       <Icon className="w-5 h-5" />
                     </div>
 

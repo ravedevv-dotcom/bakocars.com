@@ -38,7 +38,7 @@ export default function ContactSection() {
 
   return (
     <div
-      className="bg-[#090909] border border-white/10 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-2xl"
+      className="bg-[#1A1A1A] border border-white/10 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-2xl"
       id="contact-section-container"
     >
       <div className="text-center md:text-left mb-8 border-b border-white/10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -66,7 +66,7 @@ export default function ContactSection() {
             href="https://www.instagram.com/bakocars_/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-2 bg-neutral-900 hover:bg-neutral-800 border border-white/15 rounded-xl text-white font-mono text-[10px] font-bold uppercase tracking-wider px-4 py-2.5 transition-all"
+            className="flex items-center space-x-2 bg-[#1A1A1A] hover:bg-neutral-800 border border-white/15 rounded-xl text-white font-mono text-[10px] font-bold uppercase tracking-wider px-4 py-2.5 transition-all"
             id="dm-instagram-contact-btn"
           >
             <Instagram className="w-3.5 h-3.5 text-gold-400" />
@@ -81,7 +81,7 @@ export default function ContactSection() {
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-4">
             {locations.map((loc, idx) => (
-              <div key={idx} className="space-y-3 bg-black border border-white/10 p-6 rounded-xl">
+              <div key={idx} className="space-y-3 bg-[#0F0F0F] border border-white/10 p-6 rounded-xl">
                 <h3 className="font-sans text-xs font-bold tracking-[0.2em] text-gold-500 uppercase">{loc.title}</h3>
                 
                 <div className="space-y-2 text-xs text-white/75">
@@ -106,7 +106,7 @@ export default function ContactSection() {
           </div>
 
           {/* Dealership Hours */}
-          <div className="bg-black border border-white/10 p-6 rounded-xl space-y-3">
+          <div className="bg-[#0F0F0F] border border-white/10 p-6 rounded-xl space-y-3">
             <h3 className="font-sans text-xs font-bold tracking-[0.2em] text-white uppercase flex items-center space-x-2">
               <Clock className="w-4 h-4 text-gold-500" />
               <span>SHOWROOM SCHEDULE</span>
@@ -125,7 +125,7 @@ export default function ContactSection() {
           </div>
 
           {/* Map Mockup representation */}
-          <div className="relative h-44 rounded-xl bg-black border border-white/10 overflow-hidden flex flex-col justify-end p-4 group">
+          <div className="relative h-44 rounded-xl bg-[#0F0F0F] border border-white/10 overflow-hidden flex flex-col justify-end p-4 group">
             <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
               <div className="h-6 w-6 rounded-full bg-gold-600/20 border border-gold-500 flex items-center justify-center animate-ping" />
@@ -151,7 +151,7 @@ export default function ContactSection() {
         </div>
 
         {/* RIGHT PANEL: Universal Contact Intake form */}
-        <div className="lg:col-span-7 bg-black border border-white/10 rounded-xl p-6 sm:p-8">
+        <div className="lg:col-span-7 bg-[#0F0F0F] border border-white/10 rounded-xl p-6 sm:p-8">
           {!formSubmitted ? (
             <form onSubmit={handleInquirySubmit} className="space-y-4" id="universal-contact-form">
               <div className="pb-3 border-b border-white/10">
@@ -166,7 +166,7 @@ export default function ContactSection() {
                   type="text"
                   required
                   placeholder="Your Full Name"
-                  className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
+                  className="block w-full px-4 py-3 bg-[#1A1A1A] border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
@@ -180,7 +180,7 @@ export default function ContactSection() {
                     type="email"
                     required
                     placeholder="yourname@example.com"
-                    className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
+                    className="block w-full px-4 py-3 bg-[#1A1A1A] border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
@@ -193,7 +193,7 @@ export default function ContactSection() {
                     type="tel"
                     required
                     placeholder="e.g. 0816 733 2017"
-                    className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
+                    className="block w-full px-4 py-3 bg-[#1A1A1A] border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />
@@ -207,7 +207,7 @@ export default function ContactSection() {
                   required
                   rows={4}
                   placeholder="Type your vehicle inquiry, trade-in info, or scheduling request here..."
-                  className="block w-full px-4 py-3 bg-neutral-950 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
+                  className="block w-full px-4 py-3 bg-[#1A1A1A] border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-gold-500 transition-colors"
                   value={userMsg}
                   onChange={(e) => setUserMsg(e.target.value)}
                 />
@@ -249,7 +249,7 @@ export default function ContactSection() {
                     setPhone('');
                     setUserMsg('');
                   }}
-                  className="px-6 py-3 border border-white/15 bg-neutral-900 hover:border-white text-white text-[9px] font-mono rounded-xl tracking-widest transition-colors cursor-pointer uppercase"
+                  className="px-6 py-3 border border-white/15 bg-[#1A1A1A] hover:border-white text-white text-[9px] font-mono rounded-xl tracking-widest transition-colors cursor-pointer uppercase"
                 >
                   SEND ANOTHER MESSAGE
                 </button>

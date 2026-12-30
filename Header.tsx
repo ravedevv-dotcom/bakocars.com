@@ -44,8 +44,8 @@ export default function Header({
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 h-20 flex items-center ${
           scrolled
-            ? 'glass border-b border-white/10 shadow-2xl bg-black/90'
-            : 'bg-gradient-to-b from-black/85 to-transparent border-b border-white/5'
+            ? 'glass border-b border-white/10 shadow-2xl bg-[#0F0F0F]/92'
+            : 'bg-gradient-to-b from-[#0F0F0F]/90 to-transparent border-b border-white/5'
         }`}
         id="app-header"
       >
@@ -103,7 +103,7 @@ export default function Header({
                 className={`px-4 py-2.5 rounded-xl border text-[10px] tracking-[0.2em] uppercase font-bold cursor-pointer transition-all duration-300 flex items-center space-x-1.5 ${
                   activeSection === 'favourites'
                     ? 'bg-red-600 border-red-500 text-white'
-                    : 'border-white/15 hover:border-white/40 text-white/90 hover:text-white bg-neutral-950'
+                    : 'border-white/15 hover:border-[#F5F0E8]/40 text-white/90 hover:text-white bg-[#1A1A1A]'
                 }`}
                 id="header-favourites-btn"
                 title="View Saved Favourites"
@@ -125,7 +125,7 @@ export default function Header({
             <div className="flex md:hidden items-center" id="mobile-nav-toggle-container">
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="p-2.5 border border-white/15 rounded-xl bg-neutral-950 text-white hover:border-gold-500 focus:outline-none transition-colors"
+                className="p-2.5 border border-white/15 rounded-xl bg-[#1A1A1A] text-white hover:border-[#C9A962] focus:outline-none transition-colors"
                 id="mobile-menu-btn"
                 aria-label="Open Menu"
               >
@@ -156,7 +156,7 @@ export default function Header({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.28 }}
-              className="fixed right-0 top-0 bottom-0 w-[290px] sm:w-[330px] bg-[#0a0a0a] border-l border-white/10 z-50 p-6 flex flex-col justify-between shadow-2xl md:hidden"
+              className="fixed right-0 top-0 bottom-0 w-[290px] sm:w-[330px] bg-[#1A1A1A] border-l border-white/10 z-50 p-6 flex flex-col justify-between shadow-2xl md:hidden"
               id="mobile-menu-drawer"
             >
               <div className="space-y-8">

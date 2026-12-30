@@ -89,12 +89,12 @@ const CarCard: React.FC<CarCardProps> = ({
         setIsHovered(false);
         setCurrentImgIdx(0);
       }}
-      className="group bg-[#090909] rounded-xl overflow-hidden border border-white/10 hover:border-gold-500/60 transition-colors duration-300 flex flex-col justify-between cursor-pointer select-text shadow-lg hover:shadow-xl"
+      className="group bg-[#1A1A1A] rounded-xl overflow-hidden border border-white/10 hover:border-[#C9A962]/70 transition-colors duration-300 flex flex-col justify-between cursor-pointer select-text shadow-lg hover:shadow-xl"
       id={`car-card-${car.id}`}
     >
       <div>
         {/* Image Frame (16:10 ratio) */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F0F0F]">
           {hasPhotos ? (
             <img
               src={getImageUrl(carImages[currentImgIdx] || carImages[0], 640)}
@@ -108,8 +108,8 @@ const CarCard: React.FC<CarCardProps> = ({
               }}
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-black to-neutral-950 p-6 text-center space-y-2.5">
-              <div className="w-12 h-12 rounded-full border border-white/15 bg-neutral-900 flex items-center justify-center text-gold-500">
+            <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1A1A1A] via-[#0F0F0F] to-[#1A1A1A] p-6 text-center space-y-2.5">
+              <div className="w-12 h-12 rounded-full border border-white/15 bg-[#1A1A1A] flex items-center justify-center text-[#C9A962]">
                 <Camera className="w-5 h-5" />
               </div>
               <div className="space-y-1">
@@ -205,11 +205,11 @@ const CarCard: React.FC<CarCardProps> = ({
           </div>
 
           {/* Key Specs Pill Row */}
-          <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] font-mono text-white/70">
-            <div className="bg-black border border-white/10 rounded-lg px-2.5 py-1.5 truncate">
+          <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] font-mono text-[#F5F0E8]/80">
+            <div className="bg-[#0F0F0F] border border-white/10 rounded-lg px-2.5 py-1.5 truncate">
               {car.engine || 'V8 Biturbo'}
             </div>
-            <div className="bg-black border border-white/10 rounded-lg px-2.5 py-1.5 truncate text-right" title={car.location || '2FWF+FH2, behind Tsukunda House, Abuja 900103, Nigeria'}>
+            <div className="bg-[#0F0F0F] border border-white/10 rounded-lg px-2.5 py-1.5 truncate text-right" title={car.location || '2FWF+FH2, behind Tsukunda House, Abuja 900103, Nigeria'}>
               {car.location || '2FWF+FH2, behind Tsukunda House, Abuja 900103, Nigeria'}
             </div>
           </div>
@@ -224,7 +224,7 @@ const CarCard: React.FC<CarCardProps> = ({
               e.stopPropagation();
               onViewDetails(car);
             }}
-            className="py-2.5 px-3 bg-white hover:bg-neutral-200 text-black font-display font-bold text-[11px] uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
+            className="py-2.5 px-3 bg-white hover:bg-[#F5F0E8] text-[#0F0F0F] font-display font-bold text-[11px] uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>View Specs</span>

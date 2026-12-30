@@ -41,7 +41,7 @@ export default function Hero({
   }, []);
 
   return (
-    <section className="relative h-[90vh] md:h-screen w-full bg-black overflow-hidden" id="hero-section">
+    <section className="relative h-[90vh] md:h-screen w-full bg-[#0F0F0F] overflow-hidden" id="hero-section">
       
       {/* 1. CINEMATIC LOOPING VIDEO BACKGROUND */}
       <div className="absolute inset-0 z-0 select-none pointer-events-none">
@@ -57,7 +57,7 @@ export default function Hero({
           muted
           playsInline
           preload="auto"
-          className="w-full h-full object-cover object-center scale-100 bg-black"
+          className="w-full h-full object-cover object-center scale-100 bg-[#0F0F0F]"
           id="hero-background-video"
           style={{ filter: 'brightness(0.7) contrast(1.1) saturate(0.95)' }}
         >
@@ -109,7 +109,7 @@ export default function Hero({
               
               {/* Overlayed Signature text "of Nigeria" in Dark Blue */}
               <div className="relative -mt-2 sm:-mt-4 mr-4 sm:mr-8">
-                <span className="font-signature text-[34px] sm:text-[56px] md:text-[64px] text-gold-500 drop-shadow-[0_4px_20px_rgba(194,160,82,0.65)] font-extralight block transform -rotate-3 leading-none select-none">
+                <span className="font-signature text-[34px] sm:text-[56px] md:text-[64px] text-gold-500 drop-shadow-[0_4px_20px_rgba(201,169,98,0.65)] font-extralight block transform -rotate-3 leading-none select-none">
                   of Nigeria
                 </span>
               </div>
@@ -134,7 +134,7 @@ export default function Hero({
               {/* Button B: High-contrast white button */}
               <button
                 onClick={onContactClick}
-                className="w-full sm:w-auto bg-white hover:bg-neutral-200 text-black font-sans font-extrabold text-[11px] sm:text-[12px] tracking-[0.25em] uppercase px-7 py-3.5 transition-all duration-300 rounded-xl flex items-center justify-center space-x-2 group cursor-pointer"
+                className="w-full sm:w-auto bg-white hover:bg-[#F5F0E8] text-black font-sans font-extrabold text-[11px] sm:text-[12px] tracking-[0.25em] uppercase px-7 py-3.5 transition-all duration-300 rounded-xl flex items-center justify-center space-x-2 group cursor-pointer"
               >
                 <span>SELL YOUR VEHICLE</span>
                 <ChevronRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />

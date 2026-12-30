@@ -44,21 +44,10 @@ export default function App() {
   const [vehicles, setVehicles] = useState<Car[]>(SHOWROOM_VEHICLES);
   const [showPhotoManager, setShowPhotoManager] = useState(false);
   const [selectedUploadCarId, setSelectedUploadCarId] = useState<string | undefined>(undefined);
-  const [showNewYearBanner, setShowNewYearBanner] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem('bako_nye_2027_banner_dismissed') !== '1';
-    } catch {
-      return true;
-    }
-  });
+  const [showNewYearBanner, setShowNewYearBanner] = useState<boolean>(true);
 
   const handleDismissNewYearBanner = () => {
     setShowNewYearBanner(false);
-    try {
-      sessionStorage.setItem('bako_nye_2027_banner_dismissed', '1');
-    } catch {
-      // ignore
-    }
   };
 
   useEffect(() => {
@@ -307,7 +296,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-gold-700/40 selection:text-white antialiased overflow-x-hidden flex flex-col justify-between">
+    <div className="min-h-screen bg-[#0F0F0F] text-white font-sans selection:bg-[#C9A962]/35 selection:text-white antialiased overflow-x-hidden flex flex-col justify-between">
       
       {/* Sticky Premium Header navbar */}
       <Header
@@ -321,17 +310,17 @@ export default function App() {
       <div className="flex-grow pt-20">
         {showNewYearBanner && (
           <div
-            className="w-full bg-gradient-to-r from-[#171208] via-[#2b210c] to-[#171208] border-b border-gold-500/30 px-4 py-2 flex items-center justify-center relative"
+            className="w-full bg-gradient-to-r from-[#1A1A1A] via-[#262013] to-[#1A1A1A] border-b border-[#C9A962]/35 px-4 py-2 flex items-center justify-center relative"
             id="new-year-2027-banner"
           >
-            <p className="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.22em] text-gold-300 text-center pr-6">
+            <p className="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.22em] text-[#F5F0E8] text-center pr-6">
               Happy New Year 2027 &middot; Wishing Our Collectors Smooth Miles Ahead
             </p>
             <button
               type="button"
               onClick={handleDismissNewYearBanner}
               aria-label="Dismiss New Year banner"
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-gold-300/70 hover:text-white transition-colors cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#C9A962] hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -410,7 +399,7 @@ export default function App() {
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="w-full bg-[#090909] border border-white/10 rounded-2xl p-6 md:p-8 space-y-6"
+                  className="w-full bg-[#1A1A1A] border border-white/10 rounded-2xl p-6 md:p-8 space-y-6"
                   id="vehicle-comparison-workspace"
                 >
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-white/10 pb-4">
@@ -614,7 +603,7 @@ export default function App() {
                 </div>
               ) : (
                 <div
-                  className="text-center py-20 bg-[#090909] border border-white/10 rounded-2xl space-y-5 max-w-xl mx-auto p-6"
+                  className="text-center py-20 bg-[#1A1A1A] border border-white/10 rounded-2xl space-y-5 max-w-xl mx-auto p-6"
                   id="inventory-empty-state"
                 >
                   <div className="h-14 w-14 bg-gold-950/40 border border-gold-500/35 rounded-xl flex items-center justify-center mx-auto text-gold-500">
@@ -712,12 +701,12 @@ export default function App() {
       </div>
 
       {/* FOOTER CO-ORDINATES AND DISCLAIMERS */}
-      <footer className="bg-[#050505] border-t border-white/10 py-12 mt-24">
+      <footer className="bg-[#1A1A1A] border-t border-white/10 py-12 mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-8 mb-8 gap-6">
             
             <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 border border-white/15 bg-neutral-900 rounded-xl flex items-center justify-center">
+              <div className="w-9 h-9 border border-white/15 bg-[#0F0F0F] rounded-xl flex items-center justify-center">
                 <Disc className="w-4 h-4 text-gold-500 animate-spin duration-[15000ms]" />
               </div>
               <div>
@@ -791,7 +780,7 @@ export default function App() {
       {/* BAKO DIRECT WHATSAPP VIP FLOATING ACTION BUTTON */}
       <WhatsAppFloatingButton />
 
-      {/* ONE-TIME 2027 NEW YEAR CHAMPAGNE FIREWORKS INTRO */}
+      {/* 2027 NEW YEAR CHAMPAGNE FIREWORKS INTRO (SHOWS ON EVERY REFRESH) */}
       <NewYearFireworks />
 
     </div>

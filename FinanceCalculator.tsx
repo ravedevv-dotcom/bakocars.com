@@ -65,7 +65,7 @@ export default function FinanceCalculator() {
               min={25000}
               max={350000}
               step={5000}
-              className="w-full h-1 bg-black appearance-none accent-white border border-white/15 cursor-pointer rounded-none"
+              className="w-full h-1 bg-[#0F0F0F] appearance-none accent-white border border-white/15 cursor-pointer rounded-none"
               value={vehiclePrice}
               onChange={(e) => {
                 const val = parseInt(e.target.value, 10);
@@ -89,7 +89,7 @@ export default function FinanceCalculator() {
                 min={0}
                 max={vehiclePrice * 0.9}
                 step={1000}
-                className="w-full h-1 bg-black appearance-none accent-white border border-white/15 cursor-pointer rounded-none"
+                className="w-full h-1 bg-[#0F0F0F] appearance-none accent-white border border-white/15 cursor-pointer rounded-none"
                 value={downPayment}
                 onChange={(e) => setDownPayment(parseInt(e.target.value, 10))}
               />
@@ -107,7 +107,7 @@ export default function FinanceCalculator() {
                 min={0}
                 max={150000}
                 step={2000}
-                className="w-full h-1 bg-black appearance-none accent-white border border-white/15 cursor-pointer rounded-none"
+                className="w-full h-1 bg-[#0F0F0F] appearance-none accent-white border border-white/15 cursor-pointer rounded-none"
                 value={tradeInValue}
                 onChange={(e) => setTradeInValue(parseInt(e.target.value, 10))}
               />
@@ -125,7 +125,7 @@ export default function FinanceCalculator() {
                   className={`py-3 text-xs font-mono rounded-none border transition-colors cursor-pointer ${
                     loanTerm === months
                       ? 'border-white bg-white/15 text-white font-bold'
-                      : 'border-white/10 bg-black text-white/50 hover:text-white hover:border-white/20'
+                      : 'border-white/10 bg-[#0F0F0F] text-white/50 hover:text-white hover:border-white/20'
                   }`}
                   id={`calc-term-btn-${months}`}
                 >
@@ -146,7 +146,7 @@ export default function FinanceCalculator() {
                   className={`p-3 border rounded-none text-left transition-all cursor-pointer ${
                     creditTierIdx === idx
                       ? 'border-white bg-white/10 text-white'
-                      : 'border-white/10 bg-black text-white/50 hover:border-white/20 hover:text-white'
+                      : 'border-white/10 bg-[#0F0F0F] text-white/50 hover:border-white/20 hover:text-white'
                   }`}
                   id={`calc-credit-tier-${idx}`}
                 >
@@ -161,7 +161,7 @@ export default function FinanceCalculator() {
 
         {/* Dynamic Computed Outputs Segment */}
         <div className="lg:col-span-5 flex flex-col justify-between">
-          <div className="bg-black border border-white/10 p-6 rounded-none space-y-6">
+          <div className="bg-[#0F0F0F] border border-white/10 p-6 rounded-none space-y-6">
             <div className="text-center pb-4 border-b border-white/10">
               <span className="block text-[9px] font-mono text-white/40 uppercase tracking-widest leading-none mb-1">
                 ESTIMATED MONTHLY INVOICE

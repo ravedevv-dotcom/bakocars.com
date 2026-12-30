@@ -24,10 +24,10 @@ export default function BrandMarquee() {
   const DUPLICATED_BRANDS = [...BRANDS, ...BRANDS, ...BRANDS];
 
   return (
-    <section className="w-full bg-neutral-950 py-7 border-t border-b border-white/10 my-4 overflow-hidden relative select-none" id="luxury-brand-marquee">
+    <section className="w-full bg-[#1A1A1A] py-7 border-t border-b border-white/10 my-4 overflow-hidden relative select-none" id="luxury-brand-marquee">
       {/* Luxury fading gradient overlay masks on edges */}
-      <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black via-black/80 to-transparent z-10 pointer-events-none" id="marquee-mask-left" />
-      <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-black via-black/80 to-transparent z-10 pointer-events-none" id="marquee-mask-right" />
+      <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#1A1A1A] via-[#1A1A1A]/80 to-transparent z-10 pointer-events-none" id="marquee-mask-left" />
+      <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#1A1A1A] via-[#1A1A1A]/80 to-transparent z-10 pointer-events-none" id="marquee-mask-right" />
 
       {/* Continuous marquee */}
       <div className="relative w-full overflow-hidden whitespace-nowrap">

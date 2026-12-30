@@ -83,21 +83,21 @@ const PopularListingCard: React.FC<PopularListingCardProps> = ({
         }
         className={`${
           !tilt ? 'bako-card-idle-3d' : ''
-        } relative h-full bg-[#090909] rounded-xl overflow-hidden border border-white/10 hover:border-gold-500/75 transition-colors duration-300 flex flex-col justify-between group cursor-pointer select-text shadow-[0_14px_34px_rgba(0,0,0,0.85)] hover:shadow-[0_22px_50px_rgba(166,134,60,0.28)]`}
+        } relative h-full bg-[#1A1A1A] rounded-xl overflow-hidden border border-white/10 hover:border-[#C9A962]/75 transition-colors duration-300 flex flex-col justify-between group cursor-pointer select-text shadow-[0_14px_34px_rgba(0,0,0,0.65)] hover:shadow-[0_22px_50px_rgba(201,169,98,0.28)]`}
       >
         {/* Dynamic 3D Specular Glare Overlay */}
         {tilt && (
           <div
             className="pointer-events-none absolute inset-0 z-30 transition-opacity duration-300"
             style={{
-              background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(212, 180, 106, 0.16), transparent 60%)`,
+              background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(212, 175, 55, 0.16), transparent 60%)`,
             }}
           />
         )}
 
         <div>
           {/* Top Image Box */}
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F0F0F]">
             {hasPhotos ? (
               <img
                 src={getImageUrl(car.images[0], 640)}
@@ -172,7 +172,7 @@ const PopularListingCard: React.FC<PopularListingCardProps> = ({
                 e.stopPropagation();
                 onViewDetails(car);
               }}
-              className="py-2.5 px-3 bg-white hover:bg-neutral-200 text-black font-display font-bold text-[11px] uppercase tracking-wider rounded-lg transition-colors text-center cursor-pointer"
+              className="py-2.5 px-3 bg-white hover:bg-[#F5F0E8] text-[#0F0F0F] font-display font-bold text-[11px] uppercase tracking-wider rounded-lg transition-colors text-center cursor-pointer"
             >
               View Specs
             </button>
@@ -236,7 +236,7 @@ export default function NewInventory({
   };
 
   return (
-    <section className="py-20 bg-black text-white border-t border-white/10 select-text" id="new-inventory-section">
+    <section className="py-20 bg-[#0F0F0F] text-white border-t border-white/10 select-text" id="new-inventory-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading + Horizontal Carousel Navigation Arrows */}
         <div className="flex items-end justify-between mb-10 pb-4 border-b border-white/10 gap-4">

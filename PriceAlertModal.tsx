@@ -38,12 +38,12 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 15 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#090909] border border-white/15 w-full max-w-lg p-6 sm:p-8 rounded-2xl shadow-2xl relative"
+        className="bg-[#1A1A1A] border border-white/15 w-full max-w-lg p-6 sm:p-8 rounded-2xl shadow-2xl relative"
         id="price-alert-modal-box"
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-white/60 hover:text-white border border-white/10 hover:border-white/30 bg-black rounded-xl transition-all cursor-pointer"
+          className="absolute top-4 right-4 p-2 text-white/60 hover:text-white border border-white/10 hover:border-white/30 bg-[#0F0F0F] rounded-xl transition-all cursor-pointer"
           id="close-price-alert-modal-btn"
           aria-label="Close"
         >
@@ -66,7 +66,7 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
               </div>
             </div>
 
-            <div className="bg-black border border-white/10 p-4 rounded-xl flex items-center justify-between">
+            <div className="bg-[#0F0F0F] border border-white/10 p-4 rounded-xl flex items-center justify-between">
               <div>
                 <span className="font-mono text-[9px] text-white/40 uppercase tracking-widest block">SELECTED VEHICLE</span>
                 <span className="font-sans text-xs font-bold text-white uppercase">{car.year} {car.make} {car.model}</span>
@@ -93,7 +93,7 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
                     type="text"
                     required
                     placeholder="Your Full Name"
-                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-gold-500"
+                    className="block w-full pl-10 pr-4 py-2.5 bg-[#0F0F0F] border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-gold-500"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                   />
@@ -111,7 +111,7 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
                     type="email"
                     required
                     placeholder="yourname@example.com"
-                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-gold-500"
+                    className="block w-full pl-10 pr-4 py-2.5 bg-[#0F0F0F] border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-gold-500"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
@@ -129,7 +129,7 @@ export default function PriceAlertModal({ car, onClose }: PriceAlertModalProps) 
                     type="tel"
                     required
                     placeholder="e.g. 0816 733 2017"
-                    className="block w-full pl-10 pr-4 py-2.5 bg-black border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-gold-500"
+                    className="block w-full pl-10 pr-4 py-2.5 bg-[#0F0F0F] border border-white/15 rounded-xl text-xs text-white focus:outline-none focus:border-gold-500"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />

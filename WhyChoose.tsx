@@ -31,7 +31,7 @@ export default function WhyChoose() {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="border border-white/10 rounded-2xl p-6 sm:p-8 bg-zinc-950" id="why-bako-grid">
+      <div className="border border-white/10 rounded-2xl p-6 sm:p-8 bg-[#1A1A1A]" id="why-bako-grid">
         <div className="mb-6 pb-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-gold-500 font-bold block">
@@ -52,7 +52,7 @@ export default function WhyChoose() {
             return (
               <div
                 key={index}
-                className="space-y-3 bg-[#0a0a0a] border border-white/10 hover:border-gold-600/50 rounded-xl p-5 transition-all duration-300 hover:-translate-y-1"
+                className="space-y-3 bg-[#1A1A1A] border border-white/10 hover:border-gold-600/50 rounded-xl p-5 transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="w-9 h-9 rounded-lg border border-gold-500/35 flex items-center justify-center text-gold-500 bg-gold-950/30">
                   <Icon className="w-4 h-4" />

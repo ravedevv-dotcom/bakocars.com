@@ -246,11 +246,11 @@ export default function CarDetailsModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 15 }}
         transition={{ duration: 0.25 }}
-        className="bg-[#0A0A0A] border border-neutral-800 rounded-2xl w-full max-w-6xl max-h-[95vh] flex flex-col overflow-hidden shadow-2xl relative text-white"
+        className="bg-[#1A1A1A] border border-neutral-800 rounded-2xl w-full max-w-6xl max-h-[95vh] flex flex-col overflow-hidden shadow-2xl relative text-white"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Sticky Top Header */}
-        <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 border-b border-neutral-800 bg-neutral-950 z-20">
+        <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 border-b border-neutral-800 bg-[#1A1A1A] z-20">
           <div className="flex items-center space-x-2">
             <span className="font-serif italic font-extrabold text-sm text-white tracking-wider">BAKO CARS</span>
             <span className="font-mono text-[9px] text-neutral-500 uppercase tracking-widest">&bull; ABUJA SHOWROOM</span>
@@ -261,7 +261,7 @@ export default function CarDetailsModal({
               href={waInquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 border border-neutral-700 hover:border-gold-500 bg-neutral-900 text-gold-400 rounded-lg transition-colors"
+              className="p-2 border border-neutral-700 hover:border-gold-500 bg-[#1A1A1A] text-gold-400 rounded-lg transition-colors"
               title="Chat on WhatsApp"
             >
               <MessageCircle className="w-4 h-4" />
@@ -272,7 +272,7 @@ export default function CarDetailsModal({
               className={`p-2 border rounded-lg transition-all space-x-1 flex items-center font-mono text-[10px] font-bold cursor-pointer ${
                 copied
                   ? 'bg-emerald-500 border-emerald-500 text-black'
-                  : 'border-neutral-700 hover:border-neutral-500 bg-neutral-900 text-white'
+                  : 'border-neutral-700 hover:border-neutral-500 bg-[#1A1A1A] text-white'
               }`}
               title="Share Vehicle"
             >
@@ -281,7 +281,7 @@ export default function CarDetailsModal({
 
             <button
               onClick={onClose}
-              className="p-2 bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white rounded-lg transition-colors cursor-pointer"
+              className="p-2 bg-[#1A1A1A] hover:bg-neutral-800 border border-neutral-700 text-white rounded-lg transition-colors cursor-pointer"
               aria-label="Close details"
             >
               <X className="w-4 h-4" />
@@ -311,7 +311,7 @@ export default function CarDetailsModal({
                     className={`px-3.5 py-1.5 rounded-lg font-mono text-[10px] font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-all cursor-pointer ${
                       !isVideoMode
                         ? 'bg-white text-black font-extrabold shadow'
-                        : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
+                        : 'bg-[#1A1A1A] text-neutral-400 hover:text-white border border-neutral-800'
                     }`}
                   >
                     <Camera className="w-3.5 h-3.5" />
@@ -322,7 +322,7 @@ export default function CarDetailsModal({
                     className={`px-3.5 py-1.5 rounded-lg font-mono text-[10px] font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-all cursor-pointer ${
                       isVideoMode
                         ? 'bg-gold-700 text-white font-extrabold shadow'
-                        : 'bg-neutral-900 text-gold-400 border border-gold-500/35 hover:bg-gold-950/30'
+                        : 'bg-[#1A1A1A] text-gold-400 border border-gold-500/35 hover:bg-gold-950/30'
                     }`}
                   >
                     <Film className="w-3.5 h-3.5" />
@@ -334,7 +334,7 @@ export default function CarDetailsModal({
               {/* Main Media Viewport */}
               <div className="space-y-3">
                 <div
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-950 rounded-xl border border-neutral-800 group"
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#1A1A1A] rounded-xl border border-neutral-800 group"
                   onClick={() => !isVideoMode && currentImages.length > 0 && setIsLightboxOpen(true)}
                   onTouchStart={handleTouchStart}
                   onTouchEnd={(e) => handleTouchEnd(e, false)}
@@ -366,7 +366,7 @@ export default function CarDetailsModal({
                       <div className="absolute top-3 left-3 z-20 flex items-center space-x-1.5">
                         <button
                           onClick={(e) => { e.stopPropagation(); setIsLightboxOpen(true); }}
-                          className="p-2 bg-black/75 hover:bg-black text-white rounded-lg border border-white/15 transition-all backdrop-blur-sm cursor-pointer"
+                          className="p-2 bg-black/75 hover:bg-[#0F0F0F] text-white rounded-lg border border-white/15 transition-all backdrop-blur-sm cursor-pointer"
                           title="Fullscreen zoom"
                         >
                           <Maximize2 className="w-4 h-4" />
@@ -375,7 +375,7 @@ export default function CarDetailsModal({
                         <button
                           onClick={handleDownloadActiveImage}
                           disabled={isDownloadingSingle}
-                          className="p-2 bg-black/75 hover:bg-black text-white rounded-lg border border-white/15 transition-all backdrop-blur-sm cursor-pointer"
+                          className="p-2 bg-black/75 hover:bg-[#0F0F0F] text-white rounded-lg border border-white/15 transition-all backdrop-blur-sm cursor-pointer"
                           title="Download this high-resolution photo"
                         >
                           {isDownloadingSingle ? (
@@ -388,7 +388,7 @@ export default function CarDetailsModal({
                         <button
                           onClick={handleDownloadAllImages}
                           disabled={isDownloadingAll}
-                          className="px-2.5 py-2 bg-black/75 hover:bg-black text-emerald-400 rounded-lg border border-emerald-500/40 transition-all backdrop-blur-sm cursor-pointer flex items-center space-x-1 font-mono text-[9px] font-bold uppercase"
+                          className="px-2.5 py-2 bg-black/75 hover:bg-[#0F0F0F] text-emerald-400 rounded-lg border border-emerald-500/40 transition-all backdrop-blur-sm cursor-pointer flex items-center space-x-1 font-mono text-[9px] font-bold uppercase"
                           title="Download all vehicle photos as a ZIP archive"
                         >
                           {isDownloadingAll ? (
@@ -421,14 +421,14 @@ export default function CarDetailsModal({
                         <>
                           <button
                             onClick={(e) => { e.stopPropagation(); handlePrevImage(); }}
-                            className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/75 hover:bg-black text-white rounded-full border border-white/15 transition-all backdrop-blur-sm cursor-pointer z-10"
+                            className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/75 hover:bg-[#0F0F0F] text-white rounded-full border border-white/15 transition-all backdrop-blur-sm cursor-pointer z-10"
                             aria-label="Previous Image"
                           >
                             <ChevronLeft className="w-5 h-5" />
                           </button>
                           <button
                             onClick={(e) => { e.stopPropagation(); handleNextImage(); }}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-black/75 hover:bg-black text-white rounded-full border border-white/15 transition-all backdrop-blur-sm cursor-pointer z-10"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-black/75 hover:bg-[#0F0F0F] text-white rounded-full border border-white/15 transition-all backdrop-blur-sm cursor-pointer z-10"
                             aria-label="Next Image"
                           >
                             <ChevronRight className="w-5 h-5" />
@@ -437,7 +437,7 @@ export default function CarDetailsModal({
                       )}
                     </>
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-neutral-950 to-black p-8 text-center space-y-3 select-none">
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-neutral-950 to-[#0F0F0F] p-8 text-center space-y-3 select-none">
                       <div className="w-16 h-16 rounded-full border border-neutral-800 bg-neutral-900/90 flex items-center justify-center text-gold-500 shadow-lg">
                         <Camera className="w-7 h-7" />
                       </div>
@@ -477,8 +477,8 @@ export default function CarDetailsModal({
                             key={index}
                             className={`aspect-[16/10] rounded-lg overflow-hidden border transition-all relative group cursor-pointer ${
                               isActive
-                                ? 'border-gold-500 ring-1 ring-gold-500 bg-neutral-900 shadow-md'
-                                : 'border-neutral-800 hover:border-neutral-600 bg-neutral-950 opacity-75 hover:opacity-100'
+                                ? 'border-gold-500 ring-1 ring-gold-500 bg-[#1A1A1A] shadow-md'
+                                : 'border-neutral-800 hover:border-neutral-600 bg-[#1A1A1A] opacity-75 hover:opacity-100'
                             }`}
                             onClick={() => setActiveImageIdx(index)}
                             title={`View ${slotLabel}`}
@@ -518,7 +518,7 @@ export default function CarDetailsModal({
                         type="button"
                         onClick={handleDownloadActiveImage}
                         disabled={isDownloadingSingle}
-                        className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white rounded-lg flex items-center space-x-1.5 transition-colors cursor-pointer"
+                        className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider bg-[#1A1A1A] hover:bg-neutral-800 border border-neutral-700 text-white rounded-lg flex items-center space-x-1.5 transition-colors cursor-pointer"
                       >
                         {isDownloadingSingle ? (
                           <Loader2 className="w-3 h-3 animate-spin text-gold-400" />
@@ -532,7 +532,7 @@ export default function CarDetailsModal({
                         type="button"
                         onClick={handleDownloadAllImages}
                         disabled={isDownloadingAll}
-                        className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider bg-neutral-900 hover:bg-emerald-950/50 border border-emerald-500/40 text-emerald-400 hover:text-white rounded-lg flex items-center space-x-1.5 transition-colors cursor-pointer"
+                        className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider bg-[#1A1A1A] hover:bg-emerald-950/50 border border-emerald-500/40 text-emerald-400 hover:text-white rounded-lg flex items-center space-x-1.5 transition-colors cursor-pointer"
                       >
                         {isDownloadingAll ? (
                           <>
@@ -697,7 +697,7 @@ export default function CarDetailsModal({
                           className={`py-2 px-2 text-[10px] font-bold uppercase tracking-wider rounded-lg border transition-all cursor-pointer text-center ${
                             inquiryType === type
                               ? 'bg-gold-800 text-white border-gold-500'
-                              : 'bg-neutral-900 text-neutral-400 border-neutral-800 hover:text-white'
+                              : 'bg-[#1A1A1A] text-neutral-400 border-neutral-800 hover:text-white'
                           }`}
                         >
                           {type}
@@ -715,7 +715,7 @@ export default function CarDetailsModal({
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Alhaji Ibrahim"
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono"
+                        className="w-full bg-[#1A1A1A] border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono"
                       />
                     </div>
 
@@ -729,7 +729,7 @@ export default function CarDetailsModal({
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         placeholder="0816 733 2017"
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono"
+                        className="w-full bg-[#1A1A1A] border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono"
                       />
                     </div>
 
@@ -742,7 +742,7 @@ export default function CarDetailsModal({
                         value={emailAddress}
                         onChange={(e) => setEmailAddress(e.target.value)}
                         placeholder="vip@client.ng"
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono"
+                        className="w-full bg-[#1A1A1A] border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono"
                       />
                     </div>
 
@@ -755,14 +755,14 @@ export default function CarDetailsModal({
                         value={inquiryMessage}
                         onChange={(e) => setInquiryMessage(e.target.value)}
                         placeholder="Request showroom inspection or specific vehicle questions..."
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono resize-none"
+                        className="w-full bg-[#1A1A1A] border border-neutral-800 rounded-lg px-3 py-2 text-white placeholder-neutral-600 focus:border-gold-500 focus:outline-none text-xs font-mono resize-none"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-3 bg-white hover:bg-neutral-200 text-black font-sans font-black text-xs uppercase tracking-widest rounded-xl transition-colors cursor-pointer flex items-center justify-center space-x-1.5"
+                      className="w-full py-3 bg-white hover:bg-[#F5F0E8] text-black font-sans font-black text-xs uppercase tracking-widest rounded-xl transition-colors cursor-pointer flex items-center justify-center space-x-1.5"
                     >
                       {isSubmitting ? (
                         <>
@@ -788,7 +788,7 @@ export default function CarDetailsModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black flex items-center justify-center p-2 sm:p-6"
+            className="fixed inset-0 z-[100] bg-[#0F0F0F] flex items-center justify-center p-2 sm:p-6"
             onClick={() => setIsLightboxOpen(false)}
             onTouchStart={handleTouchStart}
             onTouchEnd={(e) => handleTouchEnd(e, true)}
